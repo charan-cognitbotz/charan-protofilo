@@ -52,21 +52,21 @@ export default function ProjectsOverlay({
     >
       {/* PROJECTS Heading */}
       <div
-        className="mt-10 sm:mt-12 text-center transition-transform duration-300"
+        className="mt-4 sm:mt-6 text-center transition-transform duration-300"
         style={{
           transform: reducedMotion ? 'none' : `translateY(${(1 - enter) * 14}px)`,
         }}
       >
-        <p className="font-mono text-[10px] sm:text-xs tracking-[0.38em] text-sky-400/85 uppercase mb-1.5">
+        <p className="font-mono text-[10px] sm:text-xs tracking-[0.38em] text-sky-400/85 uppercase mb-1">
           05 // PROJECTS
         </p>
-        <h2 className="font-display font-black tracking-[0.06em] text-white text-3xl sm:text-5xl leading-none select-none">
+        <h2 className="font-display font-black tracking-[0.06em] text-white text-3xl sm:text-4xl leading-none select-none">
           PROJECTS
         </h2>
       </div>
 
       {/* Screen-Aligned Interactive Project Showcase */}
-      <div className="pointer-events-auto max-w-3xl w-full mx-auto rounded-2xl bg-slate-950/88 backdrop-blur-md border border-sky-400/30 overflow-hidden shadow-2xl">
+      <div className="pointer-events-auto max-w-2xl w-full mx-auto my-auto rounded-xl bg-slate-950/90 backdrop-blur-md border border-sky-400/35 overflow-hidden shadow-2xl">
         <div className="grid grid-cols-1 md:grid-cols-12">
           {/* Verified Project Screenshot */}
           <div className="md:col-span-5 bg-slate-900/90 relative aspect-video md:aspect-auto">
@@ -180,7 +180,7 @@ export default function ProjectsOverlay({
       </div>
 
       {/* Project Selector Pills */}
-      <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 mb-12 sm:mb-10">
+      <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 mb-4 sm:mb-6">
         {PROJECTS.map((pItem, idx) => (
           <button
             key={pItem.id}
