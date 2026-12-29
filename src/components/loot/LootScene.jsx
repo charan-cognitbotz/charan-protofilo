@@ -18,7 +18,7 @@ export default function LootScene({
 
   useFrame(() => {
     const p = sceneProgressRef.current;
-    const active = p >= 0.78;
+    const active = p >= 0.68 && p < 0.78;
     if (groupRef.current) {
       groupRef.current.visible = active;
     }
