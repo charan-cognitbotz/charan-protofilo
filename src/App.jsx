@@ -1,29 +1,75 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import CinematicIntro from './components/intro/CinematicIntro';
 import EarthHero from './components/hero/EarthHero';
+import { DISSOLVE_CONFIG } from './components/transitions/dissolveConfig';
 
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
   const [introKey, setIntroKey] = useState(0);
+  const [dissolveProgress, setDissolveProgress] = useState(0);
+  const animRef = useRef(null);
 
   const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
   }, []);
 
   const handleReplay = useCallback(() => {
+    cancelAnimationFrame(animRef.current);
+    setDissolveProgress(0);
     setIntroDone(false);
     setIntroKey((k) => k + 1);
   }, []);
 
-  return (
-    <main className="relative min-h-screen bg-[#020510] text-white overflow-hidden">
-      {/* Pre-mounted Earth Hero for seamless zero-flash Phase 1 -> Phase 2 handoff */}
-      <EarthHero visible={introDone} onReplayIntro={handleReplay} />
+  const handleResetHero = useCallback(() => {
+    cancelAnimationFrame(animRef.current);
+    setDissolveProgress(0);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
 
-      {/* Phase 1 Opening Cinematic Intro */}
+  const handleTriggerDissolve = useCallback(() => {
+    cancelAnimationFrame(animRef.current);
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / DISSOLVE_CONFIG.durationMs);
+      setDissolveProgress(p);
+      if (p < 1) {
+        animRef.current = requestAnimationFrame(tick);
+      }
+    };
+    animRef.current = requestAnimationFrame(tick);
+  }, []);
+
+  useEffect(() => {
+    if (!introDone) return;
+    const handleScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0) {
+        setDissolveProgress(Math.min(1, Math.max(0, window.scrollY / max)));
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      cancelAnimationFrame(animRef.current);
+    };
+  }, [introDone]);
+
+  return (
+    <main className="relative bg-[#020510] text-white overflow-x-clip">
+      <EarthHero
+        visible={introDone}
+        dissolveProgress={dissolveProgress}
+        onReplayIntro={handleReplay}
+        onTriggerDissolve={handleTriggerDissolve}
+        onResetHero={handleResetHero}
+      />
+
       {!introDone && (
         <CinematicIntro key={introKey} onComplete={handleIntroComplete} />
       )}
+
+      {/* Scroll track for Phase 3 dissolution */}
+      <div className="h-[220vh] pointer-events-none" aria-hidden="true" />
     </main>
   );
 }

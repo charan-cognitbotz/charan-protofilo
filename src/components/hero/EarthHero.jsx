@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { HERO_CONFIG } from './heroConfig';
 import { INTRO_CONFIG } from '../intro/introConfig';
@@ -7,12 +7,39 @@ import { isWebGLAvailable } from '../3d/WebGLBoundary';
 import EarthSurface from './EarthSurface';
 import EarthAtmosphere from './EarthAtmosphere';
 import EarthNetwork from './EarthNetwork';
+import DissolveParticleField from '../transitions/DissolveParticleField';
 
-export default function EarthHero({ visible, onReplayIntro }) {
+export default function EarthHero({
+  visible,
+  dissolveProgress = 0,
+  onReplayIntro,
+  onTriggerDissolve,
+  onResetHero,
+}) {
   const canRender3D = isWebGLAvailable();
   const reducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const h1Ref = useRef(null);
+  const [textBounds, setTextBounds] = useState(null);
+  const dissolveRef = useRef(dissolveProgress);
+  dissolveRef.current = dissolveProgress;
+
+  useEffect(() => {
+    const measure = () => {
+      if (!h1Ref.current) return;
+      const rect = h1Ref.current.getBoundingClientRect();
+      setTextBounds({ width: rect.width, height: rect.height });
+    };
+    measure();
+    window.addEventListener('resize', measure, { passive: true });
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+
+  // Solid typography relinquishes visibility as particle typography takes over
+  const solidOpacity = Math.max(0, 1 - dissolveProgress / 0.16);
+  const earthFade = Math.max(0, 1 - Math.max(0, dissolveProgress - 0.35) / 0.65);
 
   return (
     <section
@@ -20,7 +47,7 @@ export default function EarthHero({ visible, onReplayIntro }) {
         visible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
     >
-      {/* 3D Planetary Environment */}
+      {/* 3D Planetary + Particle Dissolution Environment */}
       {canRender3D && (
         <div className="absolute inset-0 pointer-events-none">
           <Canvas
@@ -32,17 +59,32 @@ export default function EarthHero({ visible, onReplayIntro }) {
             gl={{ antialias: true, powerPreference: 'high-performance' }}
           >
             <color attach="background" args={['#020510']} />
-            <group position={HERO_CONFIG.planetPosition}>
+            <group
+              position={[
+                HERO_CONFIG.planetPosition[0],
+                HERO_CONFIG.planetPosition[1] - dissolveProgress * 2.2,
+                HERO_CONFIG.planetPosition[2] - dissolveProgress * 3.0,
+              ]}
+              visible={earthFade > 0.02}
+            >
               <EarthSurface reducedMotion={reducedMotion} />
               <EarthAtmosphere />
               <EarthNetwork reducedMotion={reducedMotion} />
             </group>
+
+            <DissolveParticleField
+              dissolveProgressRef={dissolveRef}
+              textBounds={textBounds}
+            />
           </Canvas>
         </div>
       )}
 
       {/* Minimal Reference-Matched Top Navigation */}
-      <header className="relative z-20 px-5 sm:px-10 py-5 flex items-center justify-between">
+      <header
+        className="relative z-20 px-5 sm:px-10 py-5 flex items-center justify-between transition-opacity duration-300"
+        style={{ opacity: Math.max(0, 1 - dissolveProgress * 2.2) }}
+      >
         <span className="font-mono text-xs tracking-[0.22em] text-slate-300 uppercase">
           {PERSONAL_INFO.name}
         </span>
@@ -53,25 +95,54 @@ export default function EarthHero({ visible, onReplayIntro }) {
         </nav>
       </header>
 
-      {/* Oversized Hero Typography (Aligned to Phase 1 Handoff) */}
+      {/* Oversized Hero Typography (Aligned to Phase 1 Handoff & Phase 3 Dissolution) */}
       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none px-4">
-        <h1 className="font-heading font-bold text-[clamp(2.1rem,8.4vw,7.6rem)] tracking-tight text-white uppercase text-center whitespace-nowrap">
+        <h1
+          ref={h1Ref}
+          className="font-heading font-bold text-[clamp(2.1rem,8.4vw,7.6rem)] tracking-tight text-white uppercase text-center whitespace-nowrap"
+          style={{ opacity: solidOpacity }}
+        >
           {INTRO_CONFIG.displayText}
         </h1>
-        <p className="mt-3 font-mono text-[11px] sm:text-xs tracking-[0.28em] text-sky-300 uppercase">
+        <p
+          className="mt-3 font-mono text-[11px] sm:text-xs tracking-[0.28em] text-sky-300 uppercase"
+          style={{ opacity: solidOpacity }}
+        >
           {PERSONAL_INFO.roleTitle}
         </p>
       </div>
 
-      {/* Dev-Only Replay Intro Control */}
-      {import.meta.env.DEV && onReplayIntro && (
-        <button
-          type="button"
-          onClick={onReplayIntro}
-          className="fixed bottom-5 right-5 z-30 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[11px] text-white transition-colors"
-        >
-          Replay Intro
-        </button>
+      {/* Dev-Only Phase 2 & Phase 3 Controls */}
+      {import.meta.env.DEV && (
+        <div className="fixed bottom-5 right-5 z-30 flex items-center gap-2">
+          {onTriggerDissolve && (
+            <button
+              type="button"
+              onClick={onTriggerDissolve}
+              className="px-3.5 py-2 rounded-full bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 font-mono text-[11px] text-sky-200 transition-colors"
+            >
+              Trigger Dissolve
+            </button>
+          )}
+          {onResetHero && dissolveProgress > 0 && (
+            <button
+              type="button"
+              onClick={onResetHero}
+              className="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[11px] text-white transition-colors"
+            >
+              Reset Hero
+            </button>
+          )}
+          {onReplayIntro && (
+            <button
+              type="button"
+              onClick={onReplayIntro}
+              className="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[11px] text-white transition-colors"
+            >
+              Replay Intro
+            </button>
+          )}
+        </div>
       )}
     </section>
   );
