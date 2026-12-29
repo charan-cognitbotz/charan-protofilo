@@ -45,26 +45,32 @@ export default function Preloader({ onComplete }) {
       initial={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: '-100%' }}
       transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-0 z-[100] bg-[#0a0a0a] flex flex-col items-center justify-center px-6 sm:px-10 select-none"
+      className="fixed inset-0 z-[100] bg-[#0a0a0a] flex flex-col items-center justify-center px-4 sm:px-8 md:px-10 select-none overflow-hidden"
     >
-      <div className="w-full max-w-6xl space-y-5">
-        {/* Top Row: Huge Sans-Serif Name + Red % Counter */}
-        <div className="flex items-baseline justify-between gap-4 overflow-hidden">
+      {/* Subtle bottom ambient crimson glow */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(ellipse_at_bottom,rgba(255,51,51,0.08)_0%,transparent_70%)] pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div className="w-full space-y-4 sm:space-y-5 relative z-10">
+        {/* Top Row: Oversized Edge-to-Edge Sans-Serif Name + Red % Counter */}
+        <div className="flex items-baseline justify-between gap-3 sm:gap-6 overflow-hidden">
           <motion.h2
-            initial={{ y: 32, opacity: 0 }}
+            initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="font-sans font-black text-4xl sm:text-6xl md:text-8xl tracking-tighter text-white uppercase leading-none"
+            className="font-sans font-black text-[clamp(2.15rem,9.8vw,10rem)] tracking-[-0.04em] text-white uppercase leading-[0.9] whitespace-nowrap"
           >
             CHARAN TEJA
           </motion.h2>
-          <span className="font-mono font-bold text-2xl sm:text-3xl md:text-4xl text-[#ff3333] tabular-nums shrink-0">
+          <span className="font-mono font-bold text-[clamp(1.25rem,3.6vw,3.5rem)] text-[#ff3333] tabular-nums shrink-0 leading-none">
             {count}%
           </span>
         </div>
 
-        {/* Full-width glowing red progress line */}
-        <div className="w-full h-[2px] bg-white/10 overflow-hidden">
+        {/* Full-width sharp glowing red progress line */}
+        <div className="w-full h-[1.5px] bg-white/15 overflow-hidden">
           <div
             className="h-full bg-[#ff3333] shadow-[0_0_12px_#ff3333]"
             style={{ width: `${count}%` }}
@@ -76,12 +82,12 @@ export default function Preloader({ onComplete }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.12 }}
-          className="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs font-mono tracking-[0.22em] text-[#888888] uppercase"
+          className="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs md:text-sm font-mono tracking-[0.24em] text-[#999999] uppercase pt-1"
         >
           <span>
-            AI ENGINEER <span className="text-[#ff3333] mx-1.5">•</span> FULL-STACK DEVELOPER
+            AI ENGINEER <span className="text-[#ff3333] mx-2">•</span> FULL-STACK DEVELOPER
           </span>
-          <span className="text-[#666666]">PORTFOLIO // INIT</span>
+          <span className="text-[#777777] tracking-[0.18em]">PORTFOLIO // INIT</span>
         </motion.div>
       </div>
     </motion.div>
