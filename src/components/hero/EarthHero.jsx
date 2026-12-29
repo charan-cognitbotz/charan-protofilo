@@ -11,6 +11,8 @@ import DissolveParticleField from '../transitions/DissolveParticleField';
 import ConstellationScene from '../constellation/ConstellationScene';
 import WhyMeScene from '../why-me/WhyMeScene';
 import CityScene from '../city/CityScene';
+import WorkspaceScene from '../workspace/WorkspaceScene';
+import ComeInTypography from '../workspace/ComeInTypography';
 import { getDissolveProgress } from '../../hooks/useSceneProgress';
 
 export default function EarthHero({
@@ -92,11 +94,20 @@ export default function EarthHero({
               sceneProgressRef={sceneProgressRef}
               reducedMotion={reducedMotion}
             />
+            <WorkspaceScene
+              sceneProgressRef={sceneProgressRef}
+              reducedMotion={reducedMotion}
+            />
           </Canvas>
         </div>
       )}
 
       <WhyMeScene
+        sceneProgress={sceneProgress}
+        reducedMotion={reducedMotion}
+        canRender3D={canRender3D}
+      />
+      <ComeInTypography
         sceneProgress={sceneProgress}
         reducedMotion={reducedMotion}
         canRender3D={canRender3D}
@@ -185,10 +196,17 @@ export default function EarthHero({
               </button>
               <button
                 type="button"
-                onClick={() => onPreviewStage(0.97)}
-                className="px-3 py-1.5 rounded-full bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 font-mono text-[10px] text-amber-100 transition-colors"
+                onClick={() => onPreviewStage(0.77)}
+                className="px-3 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 font-mono text-[10px] text-emerald-200 transition-colors"
               >
-                Target Window
+                COME IN
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.97)}
+                className="px-3 py-1.5 rounded-full bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/50 font-mono text-[10px] text-emerald-100 transition-colors"
+              >
+                Workspace
               </button>
             </>
           )}

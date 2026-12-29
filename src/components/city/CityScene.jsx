@@ -70,20 +70,28 @@ export default function CityScene({ sceneProgressRef, reducedMotion }) {
     []
   );
 
+  const targetWinGlowRef = useRef(null);
+
   useFrame(() => {
     const p = sceneProgressRef.current;
-    // City becomes visible at 0.58 -> 0.66
-    const cityAlpha = THREE.MathUtils.clamp((p - 0.58) / 0.08, 0, 1);
+    // City is visible from 0.44 until camera is inside workspace (0.82)
+    const cityAlpha = THREE.MathUtils.clamp((p - 0.44) / 0.06, 0, 1);
     if (groupRef.current) {
-      groupRef.current.visible = cityAlpha > 0.01;
+      groupRef.current.visible = cityAlpha > 0.01 && p < 0.84;
     }
 
-    if (p >= 0.58) {
+    if (targetWinGlowRef.current) {
+      // Fade out opaque glow plane as camera enters window (0.72 -> 0.77)
+      targetWinGlowRef.current.opacity =
+        0.88 * (1 - THREE.MathUtils.clamp((p - 0.72) / 0.05, 0, 1));
+    }
+
+    if (p >= 0.44 && p < 0.75) {
       const travelT = reducedMotion
-        ? p > 0.85
+        ? p > 0.66
           ? 1
           : 0.35
-        : THREE.MathUtils.clamp((p - 0.6) / 0.36, 0, 1);
+        : THREE.MathUtils.clamp((p - 0.46) / 0.28, 0, 1);
       const camPos = curve.getPointAt(travelT);
       camera.position.lerp(camPos, 0.14);
       lookTarget.lerpVectors(
@@ -92,7 +100,7 @@ export default function CityScene({ sceneProgressRef, reducedMotion }) {
         THREE.MathUtils.clamp(travelT * 1.25, 0, 1)
       );
       camera.lookAt(lookTarget);
-    } else {
+    } else if (p < 0.44) {
       camera.position.lerp(heroCamPos, 0.12);
       camera.lookAt(heroLookAt);
     }
@@ -170,7 +178,12 @@ export default function CityScene({ sceneProgressRef, reducedMotion }) {
         {/* Warm Interior Glow */}
         <mesh position={[0, 0, 0.05]}>
           <planeGeometry args={tw.dimensions} />
-          <meshBasicMaterial color={tw.glowColor} transparent opacity={0.88} />
+          <meshBasicMaterial
+            ref={targetWinGlowRef}
+            color={tw.glowColor}
+            transparent
+            opacity={0.88}
+          />
         </mesh>
         <pointLight color={tw.glowColor} intensity={2.4} distance={9} position={[0, 0, 1.2]} />
       </group>
