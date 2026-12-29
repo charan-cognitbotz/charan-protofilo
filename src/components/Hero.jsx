@@ -1,12 +1,33 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
 import { PERSONAL_INFO } from '../data';
 import { GithubIcon, LinkedinIcon } from './ui/SocialIcons';
+import { WebGLErrorBoundary, isWebGLAvailable } from './3d/WebGLBoundary';
+
+const AIAgentCanvas = lazy(() => import('./3d/AIAgentCanvas'));
+
+function AgentFallback() {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      className="w-44 h-44 text-white"
+      fill="none"
+      aria-label="AI Engineer Agent"
+    >
+      <rect x="42" y="42" width="116" height="106" stroke="rgba(255,255,255,0.4)" strokeWidth="2" fill="#121216" />
+      <rect x="54" y="68" width="92" height="44" fill="#050507" stroke="#ffffff" strokeWidth="1.5" />
+      <rect x="68" y="84" width="22" height="12" fill="#ff3333" />
+      <rect x="110" y="84" width="22" height="12" fill="#ff3333" />
+      <line x1="60" y1="126" x2="140" y2="126" stroke="#ff3333" strokeWidth="2" />
+    </svg>
+  );
+}
 
 export default function Hero() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [typedText, setTypedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const canRender3D = isWebGLAvailable();
 
   useEffect(() => {
     const currentRole = PERSONAL_INFO.roles[roleIdx];
@@ -35,7 +56,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col justify-between pt-28 sm:pt-32 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-32 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       {/* Faint radial crimson ambient glow */}
       <div
@@ -43,13 +64,13 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="max-w-7xl mx-auto w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+      <div className="max-w-7xl mx-auto w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
         {/* Left Column */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-8 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6"
+          className="lg:col-span-8 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5 sm:space-y-6"
         >
           {/* Eyebrow */}
           <div className="flex items-center gap-3">
@@ -60,7 +81,7 @@ export default function Hero() {
           </div>
 
           {/* Main Name Heading */}
-          <h1 className="font-mono font-bold text-[44px] sm:text-6xl md:text-7xl lg:text-[88px] xl:text-[96px] leading-none tracking-[-0.05em] text-white uppercase">
+          <h1 className="font-mono font-bold text-[42px] sm:text-6xl md:text-7xl lg:text-[88px] xl:text-[96px] leading-none tracking-[-0.05em] text-white uppercase">
             {PERSONAL_INFO.displayName}
           </h1>
 
@@ -76,7 +97,7 @@ export default function Hero() {
           </p>
 
           {/* Status Pill */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-2 border-[1.6px] border-white bg-[#0a0a0a] shadow-[4px_4px_0px_#ff3333] font-mono text-[11px] tracking-widest text-white">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-2 border-[1.6px] border-white bg-[#0a0a0a] shadow-[4px_4px_0px_#ff3333] font-mono text-[10px] sm:text-[11px] tracking-widest text-white">
             <span className="w-2 h-2 bg-[#ff3333] animate-ping" />
             <span>{PERSONAL_INFO.status}</span>
           </div>
@@ -121,52 +142,39 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Column (Desktop): Geometric Cyber-AI Core Emblem */}
+        {/* Right Column (Desktop & Mobile): Interactive 3D AI Agent inside preserved AI_CORE container */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.15 }}
-          className="hidden lg:flex lg:col-span-4 flex-col items-center justify-center relative"
+          className="flex lg:col-span-4 flex-col items-center justify-center relative"
         >
-          <div className="mb-4 px-3 py-1.5 border border-white/40 bg-[#0a0a0a] shadow-[3px_3px_0px_#ff3333] font-mono text-[11px] tracking-widest text-white">
+          <div className="mb-3 sm:mb-4 px-3 py-1.5 border border-white/40 bg-[#0a0a0a] shadow-[3px_3px_0px_#ff3333] font-mono text-[11px] tracking-widest text-white">
             AI_CORE // ACTIVE →
           </div>
 
-          <div className="relative w-72 h-72 border-[1.6px] border-white/25 bg-[#0a0a0a]/80 flex items-center justify-center shadow-[6px_6px_0px_rgba(255,51,51,0.45)]">
+          <div className="relative w-64 h-64 sm:w-72 sm:h-72 border-[1.6px] border-white/25 bg-[#0a0a0a]/80 flex items-center justify-center shadow-[6px_6px_0px_rgba(255,51,51,0.45)]">
             {/* Corner Brackets */}
-            <span className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#ff3333]" />
-            <span className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-[#ff3333]" />
-            <span className="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-[#ff3333]" />
-            <span className="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-[#ff3333]" />
+            <span className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#ff3333] z-20 pointer-events-none" />
+            <span className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-[#ff3333] z-20 pointer-events-none" />
+            <span className="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-[#ff3333] z-20 pointer-events-none" />
+            <span className="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-[#ff3333] z-20 pointer-events-none" />
 
-            {/* Minimalist Geometric Neural SVG */}
-            <svg
-              viewBox="0 0 200 200"
-              className="w-56 h-56 text-white"
-              fill="none"
-              aria-hidden="true"
-            >
-              <polygon
-                points="100,16 178,60 178,140 100,184 22,140 22,60"
-                stroke="rgba(255,255,255,0.35)"
-                strokeWidth="1.5"
-              />
-              <polygon
-                points="100,38 156,70 156,130 100,162 44,130 44,70"
-                stroke="#ff3333"
-                strokeWidth="1.5"
-              />
-              <line x1="100" y1="16" x2="100" y2="184" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
-              <line x1="22" y1="60" x2="178" y2="140" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
-              <line x1="178" y1="60" x2="22" y2="140" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
-              <rect x="92" y="92" width="16" height="16" fill="#ff3333" stroke="#ffffff" strokeWidth="1.5" />
-            </svg>
+            {canRender3D ? (
+              <WebGLErrorBoundary fallback={<AgentFallback />}>
+                <Suspense fallback={<AgentFallback />}>
+                  <AIAgentCanvas />
+                </Suspense>
+              </WebGLErrorBoundary>
+            ) : (
+              <AgentFallback />
+            )}
           </div>
         </motion.div>
       </div>
 
       {/* Bottom Telemetry Strip */}
-      <div className="max-w-7xl mx-auto w-full pt-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] sm:text-xs text-[#888888] relative z-10 border-t border-white/10 mt-10">
+      <div className="max-w-7xl mx-auto w-full pt-8 sm:pt-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] sm:text-xs text-[#888888] relative z-10 border-t border-white/10 mt-8 sm:mt-10">
         <div className="flex flex-wrap items-center gap-4 sm:gap-6">
           <span>SYS.LOC: {PERSONAL_INFO.locationCode}</span>
           <span>LAT: {PERSONAL_INFO.lat}</span>

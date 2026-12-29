@@ -29,8 +29,8 @@ export default function GithubActivity() {
         </div>
       </div>
 
-      {/* Terminal Card */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Terminal Card aligned to max-w-7xl */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative bg-[#0a0a0a] border-[1.6px] border-white shadow-[6px_6px_0px_#ff3333] p-6 sm:p-8">
           {/* Red corner brackets */}
           <span className="absolute -top-1.5 -left-1.5 w-3 h-3 border-t-2 border-l-2 border-[#ff3333]" />

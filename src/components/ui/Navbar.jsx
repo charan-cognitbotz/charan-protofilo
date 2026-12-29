@@ -33,7 +33,7 @@ export default function Navbar({ onOpenTerminal }) {
             : 'bg-transparent py-4 sm:py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3">
           {/* Left: CT Monogram + Label */}
           <a href="#home" className="flex items-center gap-3 shrink-0 group">
             <span className="w-9 h-9 bg-[#ff3333] border-[1.6px] border-white shadow-[3px_3px_0px_#ffffff] flex items-center justify-center font-mono font-bold text-sm text-white group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] transition-transform">
