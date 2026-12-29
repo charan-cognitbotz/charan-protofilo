@@ -1,34 +1,57 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import SmoothScrollProvider from './components/SmoothScrollProvider';
+import Preloader from './components/ui/Preloader';
+import CommandPalette from './components/ui/CommandPalette';
 import Navbar from './components/ui/Navbar';
+import SectionDivider from './components/ui/SectionDivider';
 import Hero from './components/Hero';
-import About from './components/About';
-import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
-import EducationAchievements from './components/EducationAchievements';
-import CurrentFocus from './components/CurrentFocus';
+import GithubActivity from './components/GithubActivity';
+import Journey from './components/Journey';
+import Philosophy from './components/Philosophy';
 import Contact from './components/Contact';
 
 export default function App() {
+  const [loading, setLoading] = useState(true);
+  const [terminalOpen, setTerminalOpen] = useState(false);
+
   return (
     <SmoothScrollProvider>
-      <div className="relative min-h-screen bg-[#060812] text-[#F1F5F9] overflow-x-hidden">
-        {/* Subtle engineering grid overlay */}
-        <div className="fixed inset-0 engineering-grid pointer-events-none z-0" aria-hidden="true" />
+      <div className="relative min-h-screen bg-[#0a0a0a] text-white overflow-x-hidden">
+        {/* Subtle 1px architectural grid */}
+        <div className="fixed inset-0 terminal-grid pointer-events-none z-0" aria-hidden="true" />
 
-        {/* Navigation */}
-        <Navbar />
+        {/* Preloader */}
+        <AnimatePresence>
+          {loading && <Preloader onComplete={() => setLoading(false)} />}
+        </AnimatePresence>
+
+        {/* Command Palette (⌘K) */}
+        <CommandPalette
+          isOpen={terminalOpen}
+          onToggle={() => setTerminalOpen((prev) => !prev)}
+          onClose={() => setTerminalOpen(false)}
+        />
+
+        {/* Header */}
+        <Navbar onOpenTerminal={() => setTerminalOpen(true)} />
 
         {/* Main Content */}
         <main className="relative z-10">
           <Hero />
-          <About />
-          <Experience />
+          <SectionDivider />
           <Skills />
+          <SectionDivider />
           <Projects />
-          <EducationAchievements />
-          <CurrentFocus />
+          <SectionDivider />
+          <GithubActivity />
+          <SectionDivider />
+          <Journey />
+          <SectionDivider />
+          <Philosophy />
+          <SectionDivider />
           <Contact />
         </main>
       </div>

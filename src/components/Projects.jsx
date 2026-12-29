@@ -1,239 +1,181 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X, ArrowRight, Layers } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowRight, ExternalLink } from 'lucide-react';
+import { PROJECTS, PERSONAL_INFO } from '../data';
 import { GithubIcon } from './ui/SocialIcons';
-import { PROJECTS } from '../data';
 
-export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState(null);
-
+function ProjectSlide({ project }) {
   return (
-    <section id="projects" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-slate-400/10">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="mb-12 sm:mb-16 max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent-cyan mb-2">
-            04 / Engineering Work
-          </p>
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink-primary tracking-tight">
-            Selected Case Studies
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-ink-muted">
-            Practical systems built across local LLM inference, real-time campus collaboration, and computer vision.
-          </p>
+    <div className="w-full lg:w-[820px] xl:w-[920px] shrink-0 bg-[#0a0a0a] border-[1.6px] border-white/40 shadow-[6px_6px_0px_rgba(255,255,255,0.18)] p-5 sm:p-8 relative">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        {/* Left: Framed Architecture Visual + Overlapping Red Index Badge */}
+        <div className="md:col-span-5 relative pt-3 pl-3">
+          {/* Red square index badge */}
+          <div className="absolute top-0 left-0 z-20 w-10 h-10 bg-[#ff3333] border-[1.6px] border-white shadow-[3px_3px_0px_#ffffff] flex items-center justify-center font-mono font-bold text-sm text-white">
+            {project.index}
+          </div>
+
+          <div className="border-[1.6px] border-white/35 bg-[#111111] p-5 space-y-4 min-h-[210px] flex flex-col justify-between">
+            <div className="flex items-center justify-between pl-7 font-mono text-[10px] text-[#888888]">
+              <span>SYS.PREVIEW_{project.index}</span>
+              <span className="text-[#ff3333]">● VERIFIED</span>
+            </div>
+
+            <div className="py-4 border-y border-white/15 space-y-2">
+              <p className="font-mono text-xs text-white/90 font-bold tracking-wider">
+                {project.subtitle}
+              </p>
+              <p className="font-mono text-[11px] text-[#888888]">
+                STACK: {project.tech.slice(0, 3).join(' / ')}
+              </p>
+            </div>
+
+            <div className="font-mono text-[10px] text-white/60 flex items-center justify-between">
+              <span>BUILD: PRODUCTION</span>
+              <span>CHARAN_TEJA</span>
+            </div>
+          </div>
         </div>
 
-        {/* Case Study Cards */}
-        <div className="space-y-6 sm:space-y-8">
-          {PROJECTS.map((project, index) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="surface-card rounded-2xl p-6 sm:p-8 hover:border-accent-blue/35 transition-colors"
+        {/* Right: Title, Description, Tech Tags & System Architecture Flow */}
+        <div className="md:col-span-7 space-y-4">
+          <h3 className="font-mono font-black text-xl sm:text-2xl tracking-tight text-white uppercase">
+            {project.title}
+          </h3>
+
+          <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+            {project.description}
+          </p>
+
+          {/* Red-bordered tech tags */}
+          <div className="flex flex-wrap gap-2">
+            {project.tech.map((t) => (
+              <span
+                key={t}
+                className="px-2.5 py-1 border border-[#ff3333]/70 bg-[#ff3333]/10 font-mono text-[10px] font-bold tracking-wider text-white"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+
+          {/* System Architecture Flow Diagram */}
+          <div className="border border-white/25 bg-[#0f0f0f] p-3.5 space-y-2.5">
+            <div className="font-mono text-[10px] font-bold tracking-widest text-white uppercase flex items-center gap-2">
+              <span className="w-2 h-2 bg-[#ff3333] inline-block" />
+              <span>SYSTEM ARCHITECTURE</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {project.architecture.map((node, i) => (
+                <React.Fragment key={node}>
+                  <span className="px-2 py-1 border border-white/30 bg-[#0a0a0a] font-mono text-[10px] text-white">
+                    {node}
+                  </span>
+                  {i < project.architecture.length - 1 && (
+                    <ArrowRight className="w-3 h-3 text-[#ff3333] shrink-0" />
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+
+          {/* Source Link */}
+          <div className="pt-1 flex items-center gap-4">
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="brutal-btn inline-flex items-center gap-2 px-4 py-2 border-[1.6px] border-white bg-[#ff3333] shadow-[3px_3px_0px_#ffffff] font-mono text-xs font-bold uppercase tracking-wider text-white"
             >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                {/* Left: Project Identity & Overview */}
-                <div className="lg:col-span-7 space-y-4">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-accent-cyan px-2.5 py-1 rounded-md bg-accent-cyan/10 border border-accent-cyan/20">
-                      PROJECT {project.number}
-                    </span>
-                    <span className="font-mono text-xs text-ink-muted">
-                      {project.subtitle}
-                    </span>
-                  </div>
+              <GithubIcon className="w-3.5 h-3.5" />
+              <span>SOURCE</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-                  <h3 className="font-heading font-bold text-2xl sm:text-3xl text-ink-primary">
-                    {project.title}
-                  </h3>
+export default function Projects() {
+  const trackRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ['start start', 'end end'],
+  });
 
-                  <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
-                    {project.overview}
-                  </p>
+  const x = useTransform(scrollYProgress, [0, 1], ['0%', '-62%']);
 
-                  {/* My Contribution */}
-                  <div className="p-4 rounded-xl bg-white/[0.025] border border-slate-400/10">
-                    <span className="block font-mono text-[11px] uppercase tracking-wider text-accent-blue mb-1">
-                      My Contribution
-                    </span>
-                    <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                      {project.contribution}
-                    </p>
-                  </div>
+  return (
+    <section id="projects" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto mb-10 sm:mb-14">
+        <div className="flex items-center gap-3 mb-3">
+          <span className="w-6 h-[2px] bg-[#ff3333]" />
+          <h4 className="font-mono text-[11px] tracking-[0.5em] text-[#ff3333]/80 uppercase">
+            // 02 — PORTFOLIO
+          </h4>
+        </div>
+        <h2 className="font-mono font-black text-4xl sm:text-5xl md:text-6xl tracking-[-0.05em] uppercase text-white">
+          FEATURED PROJECTS
+        </h2>
+        <div className="w-20 h-[5px] bg-[#ff3333] mt-3" />
+        <p className="font-mono text-xs text-[#888888] mt-4">
+          Scroll down to explore — each project slides in horizontally.
+        </p>
+      </div>
 
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {project.tech.map((item) => (
-                      <span
-                        key={item}
-                        className="px-2.5 py-1 rounded-md text-xs font-mono bg-obsidian-elevated text-ink-secondary border border-slate-400/15"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+      {/* Desktop: Sticky Horizontal Scroll Track */}
+      <div ref={trackRef} className="hidden lg:block relative h-[220vh]">
+        <div className="sticky top-28 overflow-hidden py-4">
+          <motion.div style={{ x }} className="flex gap-8 pl-8 pr-16">
+            {PROJECTS.map((proj) => (
+              <ProjectSlide key={proj.index} project={proj} />
+            ))}
 
-                {/* Right: System Architecture Flow & Actions */}
-                <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-5 lg:border-l lg:border-slate-400/10 lg:pl-8">
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-muted">
-                      <Layers className="w-3.5 h-3.5 text-accent-cyan" />
-                      <span>System Architecture Flow</span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      {project.architectureFlow.map((step, i) => (
-                        <React.Fragment key={step}>
-                          <span className="px-3 py-1.5 rounded-lg text-xs font-mono text-ink-primary bg-obsidian border border-slate-400/15">
-                            {step}
-                          </span>
-                          {i < project.architectureFlow.length - 1 && (
-                            <ArrowRight className="w-3.5 h-3.5 text-accent-cyan shrink-0" />
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="px-5 py-2.5 min-h-[44px] rounded-xl font-mono text-xs font-semibold uppercase tracking-wider text-white bg-accent-blue hover:bg-accent-blue/90 transition-colors inline-flex items-center gap-2"
-                    >
-                      <span>View Case Study</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </button>
-
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-4 py-2.5 min-h-[44px] rounded-xl font-mono text-xs font-medium text-ink-primary bg-obsidian-elevated hover:bg-white/[0.06] border border-slate-400/15 transition-colors inline-flex items-center gap-2"
-                    >
-                      <GithubIcon className="w-4 h-4" />
-                      <span>GitHub</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </motion.article>
-          ))}
+            {/* Final Card: + MORE PROJECTS COMING SOON */}
+            <div className="w-[460px] shrink-0 bg-[#0a0a0a] border-[1.6px] border-white/40 shadow-[6px_6px_0px_#ff3333] p-8 flex flex-col items-center justify-center text-center space-y-5">
+              <span className="w-12 h-12 border-[1.6px] border-[#ff3333] flex items-center justify-center font-mono text-2xl font-bold text-[#ff3333]">
+                +
+              </span>
+              <h3 className="font-mono font-black text-2xl text-white uppercase">
+                MORE PROJECTS COMING SOON
+              </h3>
+              <p className="font-mono text-xs text-[#888888]">
+                EXPLORE ADDITIONAL REPOSITORIES AND EXPERIMENTS ON GITHUB.
+              </p>
+              <a
+                href={PERSONAL_INFO.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="brutal-btn px-5 py-3 bg-[#ff3333] border-[1.6px] border-white shadow-[4px_4px_0px_#ffffff] font-mono text-xs font-bold tracking-widest uppercase text-white"
+              >
+                VIEW ALL ON GITHUB
+              </a>
+            </div>
+          </motion.div>
         </div>
       </div>
 
-      {/* Case Study Modal */}
-      <AnimatePresence>
-        {selectedProject && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="case-study-title"
+      {/* Mobile & Tablet: Clean Vertical Stack */}
+      <div className="lg:hidden space-y-8 max-w-3xl mx-auto">
+        {PROJECTS.map((proj) => (
+          <ProjectSlide key={proj.index} project={proj} />
+        ))}
+        <div className="bg-[#0a0a0a] border-[1.6px] border-white/40 shadow-[4px_4px_0px_#ff3333] p-6 text-center space-y-4">
+          <h3 className="font-mono font-black text-xl text-white uppercase">
+            + MORE PROJECTS COMING SOON
+          </h3>
+          <a
+            href={PERSONAL_INFO.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="brutal-btn inline-block px-5 py-3 bg-[#ff3333] border-[1.6px] border-white shadow-[4px_4px_0px_#ffffff] font-mono text-xs font-bold tracking-widest uppercase text-white"
           >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedProject(null)}
-              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
-            />
-
-            <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.98 }}
-              transition={{ duration: 0.22 }}
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#0B1020] border border-slate-400/20 p-6 sm:p-8 z-10 shadow-2xl space-y-6"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="font-mono text-xs text-accent-cyan">
-                    PROJECT {selectedProject.number} · {selectedProject.subtitle}
-                  </span>
-                  <h3
-                    id="case-study-title"
-                    className="font-heading font-bold text-2xl sm:text-3xl text-ink-primary mt-1"
-                  >
-                    {selectedProject.title}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(null)}
-                  aria-label="Close case study"
-                  className="p-2 min-h-[40px] min-w-[40px] rounded-lg bg-white/5 hover:bg-white/10 text-ink-muted hover:text-white transition-colors flex items-center justify-center"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              <div className="space-y-4 text-sm text-ink-secondary leading-relaxed">
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-accent-blue mb-1">
-                    Problem Addressed
-                  </h4>
-                  <p>{selectedProject.problem}</p>
-                </div>
-
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-accent-blue mb-1">
-                    Technical Architecture
-                  </h4>
-                  <p>{selectedProject.architecture}</p>
-                </div>
-
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-accent-blue mb-1.5">
-                    Key Implementation Details
-                  </h4>
-                  <ul className="space-y-2">
-                    {selectedProject.implementation.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan shrink-0 mt-2" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-accent-blue mb-1">
-                    My Contribution
-                  </h4>
-                  <p>{selectedProject.contribution}</p>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-slate-400/10 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {selectedProject.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2.5 py-1 rounded text-xs font-mono bg-obsidian text-ink-secondary border border-slate-400/15"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href={selectedProject.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-5 py-2.5 min-h-[44px] rounded-xl font-mono text-xs font-semibold uppercase tracking-wider text-white bg-accent-blue hover:bg-accent-blue/90 transition-colors inline-flex items-center gap-2"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>View Repository</span>
-                </a>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+            VIEW ALL ON GITHUB
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

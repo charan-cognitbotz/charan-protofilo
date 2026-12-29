@@ -1,122 +1,269 @@
-import React, { Suspense, lazy } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Download, ArrowUpRight, ArrowUp } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './ui/SocialIcons';
+import React, { useState } from 'react';
+import { Mail, Phone, Copy, Check, Share2 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data';
-import { WebGLErrorBoundary, isWebGLAvailable } from './3d/WebGLBoundary';
-
-const ClosingNeuralCanvas = lazy(() => import('./3d/ClosingNeuralCanvas'));
+import { GithubIcon, LinkedinIcon } from './ui/SocialIcons';
 
 export default function Contact() {
-  const canRender3D = isWebGLAvailable();
+  const [copied, setCopied] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', payload: '' });
+  const [sent, setSent] = useState(false);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(PERSONAL_INFO.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSent(true);
+    setFormData({ name: '', email: '', payload: '' });
   };
 
   return (
-    <section
-      id="contact"
-      className="relative pt-24 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 border-t border-slate-400/10 overflow-hidden"
-    >
-      {/* Subtle 3D Evolving Neural Particle Field */}
-      {canRender3D && (
-        <WebGLErrorBoundary fallback={null}>
-          <Suspense fallback={null}>
-            <ClosingNeuralCanvas />
-          </Suspense>
-        </WebGLErrorBoundary>
-      )}
+    <section id="contact" className="relative pt-20 sm:pt-28 pb-12 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+        <div className="flex items-center gap-3">
+          <span className="w-6 h-[2px] bg-[#ff3333]" />
+          <h4 className="font-mono text-[11px] tracking-[0.5em] text-[#ff3333]/80 uppercase">
+            // 06 — GET IN TOUCH
+          </h4>
+        </div>
+      </div>
 
-      <div className="max-w-4xl mx-auto relative z-10 text-center space-y-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="space-y-4"
-        >
-          <p className="font-mono text-xs uppercase tracking-widest text-accent-cyan">
-            07 / Contact
-          </p>
-          <h2 className="font-heading font-bold text-3xl sm:text-5xl text-gradient-brand tracking-tight">
-            Let&apos;s Build Something Intelligent.
-          </h2>
-          <p className="text-sm sm:text-lg text-ink-secondary max-w-2xl mx-auto leading-relaxed">
-            I&apos;m always interested in meaningful engineering challenges, innovative AI applications, and opportunities to collaborate on impactful products.
-          </p>
-        </motion.div>
-
-        {/* Primary Contact Actions */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="flex flex-wrap items-center justify-center gap-3 sm:gap-4"
-        >
-          <a
-            href={`mailto:${PERSONAL_INFO.email}`}
-            className="px-6 py-3.5 min-h-[46px] rounded-xl font-mono text-xs font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-accent-blue to-accent-violet hover:opacity-95 transition-opacity inline-flex items-center gap-2 shadow-lg shadow-accent-blue/20"
-          >
-            <Mail className="w-4 h-4" />
-            <span>Contact Me</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
-
-          <a
-            href={PERSONAL_INFO.resumePath}
-            download="Kumpatla_Charan_Teja_Resume.pdf"
-            className="px-6 py-3.5 min-h-[46px] rounded-xl font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary bg-obsidian-surface hover:bg-obsidian-elevated border border-slate-400/20 hover:border-accent-cyan/40 transition-colors inline-flex items-center gap-2"
-          >
-            <Download className="w-4 h-4 text-accent-cyan" />
-            <span>Download Resume</span>
-          </a>
-        </motion.div>
-
-        {/* Direct Links Strip */}
-        <div className="surface-card rounded-2xl p-5 sm:p-6 max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-          <a
-            href={`mailto:${PERSONAL_INFO.email}`}
-            className="text-ink-secondary hover:text-accent-cyan transition-colors break-all"
-          >
-            {PERSONAL_INFO.email}
-          </a>
-
-          <div className="flex items-center gap-3">
-            <a
-              href={PERSONAL_INFO.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="px-3.5 py-2 min-h-[40px] rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-slate-400/15 text-ink-primary inline-flex items-center gap-2 transition-colors"
+      {/* Marquee Heading */}
+      <div className="overflow-hidden border-y border-white/15 py-3 mb-14">
+        <div className="animate-marquee">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <h2
+              key={i}
+              className="font-mono font-black text-4xl sm:text-5xl md:text-6xl tracking-[-0.05em] uppercase text-white mx-6 whitespace-nowrap"
             >
-              <GithubIcon className="w-4 h-4" />
-              <span>GitHub</span>
-            </a>
-            <a
-              href={PERSONAL_INFO.linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="px-3.5 py-2 min-h-[40px] rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-slate-400/15 text-ink-primary inline-flex items-center gap-2 transition-colors"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-              <span>LinkedIn</span>
-            </a>
+              CONTACT ME <span className="text-[#ff3333]">//</span>
+            </h2>
+          ))}
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-20">
+          {/* Left Column: Direct Channels */}
+          <div className="lg:col-span-5 space-y-6">
+            <h3 className="font-mono font-bold text-2xl sm:text-3xl text-white uppercase">
+              INITIATE TRANSMISSION
+            </h3>
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+              Open to AI Engineering, Full-Stack Developer roles, and impactful engineering collaborations.
+            </p>
+
+            <div className="space-y-4 pt-2">
+              {/* Email Row */}
+              <div className="border-[1.6px] border-white/30 bg-[#0a0a0a] p-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-10 h-10 border border-white/30 flex items-center justify-center shrink-0 text-[#ff3333]">
+                    <Mail className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-mono text-[10px] text-[#888888] uppercase">EMAIL</div>
+                    <a
+                      href={`mailto:${PERSONAL_INFO.email}`}
+                      className="font-mono text-xs sm:text-sm text-white hover:text-[#ff3333] transition-colors truncate block"
+                    >
+                      {PERSONAL_INFO.email}
+                    </a>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="p-2 border border-white/30 hover:border-white text-white shrink-0 transition-colors"
+                >
+                  {copied ? <Check className="w-4 h-4 text-[#10b981]" /> : <Copy className="w-4 h-4" />}
+                </button>
+              </div>
+
+              {/* Phone Row */}
+              <div className="border-[1.6px] border-white/30 bg-[#0a0a0a] p-4 flex items-center gap-3">
+                <span className="w-10 h-10 border border-white/30 flex items-center justify-center shrink-0 text-[#ff3333]">
+                  <Phone className="w-4 h-4" />
+                </span>
+                <div>
+                  <div className="font-mono text-[10px] text-[#888888] uppercase">PHONE</div>
+                  <a
+                    href={`tel:${PERSONAL_INFO.phone}`}
+                    className="font-mono text-xs sm:text-sm text-white hover:text-[#ff3333] transition-colors"
+                  >
+                    {PERSONAL_INFO.phone}
+                  </a>
+                </div>
+              </div>
+
+              {/* Connect Row */}
+              <div className="border-[1.6px] border-white/30 bg-[#0a0a0a] p-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="w-10 h-10 border border-white/30 flex items-center justify-center shrink-0 text-[#ff3333]">
+                    <Share2 className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <div className="font-mono text-[10px] text-[#888888] uppercase">CONNECT</div>
+                    <div className="font-mono text-xs text-white/80">GITHUB / LINKEDIN</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={PERSONAL_INFO.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GitHub"
+                    className="p-2 border border-white/30 hover:border-white text-white transition-colors"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={PERSONAL_INFO.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn"
+                    className="p-2 border border-white/30 hover:border-white text-white transition-colors"
+                  >
+                    <LinkedinIcon className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Neo-Brutalist Send Message Form */}
+          <div className="lg:col-span-7">
+            <div className="bg-[#0a0a0a] border-[1.6px] border-white shadow-[6px_6px_0px_#666666] p-6 sm:p-8">
+              <h3 className="font-mono font-bold text-lg sm:text-xl text-white uppercase mb-6 pb-3 border-b border-white/15">
+                SEND MESSAGE
+              </h3>
+
+              {sent ? (
+                <div className="py-10 text-center space-y-4">
+                  <p className="font-mono text-sm text-[#10b981] font-bold">
+                    [ STATUS: TRANSMISSION_RECEIVED ]
+                  </p>
+                  <p className="text-xs text-white/75">
+                    Thank you for reaching out. Charan Teja will respond shortly.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSent(false)}
+                    className="brutal-btn px-5 py-2.5 border border-white font-mono text-xs uppercase text-white"
+                  >
+                    SEND ANOTHER
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div>
+                    <label htmlFor="contact-name" className="block font-mono text-xs text-white/80 mb-2">
+                      [ NAME ]
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="ENTER_YOUR_NAME"
+                      className="w-full px-4 py-3 bg-[#111111] border border-white/30 focus:border-[#ff3333] focus:outline-none font-mono text-xs sm:text-sm text-white placeholder-[#666666]"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-email" className="block font-mono text-xs text-white/80 mb-2">
+                      [ EMAIL_ADDRESS ]
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="YOU@DOMAIN.COM"
+                      className="w-full px-4 py-3 bg-[#111111] border border-white/30 focus:border-[#ff3333] focus:outline-none font-mono text-xs sm:text-sm text-white placeholder-[#666666]"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-payload" className="block font-mono text-xs text-white/80 mb-2">
+                      [ DATA_PAYLOAD ]
+                    </label>
+                    <textarea
+                      id="contact-payload"
+                      name="payload"
+                      required
+                      rows={4}
+                      value={formData.payload}
+                      onChange={(e) => setFormData({ ...formData, payload: e.target.value })}
+                      placeholder="ENTER_MESSAGE_DETAILS..."
+                      className="w-full px-4 py-3 bg-[#111111] border border-white/30 focus:border-[#ff3333] focus:outline-none font-mono text-xs sm:text-sm text-white placeholder-[#666666] resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="brutal-btn w-full py-3.5 bg-[#ff3333] border-[1.6px] border-white shadow-[4px_4px_0px_#ffffff] font-mono text-xs sm:text-sm font-bold tracking-widest uppercase text-white"
+                  >
+                    [ SEND MESSAGE ]
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
 
         {/* Footer */}
-        <footer className="pt-12 mt-12 border-t border-slate-400/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
-          <p>© {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved.</p>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="px-3.5 py-2 min-h-[40px] rounded-lg bg-obsidian-surface hover:bg-obsidian-elevated border border-slate-400/15 text-ink-secondary hover:text-white transition-colors inline-flex items-center gap-1.5"
-            aria-label="Back to top"
-          >
-            <ArrowUp className="w-3.5 h-3.5 text-accent-cyan" />
-            <span>Back to Top</span>
-          </button>
+        <footer className="pt-10 border-t border-white/20 space-y-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="w-8 h-8 bg-[#ff3333] border border-white flex items-center justify-center font-mono font-bold text-xs text-white">
+                {PERSONAL_INFO.monogram}
+              </span>
+              <span className="font-mono text-xs tracking-widest text-white uppercase">
+                DEVELOPER PORTFOLIO
+              </span>
+              <span className="px-2.5 py-1 border border-white/30 font-mono text-[10px] text-[#888888] uppercase">
+                AI ENGINEER | FULL-STACK
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs text-white/80">
+              <a href="#home" className="hover:text-[#ff3333] transition-colors">HOME</a>
+              <a href="#skills" className="hover:text-[#ff3333] transition-colors">SKILLS</a>
+              <a href="#projects" className="hover:text-[#ff3333] transition-colors">PROJECTS</a>
+              <a href="#journey" className="hover:text-[#ff3333] transition-colors">JOURNEY</a>
+              <a href="#contact" className="hover:text-[#ff3333] transition-colors">CONTACT</a>
+              <a
+                href={PERSONAL_INFO.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="hover:text-[#ff3333]"
+              >
+                <GithubIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={PERSONAL_INFO.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="hover:text-[#ff3333]"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          <div className="pt-6 border-t border-white/10 font-mono text-[11px] text-[#888888]">
+            © {new Date().getFullYear()} {PERSONAL_INFO.name.toUpperCase()}. ALL RIGHTS RESERVED.
+          </div>
         </footer>
       </div>
     </section>
