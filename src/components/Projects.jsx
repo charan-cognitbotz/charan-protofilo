@@ -139,7 +139,7 @@ export default function Projects() {
       {/* Desktop: Working Sticky Horizontal Scroll Track (enabled by overflow-x-clip) */}
       <div ref={trackRef} className="hidden lg:block relative h-[240vh] z-10">
         <div className="sticky top-28 overflow-hidden py-4 max-w-7xl mx-auto">
-          <motion.div style={{ x }} className="flex gap-16 pr-16 items-center">
+          <motion.div style={{ x }} className="flex gap-16 pr-24 items-center">
             {PROJECTS.map((proj) => (
               <ProjectSlide key={proj.index} project={proj} />
             ))}

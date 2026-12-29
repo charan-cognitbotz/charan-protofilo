@@ -21,7 +21,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative pt-20 sm:pt-28 pb-12 overflow-hidden">
+    <section id="contact" className="relative pt-20 sm:pt-28 pb-20 md:pb-12 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
         <div className="flex items-center gap-3">
           <span className="w-6 h-[2px] bg-[#ff3333]" />
@@ -236,30 +236,34 @@ export default function Contact() {
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs text-white/80">
-              <a href="#home" className="hover:text-[#ff3333] transition-colors">HOME</a>
-              <a href="#skills" className="hover:text-[#ff3333] transition-colors">SKILLS</a>
-              <a href="#projects" className="hover:text-[#ff3333] transition-colors">PROJECTS</a>
-              <a href="#journey" className="hover:text-[#ff3333] transition-colors">JOURNEY</a>
-              <a href="#contact" className="hover:text-[#ff3333] transition-colors">CONTACT</a>
-              <a
-                href={PERSONAL_INFO.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="hover:text-[#ff3333]"
-              >
-                <GithubIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={PERSONAL_INFO.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="hover:text-[#ff3333]"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-              </a>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-6 font-mono text-xs text-white/80">
+              <div className="flex flex-wrap items-center gap-4">
+                <a href="#home" className="hover:text-[#ff3333] transition-colors">HOME</a>
+                <a href="#skills" className="hover:text-[#ff3333] transition-colors">SKILLS</a>
+                <a href="#projects" className="hover:text-[#ff3333] transition-colors">PROJECTS</a>
+                <a href="#journey" className="hover:text-[#ff3333] transition-colors">JOURNEY</a>
+                <a href="#contact" className="hover:text-[#ff3333] transition-colors">CONTACT</a>
+              </div>
+              <div className="flex items-center gap-3">
+                <a
+                  href={PERSONAL_INFO.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  className="hover:text-[#ff3333]"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href={PERSONAL_INFO.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="hover:text-[#ff3333]"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
 
