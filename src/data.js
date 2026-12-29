@@ -1,13 +1,9 @@
 export const PERSONAL_INFO = {
   name: "Kumpatla Charan Teja",
-  displayName: "CHARAN TEJA",
+  shortName: "Charan Teja",
   monogram: "CT",
-  roles: ["AI ENGINEER", "FULL-STACK DEVELOPER", "TEAM LEAD"],
-  bio: "Final-year B.Tech CSE (Artificial Intelligence) student at KIET & Team Lead at KHUB / RCTS Lab, IIIT Hyderabad. Building intelligent AI applications and scalable full-stack software.",
-  status: "STATUS: OPEN_TO_OPPORTUNITIES",
-  locationCode: "AP, IN",
-  lat: "16.9891° N",
-  lng: "82.2475° E",
+  role: "AI Engineer & Full-Stack Developer",
+  location: "Andhra Pradesh, India",
   email: "charannaidukumpatla104@gmail.com",
   phone: "+91 9182242104",
   githubUsername: "Charan4311",
@@ -15,146 +11,169 @@ export const PERSONAL_INFO = {
   linkedinUrl: "https://www.linkedin.com/in/charan-teja-kumpatla-350141302/",
   resumePath: "/assets/Charan_Teja_Resume.pdf",
   profileImg: "/assets/profile.jpg",
+  statement:
+    "Helping turn ideas into intelligent applications and scalable full-stack software. Combining AI engineering with clean product execution.",
+  aboutDetail:
+    "Final-year B.Tech Computer Science and Engineering (Artificial Intelligence) student at KIET (affiliated with JNTUK), with practical full-stack, backend API, and AI application experience through KHUB / RCTS Lab at IIIT Hyderabad.",
 };
-
-export const SKILL_TABS = [
-  { id: "ALL", label: "ALL" },
-  { id: "AI_ML", label: "AI & ML" },
-  { id: "BACKEND_DB", label: "BACKEND & DB" },
-  { id: "FRONTEND_TOOLS", label: "FRONTEND & TOOLS" },
-];
-
-export const SKILLS_LIST = [
-  { name: "PYTHON", category: "AI_ML", shadow: "#3b82f6" },
-  { name: "JAVASCRIPT", category: "FRONTEND_TOOLS", shadow: "#facc15" },
-  { name: "SQL", category: "BACKEND_DB", shadow: "#22d3ee" },
-  { name: "REACT.JS", category: "FRONTEND_TOOLS", shadow: "#22d3ee" },
-  { name: "HTML5", category: "FRONTEND_TOOLS", shadow: "#fb923c" },
-  { name: "CSS3", category: "FRONTEND_TOOLS", shadow: "#3b82f6" },
-  { name: "TAILWIND CSS", category: "FRONTEND_TOOLS", shadow: "#22d3ee" },
-  { name: "NODE.JS", category: "BACKEND_DB", shadow: "#10b981" },
-  { name: "EXPRESS.JS", category: "BACKEND_DB", shadow: "#ffffff" },
-  { name: "FASTAPI", category: "BACKEND_DB", shadow: "#10b981" },
-  { name: "REST APIS", category: "BACKEND_DB", shadow: "#ff3333" },
-  { name: "MONGODB", category: "BACKEND_DB", shadow: "#10b981" },
-  { name: "MYSQL", category: "BACKEND_DB", shadow: "#3b82f6" },
-  { name: "MACHINE LEARNING", category: "AI_ML", shadow: "#ff3333" },
-  { name: "LLMS", category: "AI_ML", shadow: "#a855f7" },
-  { name: "RAG", category: "AI_ML", shadow: "#22d3ee" },
-  { name: "LORA WORKFLOW", category: "AI_ML", shadow: "#fb923c" },
-  { name: "GIT", category: "FRONTEND_TOOLS", shadow: "#fb923c" },
-  { name: "GITHUB", category: "FRONTEND_TOOLS", shadow: "#ffffff" },
-  { name: "DOCKER", category: "FRONTEND_TOOLS", shadow: "#3b82f6" },
-  { name: "AWS (EXPLORING)", category: "FRONTEND_TOOLS", shadow: "#facc15" },
-];
 
 export const PROJECTS = [
   {
+    id: "student-learning-assistant",
     index: "01",
-    title: "STUDENT LEARNING ASSISTANT",
-    subtitle: "LOCAL AI TUTORING SYSTEM",
-    description:
-      "AI-powered learning assistant built with a React chat interface, FastAPI backend, and locally hosted Qwen2.5-3B-Instruct via Ollama. Contributed to application development and LoRA fine-tuning dataset preparation.",
-    tech: ["REACT", "FASTAPI", "OLLAMA", "QWEN2.5-3B", "LORA"],
-    architecture: ["REACT UI", "FASTAPI", "OLLAMA", "QWEN2.5-3B"],
+    title: "Student Learning Assistant",
+    category: "AI Engineering & Full-Stack",
+    year: "2026",
+    subtitle: "Local AI Tutoring System",
+    overview:
+      "An AI-powered learning assistant supporting students through intelligent question answering and locally hosted LLM inference without depending on third-party cloud APIs.",
+    problem:
+      "Students studying programming and core CS concepts need immediate, contextual explanations without costly cloud LLM dependencies.",
+    architecture:
+      "React chat interface connected to a FastAPI backend serving a locally hosted Qwen2.5-3B-Instruct model via Ollama.",
+    architectureFlow: ["React Chat UI", "FastAPI Backend", "Ollama Runtime", "Qwen2.5-3B (LoRA)"],
+    contribution:
+      "Contributed to application development and LoRA fine-tuning dataset preparation for CS educational responses.",
+    tech: ["React", "FastAPI", "Ollama", "Qwen2.5-3B-Instruct", "LoRA"],
     image: "/assets/projects/student-learning-assistant.jpg",
     githubUrl: "https://github.com/RCTS-K-Hub/Team18_cohort_2026",
+    color: "#1C1D20",
   },
   {
+    id: "proxmeet",
     index: "02",
-    title: "PROXMEET",
-    subtitle: "SMART CAMPUS NETWORKING & PEER LEARNING",
-    description:
-      "Real-time communication and peer collaboration platform developed at KHUB (Team 09). Built responsive React + Vite + Tailwind CSS interfaces and integrated JWT auth, REST APIs, Socket.IO, and MongoDB Atlas.",
-    tech: ["REACT", "VITE", "NODE.JS", "EXPRESS", "MONGODB", "SOCKET.IO", "JWT"],
-    architecture: ["REACT + VITE", "JWT AUTH", "EXPRESS + IO", "MONGODB ATLAS"],
+    title: "ProxMeet",
+    category: "Full-Stack & Real-Time",
+    year: "2025–2026",
+    subtitle: "Smart Campus Networking & Peer Learning Platform",
+    overview:
+      "A real-time campus networking and peer learning platform built by Team 09 at KHUB / RCTS Lab, IIIT Hyderabad to connect students for collaboration and messaging.",
+    problem:
+      "Campus peers needed a unified real-time platform to discover study collaborators, communicate, and share resources smoothly.",
+    architecture:
+      "React + Vite + Tailwind CSS frontend integrated with a Node.js and Express.js backend, MongoDB Atlas, JWT authentication, and Socket.IO.",
+    architectureFlow: ["React + Vite UI", "JWT Auth", "Express + Socket.IO", "MongoDB Atlas"],
+    contribution:
+      "Developed responsive frontend interfaces, integrated REST APIs, and participated in debugging, testing, and collaborative execution.",
+    tech: ["React.js", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB Atlas", "Socket.IO", "JWT"],
     image: "/assets/projects/proxmeet.jpg",
     githubUrl: "https://github.com/Charan4311/proxmeet_9",
     demoUrl: "https://proxmeet9.vercel.app/",
+    color: "#222634",
   },
   {
+    id: "hand-gesture-recognition",
     index: "03",
-    title: "HAND GESTURE RECOGNITION",
-    subtitle: "COMPUTER VISION PIPELINE",
-    description:
-      "Computer vision application recognizing predefined hand gestures in real time using Python and OpenCV image processing, contour extraction, and frame classification.",
-    tech: ["PYTHON", "OPENCV"],
-    architecture: ["CAMERA FEED", "PREPROCESS", "CONTOURS", "GESTURE ID"],
+    title: "Hand Gesture Recognition",
+    category: "Computer Vision",
+    year: "2025",
+    subtitle: "Image Processing & Gesture Pipeline",
+    overview:
+      "A computer vision application designed to detect and recognize predefined hand gestures from live camera frames using classical image processing in OpenCV.",
+    problem:
+      "Lightweight, camera-based touchless gesture recognition without requiring heavy deep-learning compute.",
+    architecture:
+      "Video capture piped through preprocessing, color-space filtering, contour detection, and gesture classification in Python + OpenCV.",
+    architectureFlow: ["Camera Input", "Preprocessing", "Contour Detection", "Gesture Output"],
+    contribution:
+      "Designed and implemented the Python and OpenCV image processing pipeline for hand movement and gesture identification.",
+    tech: ["Python", "OpenCV"],
     image: "/assets/projects/hand-gesture.jpg",
     githubUrl: "https://github.com/charannaidukumpatla/Hand-Gesture-Recognition",
+    color: "#1B1E24",
   },
 ];
 
-export const JOURNEY_ITEMS = [
+export const EXPERIENCES = [
   {
-    title: "TEAM LEAD — KHUB",
-    subtitle: "KHUB / RCTS LAB, IIIT HYDERABAD",
-    badge: "AUG 2026 – PRESENT",
-    badgeColor: "#ff3333",
-    description:
-      "Leading a development team of 8 members, coordinating tasks, project planning, technical discussions, and team execution.",
+    id: "team-lead",
+    role: "Team Lead",
+    org: "KHUB / RCTS Lab, IIIT Hyderabad",
+    period: "Aug 2026 – Present",
+    current: true,
+    summary: "Leading a development team of 8 members across planning, task coordination, and delivery.",
+    points: [
+      "Leading a development team of 8 members.",
+      "Coordinating tasks and project planning.",
+      "Facilitating technical discussions and supporting team execution.",
+    ],
   },
   {
-    title: "JUNIOR DEVELOPER — KHUB",
-    subtitle: "KHUB / RCTS LAB, IIIT HYDERABAD",
-    badge: "AUG 2025 – APR 2026",
-    badgeColor: "#a855f7",
-    description:
-      "Contributed to ProxMeet frontend development, REST API integration, debugging, testing, and team collaboration.",
+    id: "junior-dev",
+    role: "Junior Developer",
+    org: "KHUB / RCTS Lab, IIIT Hyderabad",
+    period: "Aug 2025 – Apr 2026",
+    current: false,
+    summary: "Contributed to ProxMeet frontend development, REST API integration, and debugging.",
+    points: [
+      "Contributed to the development of ProxMeet (Team 09).",
+      "Worked on frontend development and API integration.",
+      "Participated in debugging, testing, and team collaboration.",
+    ],
   },
   {
-    title: "WINTER INTERN — RCTS LAB",
-    subtitle: "RCTS LAB, IIIT HYDERABAD",
-    badge: "DEC 2024 – JAN 2025",
-    badgeColor: "#ffffff",
-    description:
-      "Participated in software development activities, application testing, debugging, and mentored engineering tasks.",
-  },
-  {
-    title: "BEST PERFORMER OF KHUB",
-    subtitle: "KHUB RECOGNITION",
-    badge: "HONOR",
-    badgeColor: "#facc15",
-    description:
-      "Recognized as Best Performer of KHUB for consistent execution, collaboration, and technical quality.",
-  },
-  {
-    title: "TCS CODEVITA SEASON 13",
-    subtitle: "GLOBAL COMPETITIVE CODING",
-    badge: "RANK 1552",
-    badgeColor: "#22d3ee",
-    description:
-      "Secured Rank 1552 in TCS CodeVita Season 13 competitive programming challenge.",
-  },
-  {
-    title: "CISCO NETWORKING BASICS",
-    subtitle: "CISCO NETWORKING ACADEMY",
-    badge: "CERTIFIED",
-    badgeColor: "#10b981",
-    description:
-      "Completed foundational certification in computer networking principles, protocols, and architecture.",
-  },
-  {
-    title: "B.TECH CSE (AI) — KIET",
-    subtitle: "KAKINADA INSTITUTE OF ENGINEERING & TECHNOLOGY (JNTUK)",
-    badge: "2023–2027 · 7.79/10",
-    badgeColor: "#3b82f6",
-    description:
-      "Bachelor of Technology in Computer Science and Engineering (Artificial Intelligence). CGPA: 7.79 / 10.",
+    id: "winter-intern",
+    role: "Winter Intern",
+    org: "RCTS Lab",
+    period: "Dec 2024 – Jan 2025",
+    current: false,
+    summary: "Software development, testing, and debugging under RCTS Lab mentorship.",
+    points: [
+      "Participated in software development activities.",
+      "Worked on testing, debugging, and mentored development tasks.",
+    ],
   },
 ];
 
-export const PHILOSOPHY_WORDS = [
+export const SKILL_GROUPS = [
   {
-    word: "AI SYSTEMS",
-    caption: "LLMS, RAG WORKFLOWS & APPLIED INTELLIGENCE",
+    group: "Programming",
+    items: ["Python", "JavaScript", "SQL"],
   },
   {
-    word: "BACKEND",
-    caption: "FASTAPI, NODE.JS & SCALABLE REST APIS",
+    group: "Frontend",
+    items: ["React.js"],
   },
   {
-    word: "FULL-STACK",
-    caption: "REACT, CLEAN INTERFACES & END-TO-END DELIVERY",
+    group: "Backend",
+    items: ["Node.js", "Express.js", "FastAPI", "REST APIs"],
+  },
+  {
+    group: "Databases",
+    items: ["MongoDB", "MySQL"],
+  },
+  {
+    group: "Artificial Intelligence",
+    items: ["Machine Learning", "Large Language Models", "Retrieval-Augmented Generation"],
+  },
+  {
+    group: "Tools & Cloud",
+    items: ["Git", "GitHub", "Docker", "AWS (Exploring)"],
+  },
+];
+
+export const EDUCATION = {
+  institution: "Kakinada Institute of Engineering and Technology (KIET)",
+  affiliation: "Affiliated with JNTUK",
+  degree: "B.Tech — Computer Science and Engineering (Artificial Intelligence)",
+  period: "2023 – 2027",
+  cgpa: "7.79 / 10",
+};
+
+export const ACHIEVEMENTS = [
+  {
+    title: "Best Performer of KHUB",
+    label: "Recognition",
+    detail: "Recognized for technical execution, leadership, and collaboration within KHUB / RCTS Lab.",
+  },
+  {
+    title: "TCS CodeVita Season 13 — Rank 1552",
+    label: "Competitive Coding",
+    detail: "Achieved global Rank 1552 in TCS CodeVita Season 13.",
+  },
+  {
+    title: "Cisco Networking Basics",
+    label: "Certification",
+    detail: "Foundational certification in networking protocols, topologies, and architecture.",
   },
 ];
