@@ -74,24 +74,23 @@ export default function CityScene({ sceneProgressRef, reducedMotion }) {
 
   useFrame(() => {
     const p = sceneProgressRef.current;
-    // City is visible from 0.44 until camera is inside workspace (0.82)
-    const cityAlpha = THREE.MathUtils.clamp((p - 0.44) / 0.06, 0, 1);
+    // City is visible from CITY_REVEAL (0.32) through COME_IN_REVEAL (0.64)
     if (groupRef.current) {
-      groupRef.current.visible = cityAlpha > 0.01 && p < 0.84;
+      groupRef.current.visible = p >= 0.32 && p < 0.64;
     }
 
     if (targetWinGlowRef.current) {
-      // Fade out opaque glow plane as camera enters window (0.72 -> 0.77)
+      // Fade out opaque glow plane as camera enters window (0.52 -> 0.58)
       targetWinGlowRef.current.opacity =
-        0.88 * (1 - THREE.MathUtils.clamp((p - 0.72) / 0.05, 0, 1));
+        0.88 * (1 - THREE.MathUtils.clamp((p - 0.52) / 0.06, 0, 1));
     }
 
-    if (p >= 0.44 && p < 0.75) {
+    if (p >= 0.32 && p < 0.54) {
       const travelT = reducedMotion
-        ? p > 0.66
+        ? p > 0.48
           ? 1
           : 0.35
-        : THREE.MathUtils.clamp((p - 0.46) / 0.28, 0, 1);
+        : THREE.MathUtils.clamp((p - 0.32) / 0.22, 0, 1);
       const camPos = curve.getPointAt(travelT);
       camera.position.lerp(camPos, 0.14);
       lookTarget.lerpVectors(
@@ -100,7 +99,7 @@ export default function CityScene({ sceneProgressRef, reducedMotion }) {
         THREE.MathUtils.clamp(travelT * 1.25, 0, 1)
       );
       camera.lookAt(lookTarget);
-    } else if (p < 0.44) {
+    } else if (p < 0.32) {
       camera.position.lerp(heroCamPos, 0.12);
       camera.lookAt(heroLookAt);
     }

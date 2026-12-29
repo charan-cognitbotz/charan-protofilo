@@ -27,18 +27,18 @@ export default function WorkspaceScene({
 
   useFrame(() => {
     const p = sceneProgressRef.current;
-    // Workspace becomes visible just before window entry (0.70)
-    const active = p >= 0.7;
+    // Workspace stays mounted from window approach (0.50) until Daytime City (0.965)
+    const active = p >= 0.5 && p < 0.965;
     if (groupRef.current) {
       groupRef.current.visible = active;
     }
 
-    if (p >= 0.75 && p < 0.86 && !selectedLootId) {
+    if (p >= 0.54 && p < 0.78 && !selectedLootId) {
       const travelT = reducedMotion
-        ? p > 0.85
+        ? p > 0.66
           ? 1
           : 0.25
-        : THREE.MathUtils.clamp((p - 0.75) / 0.22, 0, 1);
+        : THREE.MathUtils.clamp((p - 0.54) / 0.22, 0, 1);
       const camPos = curve.getPointAt(travelT);
       camera.position.lerp(camPos, 0.14);
       lookTarget.lerpVectors(lookStart, lookEnd, THREE.MathUtils.clamp(travelT * 1.15, 0, 1));

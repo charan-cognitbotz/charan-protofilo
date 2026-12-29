@@ -257,7 +257,11 @@ export default function EarthHero({
       {import.meta.env.DEV && (
         <div className="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2 max-w-[92vw]">
           {devOpen && (
-            <div className="flex flex-wrap justify-end gap-1.5 p-2 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/15">
+            <div className="flex flex-col items-end gap-1.5 p-2.5 rounded-xl bg-slate-950/90 backdrop-blur-md border border-white/15">
+              <div className="font-mono text-[10px] text-sky-300/90 px-1">
+                STAGE: {activeStage} · PROGRESS: {(sceneProgress * 100).toFixed(1)}%
+              </div>
+              <div className="flex flex-wrap justify-end gap-1.5">
               {onTriggerDissolve && (
                 <button
                   type="button"
@@ -380,6 +384,7 @@ export default function EarthHero({
                   Replay Intro
                 </button>
               )}
+              </div>
             </div>
           )}
           <button
