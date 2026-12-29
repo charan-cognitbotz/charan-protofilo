@@ -8,6 +8,19 @@ export default function CinematicIntro({ onComplete }) {
   const [stage, setStage] = useState('loading');
   const [solidOpacity, setSolidOpacity] = useState(0);
   const [replayKey, setReplayKey] = useState(0);
+  const [textBounds, setTextBounds] = useState(null);
+  const h1Ref = useRef(null);
+
+  useEffect(() => {
+    const measure = () => {
+      if (!h1Ref.current) return;
+      const rect = h1Ref.current.getBoundingClientRect();
+      setTextBounds({ width: rect.width, height: rect.height });
+    };
+    measure();
+    window.addEventListener('resize', measure, { passive: true });
+    return () => window.removeEventListener('resize', measure);
+  }, []);
 
   const stageRef = useRef('loading');
   const progressRef = useRef({
@@ -152,13 +165,14 @@ export default function CinematicIntro({ onComplete }) {
             dpr={[1, 1.75]}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
           >
-            <IntroParticleField stageRef={stageRef} progressRef={progressRef} />
+            <IntroParticleField progressRef={progressRef} textBounds={textBounds} />
           </Canvas>
         </div>
       )}
 
       {/* Exact-Aligned Solid White Typography Handoff */}
       <h1
+        ref={h1Ref}
         className="relative z-10 font-heading font-bold text-[clamp(2.1rem,8.4vw,7.6rem)] tracking-tight text-white uppercase text-center whitespace-nowrap pointer-events-none transition-opacity duration-200"
         style={{ opacity: solidOpacity }}
       >

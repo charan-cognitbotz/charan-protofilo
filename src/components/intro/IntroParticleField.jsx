@@ -50,7 +50,7 @@ const FRAGMENT_SHADER = `
   }
 `;
 
-export default function IntroParticleField({ stageRef, progressRef }) {
+export default function IntroParticleField({ progressRef, textBounds }) {
   const materialRef = useRef();
   const coreRef = useRef();
   const { viewport, size, gl } = useThree();
@@ -79,7 +79,13 @@ export default function IntroParticleField({ stageRef, progressRef }) {
       seeds[i] = ((i * 31337) % 100) / 100;
     }
 
-    const targetPos = sampleTextTargets(count, viewport.width, viewport.height);
+    const targetW = textBounds?.width
+      ? (textBounds.width / size.width) * viewport.width
+      : viewport.width * 0.78;
+    const targetH = textBounds?.height
+      ? (textBounds.height / size.height) * viewport.height * 0.74
+      : targetW * 0.14;
+    const targetPos = sampleTextTargets(count, targetW, targetH);
 
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geo.setAttribute('aExpandPos', new THREE.BufferAttribute(expandPos, 3));
@@ -96,7 +102,7 @@ export default function IntroParticleField({ stageRef, progressRef }) {
     };
 
     return { geometry: geo, uniforms: uni };
-  }, [count, viewport.width, viewport.height, gl]);
+  }, [count, viewport.width, viewport.height, size.width, size.height, textBounds, gl]);
 
   useEffect(() => {
     return () => {
