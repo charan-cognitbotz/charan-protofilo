@@ -53,8 +53,10 @@ export default function WorkspaceScene({
     <group ref={groupRef} visible={false}>
       <ambientLight
         color={WORKSPACE_CONFIG.lighting.ambientColor}
-        intensity={WORKSPACE_CONFIG.lighting.ambientIntensity}
+        intensity={1.45}
       />
+      <hemisphereLight args={['#93c5fd', '#1e293b', 0.9]} />
+      <directionalLight color="#e2e8f0" intensity={1.1} position={[2, 5, -24]} />
       <pointLight
         color={WORKSPACE_CONFIG.lighting.lampColor}
         intensity={WORKSPACE_CONFIG.lighting.lampIntensity}

@@ -23,7 +23,7 @@ import ContactScene from '../contact/ContactScene';
 import ContactOverlay from '../contact/ContactOverlay';
 import ClosingScene from '../closing/ClosingScene';
 import ClosingOverlay from '../closing/ClosingOverlay';
-import { getDissolveProgress } from '../../hooks/useSceneProgress';
+import { getDissolveProgress, getSceneStage, SCENE_STAGES } from '../../hooks/useSceneProgress';
 
 export default function EarthHero({
   visible,
@@ -42,6 +42,8 @@ export default function EarthHero({
   const h1Ref = useRef(null);
   const [textBounds, setTextBounds] = useState(null);
   const [selectedLootId, setSelectedLootId] = useState(null);
+  const [devOpen, setDevOpen] = useState(false);
+  const activeStage = getSceneStage(sceneProgress);
   const dissolveRef = useRef(dissolveProgress);
   dissolveRef.current = dissolveProgress;
   const sceneProgressRef = useRef(sceneProgress);
@@ -140,44 +142,62 @@ export default function EarthHero({
         </div>
       )}
 
-      <WhyMeScene
-        sceneProgress={sceneProgress}
-        reducedMotion={reducedMotion}
-        canRender3D={canRender3D}
-      />
-      <ComeInTypography
-        sceneProgress={sceneProgress}
-        reducedMotion={reducedMotion}
-        canRender3D={canRender3D}
-      />
-      <LootOverlay
-        sceneProgress={sceneProgress}
-        selectedId={selectedLootId}
-        onSelectObject={setSelectedLootId}
-        onCloseObject={() => setSelectedLootId(null)}
-        reducedMotion={reducedMotion}
-        canRender3D={canRender3D}
-      />
-      <ProjectsOverlay
-        sceneProgress={sceneProgress}
-        reducedMotion={reducedMotion}
-        canRender3D={canRender3D}
-      />
-      <BusinessAwardsOverlay
-        sceneProgress={sceneProgress}
-        reducedMotion={reducedMotion}
-        canRender3D={canRender3D}
-      />
-      <ContactOverlay
-        sceneProgress={sceneProgress}
-        reducedMotion={reducedMotion}
-        canRender3D={canRender3D}
-      />
-      <ClosingOverlay
-        sceneProgress={sceneProgress}
-        onResetHero={onResetHero}
-        canRender3D={canRender3D}
-      />
+      {(activeStage === SCENE_STAGES.WHY_ME ||
+        activeStage === SCENE_STAGES.AI_INTRODUCTION) && (
+        <WhyMeScene
+          sceneProgress={sceneProgress}
+          reducedMotion={reducedMotion}
+          canRender3D={canRender3D}
+        />
+      )}
+      {activeStage === SCENE_STAGES.COME_IN_REVEAL && (
+        <ComeInTypography
+          sceneProgress={sceneProgress}
+          reducedMotion={reducedMotion}
+          canRender3D={canRender3D}
+        />
+      )}
+      {activeStage === SCENE_STAGES.LOOT_REVEAL && (
+        <LootOverlay
+          sceneProgress={sceneProgress}
+          selectedId={selectedLootId}
+          onSelectObject={setSelectedLootId}
+          onCloseObject={() => setSelectedLootId(null)}
+          reducedMotion={reducedMotion}
+          canRender3D={canRender3D}
+        />
+      )}
+      {activeStage === SCENE_STAGES.PROJECTS_REVEAL && (
+        <ProjectsOverlay
+          sceneProgress={sceneProgress}
+          reducedMotion={reducedMotion}
+          canRender3D={canRender3D}
+        />
+      )}
+      {(activeStage === SCENE_STAGES.BUSINESS_REVEAL ||
+        activeStage === SCENE_STAGES.AWARDS_REVEAL) && (
+        <BusinessAwardsOverlay
+          sceneProgress={sceneProgress}
+          reducedMotion={reducedMotion}
+          canRender3D={canRender3D}
+        />
+      )}
+      {activeStage === SCENE_STAGES.CONTACT_REVEAL && (
+        <ContactOverlay
+          sceneProgress={sceneProgress}
+          reducedMotion={reducedMotion}
+          canRender3D={canRender3D}
+        />
+      )}
+      {(activeStage === SCENE_STAGES.MEET_ABOUT_REVEAL ||
+        activeStage === SCENE_STAGES.LETS_TALK_REVEAL ||
+        activeStage === SCENE_STAGES.PORTFOLIO_COMPLETE) && (
+        <ClosingOverlay
+          sceneProgress={sceneProgress}
+          onResetHero={onResetHero}
+          canRender3D={canRender3D}
+        />
+      )}
 
       {/* Minimal Reference-Matched Top Navigation */}
       <header
@@ -233,138 +253,142 @@ export default function EarthHero({
         </p>
       </div>
 
-      {/* Dev-Only Phase 2, 3 & 4 Controls */}
+      {/* Collapsible Dev-Only Stage Controls */}
       {import.meta.env.DEV && (
-        <div className="fixed bottom-4 right-4 z-30 flex flex-wrap justify-end gap-1.5 max-w-[92vw]">
-          {onTriggerDissolve && (
-            <button
-              type="button"
-              onClick={onTriggerDissolve}
-              className="px-3 py-1.5 rounded-full bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 font-mono text-[10px] text-sky-200 transition-colors"
-            >
-              Trigger Dissolve
-            </button>
+        <div className="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2 max-w-[92vw]">
+          {devOpen && (
+            <div className="flex flex-wrap justify-end gap-1.5 p-2 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/15">
+              {onTriggerDissolve && (
+                <button
+                  type="button"
+                  onClick={onTriggerDissolve}
+                  className="px-3 py-1.5 rounded-full bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 font-mono text-[10px] text-sky-200 transition-colors"
+                >
+                  Trigger Dissolve
+                </button>
+              )}
+              {onPreviewStage && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.15)}
+                    className="px-3 py-1.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 font-mono text-[10px] text-blue-200 transition-colors"
+                  >
+                    Constellation
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.22)}
+                    className="px-3 py-1.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 font-mono text-[10px] text-blue-200 transition-colors"
+                  >
+                    WHY ME
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.28)}
+                    className="px-3 py-1.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 font-mono text-[10px] text-blue-200 transition-colors"
+                  >
+                    AI Intro
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.42)}
+                    className="px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 font-mono text-[10px] text-amber-200 transition-colors"
+                  >
+                    City
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.58)}
+                    className="px-3 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 font-mono text-[10px] text-emerald-200 transition-colors"
+                  >
+                    COME IN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.66)}
+                    className="px-3 py-1.5 rounded-full bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/50 font-mono text-[10px] text-emerald-100 transition-colors"
+                  >
+                    Workspace
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.76)}
+                    className="px-3 py-1.5 rounded-full bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/50 font-mono text-[10px] text-sky-100 transition-colors"
+                  >
+                    LOOT
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.81)}
+                    className="px-3 py-1.5 rounded-full bg-violet-500/25 hover:bg-violet-500/40 border border-violet-400/50 font-mono text-[10px] text-violet-100 transition-colors"
+                  >
+                    Projects
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.87)}
+                    className="px-3 py-1.5 rounded-full bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 font-mono text-[10px] text-amber-100 transition-colors"
+                  >
+                    Business
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.9)}
+                    className="px-3 py-1.5 rounded-full bg-amber-500/30 hover:bg-amber-500/45 border border-amber-400/60 font-mono text-[10px] text-amber-50 transition-colors"
+                  >
+                    Awards
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.93)}
+                    className="px-3 py-1.5 rounded-full bg-red-500/25 hover:bg-red-500/40 border border-red-400/50 font-mono text-[10px] text-red-100 transition-colors"
+                  >
+                    Contact
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.95)}
+                    className="px-3 py-1.5 rounded-full bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/50 font-mono text-[10px] text-sky-100 transition-colors"
+                  >
+                    About
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewStage(0.985)}
+                    className="px-3 py-1.5 rounded-full bg-sky-300/25 hover:bg-sky-300/40 border border-sky-200/50 font-mono text-[10px] text-white transition-colors"
+                  >
+                    Let&apos;s Talk
+                  </button>
+                </>
+              )}
+              {onResetHero && sceneProgress > 0 && (
+                <button
+                  type="button"
+                  onClick={onResetHero}
+                  className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[10px] text-white transition-colors"
+                >
+                  Reset Hero
+                </button>
+              )}
+              {onReplayIntro && (
+                <button
+                  type="button"
+                  onClick={onReplayIntro}
+                  className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[10px] text-white transition-colors"
+                >
+                  Replay Intro
+                </button>
+              )}
+            </div>
           )}
-          {onPreviewStage && (
-            <>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.4)}
-                className="px-3 py-1.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 font-mono text-[10px] text-blue-200 transition-colors"
-              >
-                Constellation
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.42)}
-                className="px-3 py-1.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 font-mono text-[10px] text-blue-200 transition-colors"
-              >
-                WHY ME
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.54)}
-                className="px-3 py-1.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 font-mono text-[10px] text-blue-200 transition-colors"
-              >
-                AI Intro
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.64)}
-                className="px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 font-mono text-[10px] text-amber-200 transition-colors"
-              >
-                City Reveal
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.8)}
-                className="px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 font-mono text-[10px] text-amber-200 transition-colors"
-              >
-                City Travel
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.77)}
-                className="px-3 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 font-mono text-[10px] text-emerald-200 transition-colors"
-              >
-                COME IN
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.76)}
-                className="px-3 py-1.5 rounded-full bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/50 font-mono text-[10px] text-emerald-100 transition-colors"
-              >
-                Workspace
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.81)}
-                className="px-3 py-1.5 rounded-full bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/50 font-mono text-[10px] text-sky-100 transition-colors"
-              >
-                LOOT
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.81)}
-                className="px-3 py-1.5 rounded-full bg-violet-500/25 hover:bg-violet-500/40 border border-violet-400/50 font-mono text-[10px] text-violet-100 transition-colors"
-              >
-                Projects
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.87)}
-                className="px-3 py-1.5 rounded-full bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 font-mono text-[10px] text-amber-100 transition-colors"
-              >
-                Business
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.9)}
-                className="px-3 py-1.5 rounded-full bg-amber-500/30 hover:bg-amber-500/45 border border-amber-400/60 font-mono text-[10px] text-amber-50 transition-colors"
-              >
-                Awards
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.93)}
-                className="px-3 py-1.5 rounded-full bg-red-500/25 hover:bg-red-500/40 border border-red-400/50 font-mono text-[10px] text-red-100 transition-colors"
-              >
-                Contact
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.95)}
-                className="px-3 py-1.5 rounded-full bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/50 font-mono text-[10px] text-sky-100 transition-colors"
-              >
-                About
-              </button>
-              <button
-                type="button"
-                onClick={() => onPreviewStage(0.985)}
-                className="px-3 py-1.5 rounded-full bg-sky-300/25 hover:bg-sky-300/40 border border-sky-200/50 font-mono text-[10px] text-white transition-colors"
-              >
-                Let&apos;s Talk
-              </button>
-            </>
-          )}
-          {onResetHero && sceneProgress > 0 && (
-            <button
-              type="button"
-              onClick={onResetHero}
-              className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[10px] text-white transition-colors"
-            >
-              Reset Hero
-            </button>
-          )}
-          {onReplayIntro && (
-            <button
-              type="button"
-              onClick={onReplayIntro}
-              className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[10px] text-white transition-colors"
-            >
-              Replay Intro
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setDevOpen((v) => !v)}
+            className="px-3 py-1.5 rounded-full bg-slate-950/80 hover:bg-slate-900 border border-white/20 font-mono text-[10px] text-slate-300 transition-colors"
+          >
+            {devOpen ? 'Close Dev' : 'Dev Stages'}
+          </button>
         </div>
       )}
     </section>

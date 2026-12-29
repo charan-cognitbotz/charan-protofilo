@@ -19,14 +19,14 @@ export default function ClosingOverlay({
       <div className="mt-10 sm:mt-12 text-center">
         <p
           className={`font-mono text-[10px] sm:text-xs tracking-[0.38em] uppercase mb-1.5 ${
-            isLetsTalk ? 'text-slate-900/80' : 'text-sky-400/90'
+            isLetsTalk ? 'text-sky-200 drop-shadow-[0_1px_6px_rgba(2,6,23,0.8)]' : 'text-sky-400/90'
           }`}
         >
           {isLetsTalk ? "10 // LET'S TALK" : '09 // MEET & ABOUT'}
         </p>
         <h2
           className={`font-display font-black tracking-[0.06em] text-3xl sm:text-5xl leading-none select-none ${
-            isLetsTalk ? 'text-slate-950' : 'text-white'
+            isLetsTalk ? 'text-white drop-shadow-[0_2px_14px_rgba(2,6,23,0.85)]' : 'text-white'
           }`}
         >
           {isLetsTalk ? "LET'S TALK" : 'ABOUT'}
