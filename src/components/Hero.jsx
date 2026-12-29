@@ -1,101 +1,162 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Globe, ArrowDownRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../data';
-import MagneticButton from './ui/MagneticButton';
+import { GithubIcon, LinkedinIcon } from './ui/SocialIcons';
+import HeroCharacter from './HeroCharacter';
 
-export default function Hero() {
+export default function Hero({ onOpenAssistant }) {
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [typedText, setTypedText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = PERSONAL_INFO.roles[roleIdx];
+    const speed = isDeleting ? 45 : 85;
+
+    const timer = setTimeout(() => {
+      if (!isDeleting) {
+        if (typedText.length < currentRole.length) {
+          setTypedText(currentRole.slice(0, typedText.length + 1));
+        } else {
+          setTimeout(() => setIsDeleting(true), 1500);
+        }
+      } else {
+        if (typedText.length > 0) {
+          setTypedText(currentRole.slice(0, typedText.length - 1));
+        } else {
+          setIsDeleting(false);
+          setRoleIdx((prev) => (prev + 1) % PERSONAL_INFO.roles.length);
+        }
+      }
+    }, speed);
+
+    return () => clearTimeout(timer);
+  }, [typedText, isDeleting, roleIdx]);
+
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] bg-[#1C1D20] text-white flex flex-col justify-between overflow-hidden pt-20"
+      className="relative min-h-screen flex flex-col justify-between pt-28 sm:pt-32 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
-      {/* Centered Editorial Portrait */}
-      <div className="absolute inset-0 flex items-end justify-center pointer-events-none">
-        <div className="relative w-[300px] sm:w-[400px] lg:w-[480px] h-[72%] sm:h-[82%] max-h-[720px] overflow-hidden rounded-t-full opacity-90">
-          <img
-            src={PERSONAL_INFO.profileImg}
-            alt={PERSONAL_INFO.name}
-            className="w-full h-full object-cover object-top grayscale-[15%] contrast-[1.05]"
-            loading="eager"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1C1D20] via-transparent to-[#1C1D20]/30" />
-        </div>
-      </div>
+      {/* Distinct soft radial crimson ambient glow matching reference */}
+      <div
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[680px] h-[520px] bg-[radial-gradient(circle_at_center,rgba(255,51,51,0.14)_0%,rgba(255,51,51,0.04)_45%,transparent_75%)] pointer-events-none"
+        aria-hidden="true"
+      />
 
-      {/* Middle Row: Location Pill (Left) & Role Statement (Right) */}
-      <div className="relative z-10 w-full flex-1 flex flex-col md:flex-row md:items-center justify-between gap-8 max-w-7xl mx-auto px-5 sm:px-8 pt-10 md:pt-0">
-        {/* Left: Floating Location Pill */}
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="hidden md:flex items-center gap-4 bg-[#141517]/90 border border-white/10 rounded-full pl-5 pr-2 py-2 backdrop-blur-md shadow-xl"
-        >
-          <span className="text-xs leading-tight text-white/85">
-            Located in
-            <br />
-            <strong className="text-white font-medium">Andhra Pradesh, IN</strong>
-          </span>
-          <span className="w-11 h-11 rounded-full bg-[#455CE9] flex items-center justify-center shrink-0">
-            <Globe className="w-5 h-5 text-white animate-slow-spin" />
-          </span>
-        </motion.div>
+      {/* Faint angled geometric red wireframe lines matching reference */}
+      <svg
+        className="absolute inset-0 w-full h-full pointer-events-none opacity-25"
+        preserveAspectRatio="none"
+        viewBox="0 0 1440 900"
+        fill="none"
+        aria-hidden="true"
+      >
+        <line x1="680" y1="0" x2="1220" y2="900" stroke="#ff3333" strokeWidth="1" strokeOpacity="0.45" />
+        <line x1="920" y1="0" x2="1440" y2="620" stroke="#ff3333" strokeWidth="1" strokeOpacity="0.3" />
+        <line x1="560" y1="900" x2="1340" y2="120" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+      </svg>
 
-        {/* Right: Role & Quick Action */}
+      <div className="max-w-7xl mx-auto w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
+        {/* Left Column */}
         <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="md:text-right flex flex-col md:items-end gap-3 mt-auto md:mt-0 pb-6 md:pb-0"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-8 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5 sm:space-y-6"
         >
-          <ArrowDownRight className="w-7 h-7 text-white/80 hidden md:block" />
-          <p className="font-display text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight leading-snug">
-            AI Engineer
-            <br />
-            <span className="text-white/75">&amp; Full-Stack Developer</span>
-          </p>
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
-            <MagneticButton
-              as="a"
-              href="#work"
-              className="px-5 py-2.5 rounded-full bg-[#455CE9] hover:bg-[#334BD3] text-xs font-medium text-white transition-colors"
+          {/* Main Name Heading */}
+          <h1 className="font-mono font-bold text-[42px] sm:text-6xl md:text-7xl lg:text-[88px] xl:text-[96px] leading-none tracking-[-0.05em] text-white uppercase">
+            {PERSONAL_INFO.displayName}
+          </h1>
+
+          {/* Typewriter Role */}
+          <div className="h-8 flex items-center justify-center lg:justify-start font-mono text-base sm:text-xl font-bold tracking-wider text-[#ff3333]">
+            <span>{typedText}</span>
+            <span className="inline-block w-2.5 h-5 bg-[#ff3333] ml-1 animate-pulse" />
+          </div>
+
+          {/* Taller red left-border bio + comment block */}
+          <div className="border-l-2 border-[#ff3333] pl-4 text-left max-w-xl space-y-2.5">
+            <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+              {PERSONAL_INFO.bio}
+            </p>
+            <p className="font-mono text-xs text-[#888888]">
+              /* Currently focused on AI Engineering, LLMs, RAG &amp; Full-Stack Systems */
+            </p>
+          </div>
+
+          {/* Status Pill */}
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-2 border-[1.6px] border-white bg-[#0a0a0a] shadow-[4px_4px_0px_#ff3333] font-mono text-[10px] sm:text-[11px] tracking-widest text-white">
+            <span className="w-2 h-2 bg-[#ff3333] animate-ping" />
+            <span>{PERSONAL_INFO.status}</span>
+          </div>
+
+          {/* Social Buttons */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a
+              href={PERSONAL_INFO.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="brutal-btn px-4 py-2.5 border-[1.6px] border-white/40 hover:border-white font-mono text-xs sm:text-sm font-bold text-white inline-flex items-center gap-2"
             >
-              View Work
-            </MagneticButton>
-            <MagneticButton
-              as="a"
+              <GithubIcon className="w-4 h-4" />
+              <span>GITHUB</span>
+            </a>
+            <a
+              href={PERSONAL_INFO.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="brutal-btn px-4 py-2.5 border-[1.6px] border-white/40 hover:border-white font-mono text-xs sm:text-sm font-bold text-white inline-flex items-center gap-2"
+            >
+              <LinkedinIcon className="w-4 h-4" />
+              <span>LINKEDIN</span>
+            </a>
+          </div>
+
+          {/* Primary CTAs */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#projects"
+              className="brutal-btn px-6 py-3.5 bg-[#ff3333] border-[1.6px] border-white shadow-[4px_4px_0px_#ffffff] font-sans text-xs font-bold tracking-widest uppercase text-white"
+            >
+              EXPLORE_PROJECTS
+            </a>
+            <a
               href={PERSONAL_INFO.resumePath}
               download="Kumpatla_Charan_Teja_Resume.pdf"
-              className="px-5 py-2.5 rounded-full border border-white/30 hover:bg-white hover:text-[#1C1D20] text-xs font-medium text-white transition-colors"
+              className="brutal-btn px-6 py-3.5 bg-[#0a0a0a] border-[1.6px] border-white/40 hover:border-white font-sans text-xs font-bold tracking-widest uppercase text-white"
             >
-              Resume
-            </MagneticButton>
+              VIEW_RESUME
+            </a>
           </div>
+        </motion.div>
+
+        {/* Right Column: Minimalist Monochrome Animated Character directly on the grid (no AI_CORE box) */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="flex lg:col-span-4 items-center justify-center lg:justify-end lg:pr-10"
+        >
+          <HeroCharacter onClick={onOpenAssistant} />
         </motion.div>
       </div>
 
-      {/* Bottom Oversized Kinetic Marquee Name */}
-      <div className="relative z-10 pb-6 sm:pb-8 overflow-hidden select-none">
-        <div className="animate-hero-marquee">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <h1
-              key={i}
-              aria-hidden={i > 0}
-              className="font-display font-semibold text-[clamp(3.6rem,11.5vw,10.5rem)] tracking-[-0.04em] leading-[0.95] text-white whitespace-nowrap pr-10"
-            >
-              {PERSONAL_INFO.name} <span className="text-[#455CE9] font-normal">—</span>
-            </h1>
-          ))}
+      {/* Bottom Telemetry Strip + Vertical Red Accent Line */}
+      <div className="max-w-7xl mx-auto w-full pt-8 sm:pt-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] sm:text-xs text-[#888888] relative z-10 border-t border-white/10 mt-8 sm:mt-10">
+        <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+          <span>SYS.LOC: {PERSONAL_INFO.locationCode}</span>
+          <span>LAT: {PERSONAL_INFO.lat}</span>
+          <span>LNG: {PERSONAL_INFO.lng}</span>
         </div>
-      </div>
-
-      {/* Smooth Curved Transition into Warm Stone Editorial Canvas */}
-      <div className="relative z-10 w-full h-10 sm:h-16 bg-[#F4F4F1] overflow-hidden -mt-px">
-        <div
-          className="absolute -top-[180%] left-[-10%] w-[120%] h-[280%] rounded-[50%] bg-[#1C1D20]"
-          aria-hidden="true"
-        />
+        <a
+          href="#skills"
+          className="text-white/70 hover:text-[#ff3333] tracking-[0.3em] uppercase transition-colors flex flex-col items-center gap-1.5"
+        >
+          <span>SCROLL</span>
+          <span className="w-[1.5px] h-5 bg-[#ff3333] block" />
+        </a>
       </div>
     </section>
   );

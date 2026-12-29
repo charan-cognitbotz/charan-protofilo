@@ -1,60 +1,91 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { PERSONAL_INFO } from '../data';
-import MagneticButton from './ui/MagneticButton';
+import { GraduationCap, Users, Layers } from 'lucide-react';
+import { ABOUT_CONTENT, PERSONAL_INFO } from '../data';
+
+const HIGHLIGHT_ICONS = [GraduationCap, Users, Layers];
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-[#F4F4F1] text-[#1C1D20] py-20 sm:py-28 px-5 sm:px-8">
+    <section id="about" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-slate-400/10">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left: Big Editorial Statement */}
+        {/* Section Header */}
+        <div className="mb-12 sm:mb-16 max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-widest text-accent-cyan mb-2">
+            01 / About Me
+          </p>
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink-primary tracking-tight">
+            Engineering intelligent software with practical foundations.
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Editorial Portrait */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-8"
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-4"
           >
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#66676D] mb-5">
-              About — AI Engineer &amp; Full-Stack Developer
-            </p>
-            <h2 className="font-display font-medium text-2xl sm:text-3xl lg:text-[2.45rem] leading-[1.28] tracking-[-0.02em] text-[#1C1D20]">
-              {PERSONAL_INFO.statement}
-            </h2>
-          </motion.div>
-
-          {/* Right: Supporting Narrative + Magnetic Circle Button */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4 space-y-8"
-          >
-            <p className="text-sm sm:text-[15px] text-[#55565B] leading-relaxed">
-              {PERSONAL_INFO.aboutDetail}
-            </p>
-
-            <div className="flex items-center gap-5">
-              <MagneticButton
-                as="a"
-                href={PERSONAL_INFO.resumePath}
-                download="Kumpatla_Charan_Teja_Resume.pdf"
-                className="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-[#1C1D20] hover:bg-[#455CE9] text-white font-medium text-xs sm:text-sm flex items-center justify-center text-center transition-colors duration-300 shadow-lg"
-              >
-                Download
-                <br />
-                Resume
-              </MagneticButton>
-
-              <div className="space-y-1 text-xs font-mono text-[#66676D]">
-                <p className="text-[#1C1D20] font-semibold">KIET · JNTUK</p>
-                <p>B.Tech CSE (AI)</p>
-                <p>CGPA: 7.79 / 10</p>
+            <div className="surface-card rounded-2xl p-3 sm:p-4 max-w-sm mx-auto lg:mx-0">
+              <div className="aspect-[4/5] rounded-xl overflow-hidden bg-obsidian">
+                <img
+                  src={PERSONAL_INFO.profileImg}
+                  alt={PERSONAL_INFO.name}
+                  className="w-full h-full object-cover object-top"
+                  loading="lazy"
+                />
+              </div>
+              <div className="pt-3.5 px-1 flex items-center justify-between text-xs font-mono text-ink-muted">
+                <span>{PERSONAL_INFO.location}</span>
+                <span className="text-accent-cyan">KIET · JNTUK</span>
               </div>
             </div>
           </motion.div>
+
+          {/* Right Column: Narrative & Verified Highlights */}
+          <div className="lg:col-span-8 space-y-8">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="space-y-5 text-base sm:text-lg text-ink-secondary leading-relaxed"
+            >
+              {ABOUT_CONTENT.paragraphs.map((para, index) => (
+                <p key={index}>{para}</p>
+              ))}
+            </motion.div>
+
+            {/* Verified Highlight Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              {ABOUT_CONTENT.highlights.map((item, idx) => {
+                const Icon = HIGHLIGHT_ICONS[idx];
+                return (
+                  <motion.div
+                    key={item.label}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.45, delay: idx * 0.08 }}
+                    className="surface-card rounded-xl p-5 hover:border-accent-blue/30 transition-colors"
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-ink-muted">
+                        {item.label}
+                      </span>
+                      <Icon className="w-4 h-4 text-accent-cyan" />
+                    </div>
+                    <div className="font-heading font-bold text-2xl text-ink-primary">
+                      {item.value}
+                    </div>
+                    <p className="text-xs text-ink-muted mt-1">{item.detail}</p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>
