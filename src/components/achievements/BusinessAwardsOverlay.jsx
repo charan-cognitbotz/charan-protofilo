@@ -13,8 +13,8 @@ export default function BusinessAwardsOverlay({
   const [expIndex, setExpIndex] = useState(0);
   const [awardIndex, setAwardIndex] = useState(0);
 
-  const isBusiness = sceneProgress >= 0.86 && sceneProgress < 0.93;
-  const isAwards = sceneProgress >= 0.93;
+  const isBusiness = sceneProgress >= 0.86 && sceneProgress < 0.89;
+  const isAwards = sceneProgress >= 0.89 && sceneProgress < 0.92;
 
   if (!isBusiness && !isAwards && canRender3D) {
     return null;
@@ -23,8 +23,8 @@ export default function BusinessAwardsOverlay({
   const exp = EXPERIENCES[expIndex] || EXPERIENCES[0];
   const award = AWARDS[awardIndex] || AWARDS[0];
   const enter = isAwards
-    ? clamp01((sceneProgress - 0.93) / 0.03)
-    : clamp01((sceneProgress - 0.86) / 0.03);
+    ? clamp01((sceneProgress - 0.89) / 0.02)
+    : clamp01((sceneProgress - 0.86) / 0.02);
 
   return (
     <div

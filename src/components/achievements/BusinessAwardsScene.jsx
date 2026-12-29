@@ -13,7 +13,7 @@ export default function BusinessAwardsScene({
 
   useFrame(() => {
     const p = sceneProgressRef.current;
-    if (p < 0.86 || selectedLootId) return;
+    if (p < 0.86 || p >= 0.92 || selectedLootId) return;
 
     if (reducedMotion) {
       camera.position.copy(focusPos);

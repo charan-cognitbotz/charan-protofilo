@@ -14,7 +14,8 @@ export const SCENE_STAGES = {
   PROJECTS_REVEAL: 'PROJECTS_REVEAL',
   BUSINESS_REVEAL: 'BUSINESS_REVEAL',
   AWARDS_REVEAL: 'AWARDS_REVEAL',
-  CONTACT_TRANSITION_READY: 'CONTACT_TRANSITION_READY',
+  CONTACT_REVEAL: 'CONTACT_REVEAL',
+  ABOUT_TRANSITION_READY: 'ABOUT_TRANSITION_READY',
 };
 
 export function getSceneStage(sceneProgress) {
@@ -30,9 +31,10 @@ export function getSceneStage(sceneProgress) {
   if (sceneProgress < 0.7) return SCENE_STAGES.WORKSPACE_CAMERA_TRAVEL;
   if (sceneProgress < 0.78) return SCENE_STAGES.LOOT_REVEAL;
   if (sceneProgress < 0.86) return SCENE_STAGES.PROJECTS_REVEAL;
-  if (sceneProgress < 0.93) return SCENE_STAGES.BUSINESS_REVEAL;
-  if (sceneProgress < 0.98) return SCENE_STAGES.AWARDS_REVEAL;
-  return SCENE_STAGES.CONTACT_TRANSITION_READY;
+  if (sceneProgress < 0.89) return SCENE_STAGES.BUSINESS_REVEAL;
+  if (sceneProgress < 0.92) return SCENE_STAGES.AWARDS_REVEAL;
+  if (sceneProgress < 0.98) return SCENE_STAGES.CONTACT_REVEAL;
+  return SCENE_STAGES.ABOUT_TRANSITION_READY;
 }
 
 // Maps normalized global sceneProgress (0..1) to Phase 3 dissolveProgress (0..1)

@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #0a0a0a;
+  --color-bg: #020510;
   --color-accent: #ffffff;
-  --color-red: #ff3333;
+  --color-blue: #38bdf8;
   --color-border-strong: rgba(255, 255, 255, 0.4);
   --color-muted: #888888;
 }
 
 html {
-  scroll-behavior: smooth;
-  background-color: #0a0a0a;
+  scroll-behavior: auto;
+  background-color: #020510;
   color: #ffffff;
   overflow-x: clip;
 }
@@ -20,7 +20,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: #0a0a0a;
+  background-color: #020510;
   color: #ffffff;
   font-family: 'Inter', system-ui, sans-serif;
   line-height: 1.6;
@@ -78,15 +78,15 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #020510;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 51, 51, 0.5);
+  background: rgba(56, 189, 248, 0.45);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff3333;
+  background: #38bdf8;
 }
 
 @media (prefers-reduced-motion: reduce) {

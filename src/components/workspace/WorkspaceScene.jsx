@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { WORKSPACE_CONFIG } from './workspaceConfig';
 import TrophyModel from '../achievements/TrophyModel';
+import TypewriterModel from '../contact/TypewriterModel';
 
 export default function WorkspaceScene({
   sceneProgressRef,
@@ -169,11 +170,8 @@ export default function WorkspaceScene({
           </mesh>
         </group>
 
-        {/* Contact Typewriter Proxy (Right) */}
-        <mesh position={[1.15, 0.89, 0.05]}>
-          <boxGeometry args={[0.46, 0.14, 0.38]} />
-          <meshStandardMaterial color="#27272a" roughness={0.5} metalness={0.35} />
-        </mesh>
+        {/* Vintage Red Typewriter */}
+        <TypewriterModel position={[1.15, 0.82, 0.05]} />
       </group>
 
       {/* Office Chair */}
