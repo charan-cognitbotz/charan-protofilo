@@ -9,9 +9,9 @@ export default function ComeInTypography({
   reducedMotion = false,
   canRender3D = true,
 }) {
-  // COME IN appears during window entry (0.74 -> 0.85)
-  const enter = clamp01((sceneProgress - 0.74) / 0.04);
-  const exit = 1 - clamp01((sceneProgress - 0.82) / 0.04);
+  // COME IN appears during window entry (0.54 -> 0.62)
+  const enter = clamp01((sceneProgress - 0.54) / 0.025);
+  const exit = 1 - clamp01((sceneProgress - 0.6) / 0.02);
   const opacity = enter * exit;
 
   if (opacity <= 0.01 && canRender3D) {

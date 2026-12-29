@@ -27,11 +27,10 @@ export default function Navbar({ onOpenTerminal }) {
     <>
       <header
         id="main-header"
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? 'bg-[#0a0a0a]/90 backdrop-blur-md border-b border-white/15 py-3.5'
-            : 'bg-transparent py-4 sm:py-5'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
+          ? 'bg-[#0a0a0a]/90 backdrop-blur-md border-b border-white/15 py-3.5'
+          : 'bg-transparent py-4 sm:py-5'
+          }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3">
           {/* Left: CT Monogram + Label */}
