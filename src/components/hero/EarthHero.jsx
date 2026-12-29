@@ -10,6 +10,7 @@ import EarthNetwork from './EarthNetwork';
 import DissolveParticleField from '../transitions/DissolveParticleField';
 import ConstellationScene from '../constellation/ConstellationScene';
 import WhyMeScene from '../why-me/WhyMeScene';
+import CityScene from '../city/CityScene';
 import { getDissolveProgress } from '../../hooks/useSceneProgress';
 
 export default function EarthHero({
@@ -87,6 +88,10 @@ export default function EarthHero({
               sceneProgressRef={sceneProgressRef}
               reducedMotion={reducedMotion}
             />
+            <CityScene
+              sceneProgressRef={sceneProgressRef}
+              reducedMotion={reducedMotion}
+            />
           </Canvas>
         </div>
       )}
@@ -152,24 +157,38 @@ export default function EarthHero({
               </button>
               <button
                 type="button"
-                onClick={() => onPreviewStage(0.58)}
+                onClick={() => onPreviewStage(0.42)}
                 className="px-3 py-1.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 font-mono text-[10px] text-blue-200 transition-colors"
               >
                 WHY ME
               </button>
               <button
                 type="button"
-                onClick={() => onPreviewStage(0.8)}
+                onClick={() => onPreviewStage(0.54)}
                 className="px-3 py-1.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 font-mono text-[10px] text-blue-200 transition-colors"
               >
                 AI Intro
               </button>
               <button
                 type="button"
-                onClick={() => onPreviewStage(0.96)}
-                className="px-3 py-1.5 rounded-full bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/40 font-mono text-[10px] text-indigo-200 transition-colors"
+                onClick={() => onPreviewStage(0.64)}
+                className="px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 font-mono text-[10px] text-amber-200 transition-colors"
               >
-                Phase 5 Ready
+                City Reveal
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.8)}
+                className="px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 font-mono text-[10px] text-amber-200 transition-colors"
+              >
+                City Travel
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.97)}
+                className="px-3 py-1.5 rounded-full bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 font-mono text-[10px] text-amber-100 transition-colors"
+              >
+                Target Window
               </button>
             </>
           )}

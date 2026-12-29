@@ -10,14 +10,14 @@ export default function WhyMeScene({
   reducedMotion = false,
   canRender3D = true,
 }) {
-  // WHY ME enters at 0.44 -> 0.54, stays visible, fades out as AI Intro takes focus at 0.72 -> 0.80
-  const whyMeEnter = clamp01((sceneProgress - 0.44) / 0.1);
-  const whyMeExit = 1 - clamp01((sceneProgress - 0.7) / 0.08);
+  // WHY ME enters at 0.34 -> 0.40, fades out at 0.46 -> 0.50
+  const whyMeEnter = clamp01((sceneProgress - 0.34) / 0.06);
+  const whyMeExit = 1 - clamp01((sceneProgress - 0.46) / 0.04);
   const whyMeOpacity = whyMeEnter * whyMeExit;
 
-  // AI Introduction enters at 0.68 -> 0.78, dims slightly at Phase 5 boundary (0.94 -> 1.0)
-  const aiEnter = clamp01((sceneProgress - 0.68) / 0.1);
-  const aiExit = 1 - clamp01((sceneProgress - 0.94) / 0.06) * 0.45;
+  // AI Introduction enters at 0.46 -> 0.52, fades out as City Reveal begins (0.58 -> 0.62)
+  const aiEnter = clamp01((sceneProgress - 0.46) / 0.06);
+  const aiExit = 1 - clamp01((sceneProgress - 0.58) / 0.04);
   const aiOpacity = aiEnter * aiExit;
 
   if (whyMeOpacity <= 0.01 && aiOpacity <= 0.01) {

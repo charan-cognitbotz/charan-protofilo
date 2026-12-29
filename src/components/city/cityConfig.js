@@ -1,0 +1,33 @@
+export const CITY_CONFIG = {
+  skyColor: '#030712',
+  fogColor: '#050b1a',
+  fogNear: 10,
+  fogFar: 56,
+  ambientColor: '#1e293b',
+  ambientIntensity: 0.9,
+  moonColor: '#60a5fa',
+  moonIntensity: 1.15,
+  moonPosition: [14, 24, 10],
+  targetBuilding: {
+    id: 'target-tower-01',
+    position: [0, 0, -26],
+    width: 6.4,
+    height: 16,
+    depth: 5.6,
+  },
+  targetWindow: {
+    id: 'workspace-window-01',
+    worldPosition: [0, 3.6, -23.18],
+    dimensions: [2.2, 1.5],
+    normal: [0, 0, 1],
+    exteriorApproachPosition: [0, 3.6, -19.6],
+    glowColor: '#f59e0b',
+  },
+  cameraPathPoints: [
+    [0, 1.2, 7.5],
+    [-1.4, 4.2, 1.5],
+    [1.1, 4.8, -7.5],
+    [-0.4, 4.0, -14.5],
+    [0, 3.6, -19.6],
+  ],
+};

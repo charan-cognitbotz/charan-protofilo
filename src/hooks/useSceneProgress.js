@@ -5,19 +5,25 @@ export const SCENE_STAGES = {
   CONSTELLATION_FORMATION: 'CONSTELLATION_FORMATION',
   WHY_ME: 'WHY_ME',
   AI_INTRODUCTION: 'AI_INTRODUCTION',
-  CITY_TRANSITION_READY: 'CITY_TRANSITION_READY',
+  CITY_REVEAL: 'CITY_REVEAL',
+  CITY_CAMERA_TRAVEL: 'CITY_CAMERA_TRAVEL',
+  TARGET_WINDOW_APPROACH: 'TARGET_WINDOW_APPROACH',
+  WORKSPACE_TRANSITION_READY: 'WORKSPACE_TRANSITION_READY',
 };
 
 export function getSceneStage(sceneProgress) {
   if (sceneProgress < 0.02) return SCENE_STAGES.EARTH_HERO;
-  if (sceneProgress < 0.35) return SCENE_STAGES.HERO_DISSOLVE;
-  if (sceneProgress < 0.5) return SCENE_STAGES.CONSTELLATION_FORMATION;
-  if (sceneProgress < 0.72) return SCENE_STAGES.WHY_ME;
-  if (sceneProgress < 0.92) return SCENE_STAGES.AI_INTRODUCTION;
-  return SCENE_STAGES.CITY_TRANSITION_READY;
+  if (sceneProgress < 0.24) return SCENE_STAGES.HERO_DISSOLVE;
+  if (sceneProgress < 0.36) return SCENE_STAGES.CONSTELLATION_FORMATION;
+  if (sceneProgress < 0.48) return SCENE_STAGES.WHY_ME;
+  if (sceneProgress < 0.6) return SCENE_STAGES.AI_INTRODUCTION;
+  if (sceneProgress < 0.68) return SCENE_STAGES.CITY_REVEAL;
+  if (sceneProgress < 0.88) return SCENE_STAGES.CITY_CAMERA_TRAVEL;
+  if (sceneProgress < 0.96) return SCENE_STAGES.TARGET_WINDOW_APPROACH;
+  return SCENE_STAGES.WORKSPACE_TRANSITION_READY;
 }
 
 // Maps normalized global sceneProgress (0..1) to Phase 3 dissolveProgress (0..1)
 export function getDissolveProgress(sceneProgress) {
-  return Math.min(1, Math.max(0, sceneProgress / 0.35));
+  return Math.min(1, Math.max(0, sceneProgress / 0.24));
 }
