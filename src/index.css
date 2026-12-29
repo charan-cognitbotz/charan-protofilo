@@ -14,6 +14,7 @@ html {
   scroll-behavior: smooth;
   background-color: #0a0a0a;
   color: #ffffff;
+  overflow-x: clip;
 }
 
 body {
@@ -23,16 +24,16 @@ body {
   color: #ffffff;
   font-family: 'Inter', system-ui, sans-serif;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle architectural 1px grid background */
+/* Crisp architectural grid background (~96px squares matching reference) */
 .terminal-grid {
-  background-size: 44px 44px;
+  background-size: 96px 96px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
 }
 
 /* Dot-matrix pattern for Skills section */

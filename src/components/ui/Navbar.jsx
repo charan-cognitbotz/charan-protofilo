@@ -39,9 +39,14 @@ export default function Navbar({ onOpenTerminal }) {
             <span className="w-9 h-9 bg-[#ff3333] border-[1.6px] border-white shadow-[3px_3px_0px_#ffffff] flex items-center justify-center font-mono font-bold text-sm text-white group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] transition-transform">
               {PERSONAL_INFO.monogram}
             </span>
-            <span className="hidden sm:inline-block font-mono text-[11px] tracking-[0.25em] text-white/80 uppercase">
-              DEVELOPER PORTFOLIO
-            </span>
+            <div className="hidden sm:flex flex-col leading-tight">
+              <span className="font-mono text-[11px] font-bold tracking-[0.22em] text-white/90 uppercase">
+                DEVELOPER PORTFOLIO
+              </span>
+              <span className="font-mono text-[9px] tracking-[0.35em] text-[#ff3333] uppercase">
+                // SYSTEM.INIT
+              </span>
+            </div>
           </a>
 
           {/* Right: Utility Controls */}

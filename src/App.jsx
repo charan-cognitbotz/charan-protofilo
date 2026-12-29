@@ -19,7 +19,7 @@ export default function App() {
 
   return (
     <SmoothScrollProvider>
-      <div className="relative min-h-screen bg-[#0a0a0a] text-white overflow-x-hidden">
+      <div className="relative min-h-screen bg-[#0a0a0a] text-white overflow-x-clip">
         {/* Subtle 1px architectural grid */}
         <div className="fixed inset-0 terminal-grid pointer-events-none z-0" aria-hidden="true" />
 

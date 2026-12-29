@@ -13,7 +13,7 @@ function RoboticAgent({ targetMouse, isHovered, clickPulse, reducedMotion, isVis
   const activationProgress = useRef(reducedMotion ? 1 : 0);
   const nodTimer = useRef(0);
   const lastClickId = useRef(0);
-  const blinkTimer = useRef(2.4);
+  const blinkTimer = useRef(2.6);
 
   useFrame((state, delta) => {
     if (!isVisible) return;
@@ -21,12 +21,10 @@ function RoboticAgent({ targetMouse, isHovered, clickPulse, reducedMotion, isVis
     const dt = Math.min(delta, 0.05);
     const t = state.clock.getElapsedTime();
 
-    // 1. Initial activation ramp
     if (activationProgress.current < 1) {
       activationProgress.current = Math.min(1, activationProgress.current + dt * 1.4);
     }
 
-    // 2. Click acknowledgment nod trigger
     if (clickPulse !== lastClickId.current) {
       lastClickId.current = clickPulse;
       nodTimer.current = 0.55;
@@ -37,7 +35,6 @@ function RoboticAgent({ targetMouse, isHovered, clickPulse, reducedMotion, isVis
     const nodOffset =
       nodTimer.current > 0 ? Math.sin((nodTimer.current / 0.55) * Math.PI * 2) * 0.16 : 0;
 
-    // 3. Smooth pointer damping (zero React re-renders)
     const lerpFactor = reducedMotion ? 1 : 1 - Math.exp(-8 * dt);
     currentMouse.current.x = THREE.MathUtils.lerp(
       currentMouse.current.x,
@@ -53,17 +50,15 @@ function RoboticAgent({ targetMouse, isHovered, clickPulse, reducedMotion, isVis
     const mx = currentMouse.current.x;
     const my = currentMouse.current.y;
 
-    // 4. Subtle idle breathing & floating
     if (rootRef.current) {
-      const floatY = reducedMotion ? 0 : Math.sin(t * 1.7) * 0.055;
-      rootRef.current.position.y = floatY - 0.05;
-      const s = 0.85 + activationProgress.current * 0.15;
+      const floatY = reducedMotion ? 0 : Math.sin(t * 1.7) * 0.05;
+      rootRef.current.position.y = floatY - 0.12;
+      const s = 0.86 + activationProgress.current * 0.14;
       rootRef.current.scale.setScalar(s);
     }
 
-    // 5. Head rotation & tilt toward cursor
     if (headRef.current) {
-      const targetYaw = mx * 0.34;
+      const targetYaw = mx * 0.36;
       const targetPitch = -my * 0.22 + nodOffset;
       const targetRoll = -mx * 0.06;
 
@@ -72,7 +67,6 @@ function RoboticAgent({ targetMouse, isHovered, clickPulse, reducedMotion, isVis
       headRef.current.rotation.z = THREE.MathUtils.lerp(headRef.current.rotation.z, targetRoll, 0.18);
     }
 
-    // 6. Natural periodic blinking + independent eye tracking
     let blinkScaleY = 1;
     if (!reducedMotion) {
       blinkTimer.current -= dt;
@@ -80,7 +74,7 @@ function RoboticAgent({ targetMouse, isHovered, clickPulse, reducedMotion, isVis
         if (blinkTimer.current > -0.14) {
           blinkScaleY = 0.12;
         } else {
-          blinkTimer.current = 3.2 + (t % 1.4);
+          blinkTimer.current = 3.1 + (t % 1.5);
         }
       }
     }
@@ -88,25 +82,25 @@ function RoboticAgent({ targetMouse, isHovered, clickPulse, reducedMotion, isVis
       blinkScaleY = 0.35;
     }
 
-    const eyeOffsetX = mx * 0.11;
-    const eyeOffsetY = my * 0.075;
-    const eyeIntensity = (isHovered ? 2.4 : 1.55) * activationProgress.current + (nodTimer.current > 0 ? 0.9 : 0);
+    const eyeOffsetX = mx * 0.1;
+    const eyeOffsetY = my * 0.07;
+    const eyeIntensity =
+      (isHovered ? 2.5 : 1.7) * activationProgress.current + (nodTimer.current > 0 ? 0.9 : 0);
 
     [leftEyeRef.current, rightEyeRef.current].forEach((eye, idx) => {
       if (!eye) return;
-      const baseX = idx === 0 ? -0.32 : 0.32;
+      const baseX = idx === 0 ? -0.27 : 0.27;
       eye.position.x = baseX + eyeOffsetX;
-      eye.position.y = 0.06 + eyeOffsetY;
+      eye.position.y = 0.08 + eyeOffsetY;
       eye.scale.y = THREE.MathUtils.lerp(eye.scale.y, blinkScaleY, 0.45);
       if (eye.material) {
         eye.material.emissiveIntensity = eyeIntensity;
       }
     });
 
-    // 7. Subtle hover scanning ring
     if (scanRingRef.current) {
-      scanRingRef.current.rotation.z = t * (isHovered ? 1.1 : 0.35);
-      const targetOpacity = isHovered ? 0.55 : 0.16;
+      scanRingRef.current.rotation.z = t * (isHovered ? 1.15 : 0.3);
+      const targetOpacity = isHovered ? 0.55 : 0.18;
       scanRingRef.current.material.opacity = THREE.MathUtils.lerp(
         scanRingRef.current.material.opacity,
         targetOpacity,
@@ -117,97 +111,93 @@ function RoboticAgent({ targetMouse, isHovered, clickPulse, reducedMotion, isVis
 
   return (
     <group ref={rootRef}>
-      {/* Subtle behind-head tactical halo ring */}
-      <mesh ref={scanRingRef} position={[0, 0.05, -0.85]}>
-        <ringGeometry args={[1.32, 1.36, 48]} />
-        <meshBasicMaterial color="#ff3333" transparent opacity={0.16} side={THREE.DoubleSide} />
+      {/* Tactical Halo Ring */}
+      <mesh ref={scanRingRef} position={[0, 0.1, -0.95]}>
+        <ringGeometry args={[1.28, 1.32, 48]} />
+        <meshBasicMaterial color="#ff3333" transparent opacity={0.18} side={THREE.DoubleSide} />
       </mesh>
 
-      {/* Neck / Collar Assembly */}
-      <mesh position={[0, -0.98, -0.05]}>
-        <cylinderGeometry args={[0.34, 0.46, 0.42, 8]} />
-        <meshStandardMaterial color="#151518" metalness={0.85} roughness={0.3} />
+      {/* Shoulder & Collar Silhouette */}
+      <mesh position={[0, -0.95, -0.05]}>
+        <cylinderGeometry args={[0.72, 1.05, 0.34, 6]} />
+        <meshStandardMaterial color="#121216" metalness={0.88} roughness={0.28} />
       </mesh>
-      <mesh position={[0, -0.78, 0.08]}>
-        <boxGeometry args={[0.52, 0.06, 0.36]} />
-        <meshStandardMaterial color="#ff3333" emissive="#ff3333" emissiveIntensity={0.6} />
+      <mesh position={[0, -0.77, 0.15]}>
+        <boxGeometry args={[0.74, 0.05, 0.45]} />
+        <meshStandardMaterial color="#ff3333" emissive="#ff3333" emissiveIntensity={0.65} />
       </mesh>
 
-      {/* Articulated Head Group */}
-      <group ref={headRef}>
-        {/* Main Armored Cranium */}
-        <mesh position={[0, 0.06, 0]}>
-          <boxGeometry args={[1.42, 1.24, 1.15]} />
-          <meshStandardMaterial color="#121216" metalness={0.88} roughness={0.28} />
+      {/* Articulated Neck Piston */}
+      <mesh position={[0, -0.62, -0.04]}>
+        <cylinderGeometry args={[0.24, 0.3, 0.4, 8]} />
+        <meshStandardMaterial color="#1d1d24" metalness={0.9} roughness={0.25} />
+      </mesh>
+
+      {/* Articulated Sculpted Head */}
+      <group ref={headRef} position={[0, 0.06, 0]}>
+        {/* Faceted Cyber Cranium */}
+        <mesh position={[0, 0.06, 0]} scale={[1.05, 1.02, 0.96]}>
+          <dodecahedronGeometry args={[0.74, 1]} />
+          <meshStandardMaterial color="#131318" metalness={0.9} roughness={0.24} />
         </mesh>
 
-        {/* Top Crown Plate */}
-        <mesh position={[0, 0.74, -0.02]}>
-          <boxGeometry args={[1.08, 0.16, 0.96]} />
-          <meshStandardMaterial color="#1d1d22" metalness={0.9} roughness={0.22} />
+        {/* Brow Armor Ridge */}
+        <mesh position={[0, 0.36, 0.34]} rotation={[0.18, 0, 0]}>
+          <boxGeometry args={[1.04, 0.18, 0.62]} />
+          <meshStandardMaterial color="#1e1e26" metalness={0.9} roughness={0.2} />
         </mesh>
 
-        {/* Subtle White Crown Highlight Strip */}
-        <mesh position={[0, 0.83, 0.2]}>
-          <boxGeometry args={[0.62, 0.025, 0.06]} />
+        {/* Subtle White Crown Highlight */}
+        <mesh position={[0, 0.72, 0.12]}>
+          <boxGeometry args={[0.48, 0.025, 0.28]} />
+          <meshBasicMaterial color="#ffffff" transparent opacity={0.8} />
+        </mesh>
+
+        {/* Sculpted Jaw / Chin Guard */}
+        <mesh position={[0, -0.36, 0.28]} rotation={[-0.2, 0, 0]}>
+          <boxGeometry args={[0.78, 0.28, 0.56]} />
+          <meshStandardMaterial color="#181820" metalness={0.88} roughness={0.24} />
+        </mesh>
+
+        {/* Recessed Dark Obsidian Visor */}
+        <mesh position={[0, 0.08, 0.54]}>
+          <boxGeometry args={[1.04, 0.48, 0.18]} />
+          <meshStandardMaterial color="#050507" metalness={0.95} roughness={0.1} />
+        </mesh>
+
+        {/* Visor Rim Accents */}
+        <mesh position={[0, 0.33, 0.63]}>
+          <boxGeometry args={[1.06, 0.025, 0.04]} />
           <meshBasicMaterial color="#ffffff" transparent opacity={0.75} />
         </mesh>
-
-        {/* Chin / Jaw Guard */}
-        <mesh position={[0, -0.58, 0.1]}>
-          <boxGeometry args={[0.96, 0.22, 0.92]} />
-          <meshStandardMaterial color="#1a1a20" metalness={0.85} roughness={0.25} />
+        <mesh position={[0, -0.17, 0.63]}>
+          <boxGeometry args={[0.92, 0.025, 0.04]} />
+          <meshStandardMaterial color="#ff3333" emissive="#ff3333" emissiveIntensity={0.95} />
         </mesh>
 
-        {/* Recessed Dark Visor Screen */}
-        <mesh position={[0, 0.06, 0.56]}>
-          <boxGeometry args={[1.18, 0.64, 0.08]} />
-          <meshStandardMaterial color="#050507" metalness={0.95} roughness={0.12} />
+        {/* Expressive Glowing Digital Eyes */}
+        <mesh ref={leftEyeRef} position={[-0.27, 0.08, 0.64]}>
+          <boxGeometry args={[0.24, 0.12, 0.04]} />
+          <meshStandardMaterial color="#ff4d4d" emissive="#ff3333" emissiveIntensity={1.7} />
+        </mesh>
+        <mesh ref={rightEyeRef} position={[0.27, 0.08, 0.64]}>
+          <boxGeometry args={[0.24, 0.12, 0.04]} />
+          <meshStandardMaterial color="#ff4d4d" emissive="#ff3333" emissiveIntensity={1.7} />
         </mesh>
 
-        {/* Visor Metallic Frame */}
-        <mesh position={[0, 0.4, 0.58]}>
-          <boxGeometry args={[1.22, 0.035, 0.08]} />
-          <meshStandardMaterial color="#ffffff" metalness={0.5} roughness={0.3} />
-        </mesh>
-        <mesh position={[0, -0.28, 0.58]}>
-          <boxGeometry args={[1.12, 0.025, 0.08]} />
-          <meshStandardMaterial color="#ff3333" emissive="#ff3333" emissiveIntensity={0.85} />
-        </mesh>
-
-        {/* Expressive Digital Eyes */}
-        <mesh ref={leftEyeRef} position={[-0.32, 0.06, 0.61]}>
-          <boxGeometry args={[0.26, 0.14, 0.04]} />
-          <meshStandardMaterial
-            color="#ff4d4d"
-            emissive="#ff3333"
-            emissiveIntensity={1.6}
-            roughness={0.1}
-          />
-        </mesh>
-        <mesh ref={rightEyeRef} position={[0.32, 0.06, 0.61]}>
-          <boxGeometry args={[0.26, 0.14, 0.04]} />
-          <meshStandardMaterial
-            color="#ff4d4d"
-            emissive="#ff3333"
-            emissiveIntensity={1.6}
-            roughness={0.1}
-          />
-        </mesh>
-
-        {/* Left & Right Ear Sensor Modules */}
-        {[-0.78, 0.78].map((xPos, i) => (
-          <group key={i} position={[xPos, 0.06, 0]}>
+        {/* Side Ear Sensor Pods + Red LEDs */}
+        {[-0.68, 0.68].map((xPos, i) => (
+          <group key={i} position={[xPos, 0.08, 0.02]}>
             <mesh>
-              <boxGeometry args={[0.16, 0.58, 0.52]} />
-              <meshStandardMaterial color="#1b1b20" metalness={0.85} roughness={0.25} />
+              <cylinderGeometry args={[0.22, 0.22, 0.14, 8]} />
+              <meshStandardMaterial color="#1f1f27" metalness={0.88} roughness={0.22} />
             </mesh>
-            <mesh position={[xPos < 0 ? -0.09 : 0.09, 0, 0]}>
-              <boxGeometry args={[0.03, 0.34, 0.08]} />
+            <mesh position={[xPos < 0 ? -0.04 : 0.04, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+              <cylinderGeometry args={[0.1, 0.1, 0.12, 8]} />
               <meshStandardMaterial
                 color="#ff3333"
                 emissive="#ff3333"
-                emissiveIntensity={isHovered ? 2.0 : 1.1}
+                emissiveIntensity={isHovered ? 2.2 : 1.2}
               />
             </mesh>
           </group>
@@ -230,7 +220,6 @@ export default function AIAgentCanvas() {
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Viewport-wide cursor tracking without React re-renders (unless in 2D fallback)
   useEffect(() => {
     const handleMouseMove = (e) => {
       const nx = (e.clientX / window.innerWidth) * 2 - 1;
@@ -259,7 +248,6 @@ export default function AIAgentCanvas() {
     };
   }, [contextLost]);
 
-  // Pause rendering when scrolled out of viewport
   useEffect(() => {
     const el = containerRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -327,35 +315,20 @@ export default function AIAgentCanvas() {
               strokeWidth="1.5"
               strokeDasharray="6 6"
             />
-            <rect
-              x="42"
-              y="42"
-              width="116"
-              height="106"
+            <polygon
+              points="100,32 156,64 156,128 100,156 44,128 44,64"
               stroke="rgba(255,255,255,0.5)"
               strokeWidth="2"
               fill="#121216"
             />
-            <rect x="54" y="68" width="92" height="44" fill="#050507" stroke="#ffffff" strokeWidth="1.5" />
-            <rect
-              x={68 + fallbackTilt.x * 7}
-              y={84 - fallbackTilt.y * 5}
-              width="22"
-              height="12"
-              fill="#ff3333"
-            />
-            <rect
-              x={110 + fallbackTilt.x * 7}
-              y={84 - fallbackTilt.y * 5}
-              width="22"
-              height="12"
-              fill="#ff3333"
-            />
-            <line x1="60" y1="126" x2="140" y2="126" stroke="#ff3333" strokeWidth="2" />
+            <rect x="54" y="72" width="92" height="40" fill="#050507" stroke="#ffffff" strokeWidth="1.5" />
+            <rect x={68 + fallbackTilt.x * 7} y={86 - fallbackTilt.y * 5} width="22" height="12" fill="#ff3333" />
+            <rect x={110 + fallbackTilt.x * 7} y={86 - fallbackTilt.y * 5} width="22" height="12" fill="#ff3333" />
+            <line x1="64" y1="126" x2="136" y2="126" stroke="#ff3333" strokeWidth="2" />
           </svg>
         ) : (
           <Canvas
-            camera={{ position: [0, 0.05, 3.65], fov: 40 }}
+            camera={{ position: [0, 0.02, 3.5], fov: 40 }}
             dpr={[1, 1.5]}
             gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
             onCreated={({ gl }) => {
@@ -365,10 +338,10 @@ export default function AIAgentCanvas() {
               });
             }}
           >
-            <ambientLight intensity={0.75} />
-            <directionalLight position={[3, 4, 4]} intensity={1.9} color="#ffffff" />
-            <directionalLight position={[-3, -2, 3]} intensity={1.1} color="#ff3333" />
-            <pointLight position={[0, 0.5, 2.5]} intensity={1.2} color="#ffffff" />
+            <ambientLight intensity={0.8} />
+            <directionalLight position={[3, 4, 4]} intensity={2.0} color="#ffffff" />
+            <directionalLight position={[-3, -2, 3]} intensity={1.2} color="#ff3333" />
+            <pointLight position={[0, 0.5, 2.5]} intensity={1.3} color="#ffffff" />
             <RoboticAgent
               targetMouse={targetMouse}
               isHovered={isHovered}
