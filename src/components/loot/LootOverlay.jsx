@@ -13,9 +13,9 @@ export default function LootOverlay({
   reducedMotion = false,
   canRender3D = true,
 }) {
-  const isLootActive = sceneProgress >= 0.8;
-  const headingEnter = clamp01((sceneProgress - 0.8) / 0.04);
-  const headingExit = 1 - clamp01((sceneProgress - 0.94) / 0.04);
+  const isLootActive = sceneProgress >= 0.78 && sceneProgress < 0.86;
+  const headingEnter = clamp01((sceneProgress - 0.78) / 0.03);
+  const headingExit = 1 - clamp01((sceneProgress - 0.84) / 0.02);
   const headingOpacity = headingEnter * headingExit;
 
   const selectedItem = LOOT_ITEMS.find((item) => item.id === selectedId) || null;

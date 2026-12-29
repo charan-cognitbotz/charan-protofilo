@@ -15,6 +15,8 @@ import WorkspaceScene from '../workspace/WorkspaceScene';
 import ComeInTypography from '../workspace/ComeInTypography';
 import LootScene from '../loot/LootScene';
 import LootOverlay from '../loot/LootOverlay';
+import ProjectsScene from '../projects/ProjectsScene';
+import ProjectsOverlay from '../projects/ProjectsOverlay';
 import { getDissolveProgress } from '../../hooks/useSceneProgress';
 
 export default function EarthHero({
@@ -108,6 +110,11 @@ export default function EarthHero({
               onSelectObject={setSelectedLootId}
               reducedMotion={reducedMotion}
             />
+            <ProjectsScene
+              sceneProgressRef={sceneProgressRef}
+              selectedLootId={selectedLootId}
+              reducedMotion={reducedMotion}
+            />
           </Canvas>
         </div>
       )}
@@ -127,6 +134,11 @@ export default function EarthHero({
         selectedId={selectedLootId}
         onSelectObject={setSelectedLootId}
         onCloseObject={() => setSelectedLootId(null)}
+        reducedMotion={reducedMotion}
+        canRender3D={canRender3D}
+      />
+      <ProjectsOverlay
+        sceneProgress={sceneProgress}
         reducedMotion={reducedMotion}
         canRender3D={canRender3D}
       />
@@ -228,10 +240,17 @@ export default function EarthHero({
               </button>
               <button
                 type="button"
-                onClick={() => onPreviewStage(0.88)}
+                onClick={() => onPreviewStage(0.81)}
                 className="px-3 py-1.5 rounded-full bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/50 font-mono text-[10px] text-sky-100 transition-colors"
               >
                 LOOT
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.92)}
+                className="px-3 py-1.5 rounded-full bg-violet-500/25 hover:bg-violet-500/40 border border-violet-400/50 font-mono text-[10px] text-violet-100 transition-colors"
+              >
+                Projects
               </button>
             </>
           )}

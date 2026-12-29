@@ -12,26 +12,30 @@ export const SCENE_STAGES = {
   WORKSPACE_CAMERA_TRAVEL: 'WORKSPACE_CAMERA_TRAVEL',
   LOOT_REVEAL: 'LOOT_REVEAL',
   LOOT_INSPECTION_READY: 'LOOT_INSPECTION_READY',
-  PROJECTS_TRANSITION_READY: 'PROJECTS_TRANSITION_READY',
+  PROJECTS_REVEAL: 'PROJECTS_REVEAL',
+  PROJECTS_INTERACTION_READY: 'PROJECTS_INTERACTION_READY',
+  BUSINESS_TRANSITION_READY: 'BUSINESS_TRANSITION_READY',
 };
 
 export function getSceneStage(sceneProgress) {
   if (sceneProgress < 0.02) return SCENE_STAGES.EARTH_HERO;
-  if (sceneProgress < 0.15) return SCENE_STAGES.HERO_DISSOLVE;
-  if (sceneProgress < 0.23) return SCENE_STAGES.CONSTELLATION_FORMATION;
-  if (sceneProgress < 0.3) return SCENE_STAGES.WHY_ME;
-  if (sceneProgress < 0.38) return SCENE_STAGES.AI_INTRODUCTION;
-  if (sceneProgress < 0.44) return SCENE_STAGES.CITY_REVEAL;
-  if (sceneProgress < 0.56) return SCENE_STAGES.CITY_CAMERA_TRAVEL;
-  if (sceneProgress < 0.62) return SCENE_STAGES.TARGET_WINDOW_APPROACH;
-  if (sceneProgress < 0.7) return SCENE_STAGES.COME_IN_REVEAL;
-  if (sceneProgress < 0.8) return SCENE_STAGES.WORKSPACE_CAMERA_TRAVEL;
-  if (sceneProgress < 0.86) return SCENE_STAGES.LOOT_REVEAL;
-  if (sceneProgress < 0.96) return SCENE_STAGES.LOOT_INSPECTION_READY;
-  return SCENE_STAGES.PROJECTS_TRANSITION_READY;
+  if (sceneProgress < 0.14) return SCENE_STAGES.HERO_DISSOLVE;
+  if (sceneProgress < 0.21) return SCENE_STAGES.CONSTELLATION_FORMATION;
+  if (sceneProgress < 0.28) return SCENE_STAGES.WHY_ME;
+  if (sceneProgress < 0.36) return SCENE_STAGES.AI_INTRODUCTION;
+  if (sceneProgress < 0.42) return SCENE_STAGES.CITY_REVEAL;
+  if (sceneProgress < 0.54) return SCENE_STAGES.CITY_CAMERA_TRAVEL;
+  if (sceneProgress < 0.6) return SCENE_STAGES.TARGET_WINDOW_APPROACH;
+  if (sceneProgress < 0.68) return SCENE_STAGES.COME_IN_REVEAL;
+  if (sceneProgress < 0.76) return SCENE_STAGES.WORKSPACE_CAMERA_TRAVEL;
+  if (sceneProgress < 0.81) return SCENE_STAGES.LOOT_REVEAL;
+  if (sceneProgress < 0.86) return SCENE_STAGES.LOOT_INSPECTION_READY;
+  if (sceneProgress < 0.91) return SCENE_STAGES.PROJECTS_REVEAL;
+  if (sceneProgress < 0.97) return SCENE_STAGES.PROJECTS_INTERACTION_READY;
+  return SCENE_STAGES.BUSINESS_TRANSITION_READY;
 }
 
 // Maps normalized global sceneProgress (0..1) to Phase 3 dissolveProgress (0..1)
 export function getDissolveProgress(sceneProgress) {
-  return Math.min(1, Math.max(0, sceneProgress / 0.15));
+  return Math.min(1, Math.max(0, sceneProgress / 0.14));
 }

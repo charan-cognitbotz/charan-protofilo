@@ -31,7 +31,7 @@ export default function WorkspaceScene({
       groupRef.current.visible = active;
     }
 
-    if (p >= 0.75 && !selectedLootId) {
+    if (p >= 0.75 && p < 0.86 && !selectedLootId) {
       const travelT = reducedMotion
         ? p > 0.85
           ? 1
