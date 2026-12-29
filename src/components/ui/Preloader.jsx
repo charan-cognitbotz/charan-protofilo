@@ -1,19 +1,17 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 export default function Preloader({ onComplete }) {
   const [count, setCount] = useState(0);
-  const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      onCompleteRef.current?.();
+      onComplete?.();
       return;
     }
 
-    const duration = 1250;
+    const duration = 1800;
     const start = performance.now();
     let rafId;
     let finishTimer;
@@ -28,8 +26,8 @@ export default function Preloader({ onComplete }) {
         rafId = requestAnimationFrame(tick);
       } else {
         finishTimer = setTimeout(() => {
-          onCompleteRef.current?.();
-        }, 250);
+          onComplete?.();
+        }, 280);
       }
     };
 
@@ -39,22 +37,23 @@ export default function Preloader({ onComplete }) {
       cancelAnimationFrame(rafId);
       clearTimeout(finishTimer);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <motion.div
       initial={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: '-100%' }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       className="fixed inset-0 z-[100] bg-[#0a0a0a] flex flex-col items-center justify-center px-6 sm:px-10 select-none"
     >
       <div className="w-full max-w-6xl space-y-5">
         {/* Top Row: Huge Sans-Serif Name + Red % Counter */}
         <div className="flex items-baseline justify-between gap-4 overflow-hidden">
           <motion.h2
-            initial={{ y: 28, opacity: 0 }}
+            initial={{ y: 32, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="font-sans font-black text-4xl sm:text-6xl md:text-8xl tracking-tighter text-white uppercase leading-none"
           >
             CHARAN TEJA
@@ -76,7 +75,7 @@ export default function Preloader({ onComplete }) {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.1 }}
+          transition={{ duration: 0.45, delay: 0.12 }}
           className="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs font-mono tracking-[0.22em] text-[#888888] uppercase"
         >
           <span>
