@@ -57,7 +57,8 @@ export const PROJECTS = [
       "AI-powered learning assistant built with a React chat interface, FastAPI backend, and locally hosted Qwen2.5-3B-Instruct via Ollama. Contributed to application development and LoRA fine-tuning dataset preparation.",
     tech: ["REACT", "FASTAPI", "OLLAMA", "QWEN2.5-3B", "LORA"],
     architecture: ["REACT UI", "FASTAPI", "OLLAMA", "QWEN2.5-3B"],
-    githubUrl: "https://github.com/charannaidukumpatla/Team18_cohort_2026",
+    image: "/assets/projects/student-learning-assistant.jpg",
+    githubUrl: "https://github.com/RCTS-K-Hub/Team18_cohort_2026",
   },
   {
     index: "02",
@@ -67,7 +68,9 @@ export const PROJECTS = [
       "Real-time communication and peer collaboration platform developed at KHUB (Team 09). Built responsive React + Vite + Tailwind CSS interfaces and integrated JWT auth, REST APIs, Socket.IO, and MongoDB Atlas.",
     tech: ["REACT", "VITE", "NODE.JS", "EXPRESS", "MONGODB", "SOCKET.IO", "JWT"],
     architecture: ["REACT + VITE", "JWT AUTH", "EXPRESS + IO", "MONGODB ATLAS"],
-    githubUrl: "https://github.com/charannaidukumpatla/ProxMeet",
+    image: "/assets/projects/proxmeet.jpg",
+    githubUrl: "https://github.com/Charan4311/proxmeet_9",
+    demoUrl: "https://proxmeet9.vercel.app/",
   },
   {
     index: "03",
@@ -77,6 +80,7 @@ export const PROJECTS = [
       "Computer vision application recognizing predefined hand gestures in real time using Python and OpenCV image processing, contour extraction, and frame classification.",
     tech: ["PYTHON", "OPENCV"],
     architecture: ["CAMERA FEED", "PREPROCESS", "CONTOURS", "GESTURE ID"],
+    image: "/assets/projects/hand-gesture.jpg",
     githubUrl: "https://github.com/charannaidukumpatla/Hand-Gesture-Recognition",
   },
 ];

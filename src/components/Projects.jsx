@@ -7,73 +7,14 @@ import { GithubIcon } from './ui/SocialIcons';
 const NODE_ICONS = [Monitor, Server, Cpu, Database, Camera, Layers];
 
 function ProjectVisualPreview({ project }) {
-  if (project.index === '01') {
-    return (
-      <div className="bg-[#0d0d10] p-4 sm:p-5 h-[220px] sm:h-[260px] flex flex-col justify-between font-mono">
-        <div className="flex items-center justify-between pl-10 text-[10px] text-[#888888] border-b border-white/15 pb-2">
-          <span>LOCAL_AI_TUTOR // QWEN2.5-3B</span>
-          <span className="text-[#10b981]">● OLLAMA READY</span>
-        </div>
-        <div className="space-y-2.5 text-[11px] my-auto">
-          <div className="border border-white/20 bg-[#141418] p-2.5 text-white/85">
-            <span className="text-[#ff3333] font-bold">USER:</span> Explain recursion vs iteration in Python.
-          </div>
-          <div className="border border-[#ff3333]/50 bg-[#ff3333]/10 p-2.5 text-white/90">
-            <span className="text-[#ff3333] font-bold">AI:</span> Recursion calls the function itself with a base case; iteration loops via for/while...
-          </div>
-        </div>
-        <div className="flex items-center justify-between text-[10px] text-[#888888] border-t border-white/15 pt-2">
-          <span>FASTAPI + REACT UI</span>
-          <span>LORA DATASET PREP</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (project.index === '02') {
-    return (
-      <div className="bg-[#0d0d10] p-4 sm:p-5 h-[220px] sm:h-[260px] flex flex-col justify-between font-mono">
-        <div className="flex items-center justify-between pl-10 text-[10px] text-[#888888] border-b border-white/15 pb-2">
-          <span>PROXMEET // TEAM 09</span>
-          <span className="text-[#22d3ee]">● SOCKET.IO LIVE</span>
-        </div>
-        <div className="grid grid-cols-2 gap-2.5 my-auto text-[10px]">
-          <div className="border border-white/25 bg-[#141418] p-2.5 space-y-1">
-            <div className="text-[#ff3333] font-bold">PEER ROOM</div>
-            <div className="text-white/80">Real-time campus study &amp; messaging</div>
-          </div>
-          <div className="border border-white/25 bg-[#141418] p-2.5 space-y-1">
-            <div className="text-[#10b981] font-bold">AUTH + DB</div>
-            <div className="text-white/80">JWT Sessions &amp; MongoDB Atlas</div>
-          </div>
-        </div>
-        <div className="flex items-center justify-between text-[10px] text-[#888888] border-t border-white/15 pt-2">
-          <span>REACT + VITE + TAILWIND</span>
-          <span>EXPRESS REST API</span>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="bg-[#0d0d10] p-4 sm:p-5 h-[220px] sm:h-[260px] flex flex-col justify-between font-mono">
-      <div className="flex items-center justify-between pl-10 text-[10px] text-[#888888] border-b border-white/15 pb-2">
-        <span>CV_PIPELINE // OPENCV</span>
-        <span className="text-[#facc15]">● FRAME TRACKING</span>
-      </div>
-      <div className="border border-dashed border-[#ff3333]/60 bg-[#141418] p-4 my-auto flex items-center justify-between text-[11px]">
-        <div className="space-y-1">
-          <div className="text-white font-bold">CONTOUR_ROI_01</div>
-          <div className="text-[#888888] text-[10px]">Thresholding + Masking</div>
-        </div>
-        <span className="px-2 py-1 border border-[#ff3333] text-[#ff3333] text-[10px] font-bold">
-          GESTURE_ID
-        </span>
-      </div>
-      <div className="flex items-center justify-between text-[10px] text-[#888888] border-t border-white/15 pt-2">
-        <span>PYTHON + OPENCV</span>
-        <span>IMAGE PROCESSING</span>
-      </div>
+    <div className="relative aspect-video w-full bg-[#0d0d10] overflow-hidden">
+      <img
+        src={project.image}
+        alt={`${project.title} preview`}
+        className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+        loading="lazy"
+      />
     </div>
   );
 }
@@ -134,7 +75,7 @@ function ProjectSlide({ project }) {
         </div>
 
         {/* Underlined Icon Links */}
-        <div className="pt-1 flex items-center gap-6">
+        <div className="pt-1 flex flex-wrap items-center gap-6">
           <a
             href={project.githubUrl}
             target="_blank"
@@ -145,6 +86,17 @@ function ProjectSlide({ project }) {
             <span>Source</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-white border-b-2 border-white/50 pb-1 hover:border-[#ff3333] hover:text-[#ff3333] transition-colors"
+            >
+              <span>Live Demo</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
         </div>
       </div>
     </div>
