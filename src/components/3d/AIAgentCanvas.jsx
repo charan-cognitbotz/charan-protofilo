@@ -223,23 +223,31 @@ export default function AIAgentCanvas() {
   const [isHovered, setIsHovered] = useState(false);
   const [clickPulse, setClickPulse] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+  const [contextLost, setContextLost] = useState(false);
+  const [fallbackTilt, setFallbackTilt] = useState({ x: 0, y: 0 });
 
   const reducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Viewport-wide cursor tracking without React re-renders
+  // Viewport-wide cursor tracking without React re-renders (unless in 2D fallback)
   useEffect(() => {
     const handleMouseMove = (e) => {
       const nx = (e.clientX / window.innerWidth) * 2 - 1;
       const ny = -((e.clientY / window.innerHeight) * 2 - 1);
       targetMouse.current.x = THREE.MathUtils.clamp(nx, -1, 1);
       targetMouse.current.y = THREE.MathUtils.clamp(ny, -1, 1);
+      if (contextLost) {
+        setFallbackTilt({ x: targetMouse.current.x, y: targetMouse.current.y });
+      }
     };
 
     const handleMouseLeave = () => {
       targetMouse.current.x = 0;
       targetMouse.current.y = 0;
+      if (contextLost) {
+        setFallbackTilt({ x: 0, y: 0 });
+      }
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
@@ -249,7 +257,7 @@ export default function AIAgentCanvas() {
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, []);
+  }, [contextLost]);
 
   // Pause rendering when scrolled out of viewport
   useEffect(() => {
@@ -290,23 +298,87 @@ export default function AIAgentCanvas() {
       aria-label="Interactive 3D AI Engineer Agent"
       className="w-full h-full cursor-pointer touch-pan-y select-none"
     >
-      <Canvas
-        camera={{ position: [0, 0.05, 3.65], fov: 40 }}
-        dpr={[1, 1.5]}
-        gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+      <div
+        className="w-full h-full flex items-center justify-center"
+        style={
+          contextLost
+            ? {
+                transform: `perspective(600px) rotateY(${fallbackTilt.x * 14}deg) rotateX(${
+                  fallbackTilt.y * 10
+                }deg)`,
+                transition: 'transform 0.15s ease-out',
+              }
+            : undefined
+        }
       >
-        <ambientLight intensity={0.75} />
-        <directionalLight position={[3, 4, 4]} intensity={1.9} color="#ffffff" />
-        <directionalLight position={[-3, -2, 3]} intensity={1.1} color="#ff3333" />
-        <pointLight position={[0, 0.5, 2.5]} intensity={1.2} color="#ffffff" />
-        <RoboticAgent
-          targetMouse={targetMouse}
-          isHovered={isHovered}
-          clickPulse={clickPulse}
-          reducedMotion={reducedMotion}
-          isVisible={isVisible}
-        />
-      </Canvas>
+        {contextLost ? (
+          <svg
+            viewBox="0 0 200 200"
+            className="w-44 h-44 text-white"
+            fill="none"
+            aria-label="Interactive AI Engineer Agent"
+          >
+            <circle
+              cx="100"
+              cy="100"
+              r="78"
+              stroke="#ff3333"
+              strokeOpacity={isHovered ? 0.6 : 0.25}
+              strokeWidth="1.5"
+              strokeDasharray="6 6"
+            />
+            <rect
+              x="42"
+              y="42"
+              width="116"
+              height="106"
+              stroke="rgba(255,255,255,0.5)"
+              strokeWidth="2"
+              fill="#121216"
+            />
+            <rect x="54" y="68" width="92" height="44" fill="#050507" stroke="#ffffff" strokeWidth="1.5" />
+            <rect
+              x={68 + fallbackTilt.x * 7}
+              y={84 - fallbackTilt.y * 5}
+              width="22"
+              height="12"
+              fill="#ff3333"
+            />
+            <rect
+              x={110 + fallbackTilt.x * 7}
+              y={84 - fallbackTilt.y * 5}
+              width="22"
+              height="12"
+              fill="#ff3333"
+            />
+            <line x1="60" y1="126" x2="140" y2="126" stroke="#ff3333" strokeWidth="2" />
+          </svg>
+        ) : (
+          <Canvas
+            camera={{ position: [0, 0.05, 3.65], fov: 40 }}
+            dpr={[1, 1.5]}
+            gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+            onCreated={({ gl }) => {
+              gl.domElement.addEventListener('webglcontextlost', (e) => {
+                e.preventDefault();
+                setContextLost(true);
+              });
+            }}
+          >
+            <ambientLight intensity={0.75} />
+            <directionalLight position={[3, 4, 4]} intensity={1.9} color="#ffffff" />
+            <directionalLight position={[-3, -2, 3]} intensity={1.1} color="#ff3333" />
+            <pointLight position={[0, 0.5, 2.5]} intensity={1.2} color="#ffffff" />
+            <RoboticAgent
+              targetMouse={targetMouse}
+              isHovered={isHovered}
+              clickPulse={clickPulse}
+              reducedMotion={reducedMotion}
+              isVisible={isVisible}
+            />
+          </Canvas>
+        )}
+      </div>
     </div>
   );
 }

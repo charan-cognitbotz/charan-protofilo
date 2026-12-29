@@ -167,6 +167,7 @@ export default function Contact() {
                       id="contact-name"
                       name="name"
                       type="text"
+                      autoComplete="name"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -183,6 +184,7 @@ export default function Contact() {
                       id="contact-email"
                       name="email"
                       type="email"
+                      autoComplete="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}

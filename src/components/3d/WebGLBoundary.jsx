@@ -1,14 +1,23 @@
 import React from 'react';
 
+let cachedWebGLSupport = null;
+
 export function isWebGLAvailable() {
-  if (typeof window === 'undefined') return false;
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
+  if (typeof window === 'undefined') {
+    cachedWebGLSupport = false;
+    return false;
+  }
   try {
     const canvas = document.createElement('canvas');
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
-    );
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    cachedWebGLSupport = Boolean(window.WebGLRenderingContext && gl);
+    if (gl) {
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    }
+    return cachedWebGLSupport;
   } catch {
+    cachedWebGLSupport = false;
     return false;
   }
 }
