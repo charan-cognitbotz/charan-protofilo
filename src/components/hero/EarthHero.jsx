@@ -21,6 +21,8 @@ import BusinessAwardsScene from '../achievements/BusinessAwardsScene';
 import BusinessAwardsOverlay from '../achievements/BusinessAwardsOverlay';
 import ContactScene from '../contact/ContactScene';
 import ContactOverlay from '../contact/ContactOverlay';
+import ClosingScene from '../closing/ClosingScene';
+import ClosingOverlay from '../closing/ClosingOverlay';
 import { getDissolveProgress } from '../../hooks/useSceneProgress';
 
 export default function EarthHero({
@@ -129,6 +131,11 @@ export default function EarthHero({
               selectedLootId={selectedLootId}
               reducedMotion={reducedMotion}
             />
+            <ClosingScene
+              sceneProgressRef={sceneProgressRef}
+              selectedLootId={selectedLootId}
+              reducedMotion={reducedMotion}
+            />
           </Canvas>
         </div>
       )}
@@ -164,6 +171,11 @@ export default function EarthHero({
       <ContactOverlay
         sceneProgress={sceneProgress}
         reducedMotion={reducedMotion}
+        canRender3D={canRender3D}
+      />
+      <ClosingOverlay
+        sceneProgress={sceneProgress}
+        onResetHero={onResetHero}
         canRender3D={canRender3D}
       />
 
@@ -292,10 +304,24 @@ export default function EarthHero({
               </button>
               <button
                 type="button"
-                onClick={() => onPreviewStage(0.96)}
+                onClick={() => onPreviewStage(0.93)}
                 className="px-3 py-1.5 rounded-full bg-red-500/25 hover:bg-red-500/40 border border-red-400/50 font-mono text-[10px] text-red-100 transition-colors"
               >
                 Contact
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.95)}
+                className="px-3 py-1.5 rounded-full bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/50 font-mono text-[10px] text-sky-100 transition-colors"
+              >
+                About
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.985)}
+                className="px-3 py-1.5 rounded-full bg-sky-300/25 hover:bg-sky-300/40 border border-sky-200/50 font-mono text-[10px] text-white transition-colors"
+              >
+                Let&apos;s Talk
               </button>
             </>
           )}

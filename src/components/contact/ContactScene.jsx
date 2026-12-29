@@ -13,7 +13,7 @@ export default function ContactScene({
 
   useFrame(() => {
     const p = sceneProgressRef.current;
-    if (p < 0.92 || selectedLootId) return;
+    if (p < 0.92 || p >= 0.94 || selectedLootId) return;
 
     if (reducedMotion) {
       camera.position.copy(focusPos);

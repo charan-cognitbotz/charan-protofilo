@@ -9,7 +9,7 @@ export default function ContactOverlay({
   reducedMotion = false,
   canRender3D = true,
 }) {
-  const isContactActive = sceneProgress >= 0.92;
+  const isContactActive = sceneProgress >= 0.92 && sceneProgress < 0.94;
   const [charCount, setCharCount] = useState(reducedMotion ? TYPED_MESSAGE.length : 0);
 
   useEffect(() => {

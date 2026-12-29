@@ -78,8 +78,8 @@ export default function App() {
         <CinematicIntro key={introKey} onComplete={handleIntroComplete} />
       )}
 
-      {/* Scroll track for Phase 3-10 */}
-      <div className="h-[1600vh] pointer-events-none" aria-hidden="true" />
+      {/* Scroll track for Phase 3-11 */}
+      <div className="h-[1800vh] pointer-events-none" aria-hidden="true" />
     </main>
   );
 }
