@@ -104,11 +104,11 @@ export default function ConstellationScene({ sceneProgressRef, reducedMotion }) 
 
   useFrame((state) => {
     const p = sceneProgressRef.current;
-    // Constellation fades in during 0.25 -> 0.45, stays active, dims slightly at 0.92 -> 1.0 (Phase 5 boundary)
-    const enter = THREE.MathUtils.clamp((p - 0.24) / 0.2, 0, 1);
-    const exit = 1 - THREE.MathUtils.clamp((p - 0.92) / 0.08, 0, 0.75);
-    const formation = THREE.MathUtils.clamp((p - 0.26) / 0.26, 0, 1);
-    const lineReveal = THREE.MathUtils.clamp((p - 0.36) / 0.22, 0, 1);
+    // Constellation fades in during 0.11 -> 0.17, stays active through WHY_ME & AI_INTRO, fades out at 0.30 -> 0.34
+    const enter = THREE.MathUtils.clamp((p - 0.11) / 0.06, 0, 1);
+    const exit = 1 - THREE.MathUtils.clamp((p - 0.3) / 0.04, 0, 1);
+    const formation = THREE.MathUtils.clamp((p - 0.12) / 0.08, 0, 1);
+    const lineReveal = THREE.MathUtils.clamp((p - 0.14) / 0.07, 0, 1);
 
     nodeMat.uniforms.uFormation.value = reducedMotion ? 1 : formation;
     nodeMat.uniforms.uOpacity.value = enter * exit;
