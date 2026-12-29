@@ -21,7 +21,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center items-center px-4 pt-28 pb-16 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center items-center px-4 pt-24 sm:pt-28 pb-20 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10">
         
@@ -61,8 +61,8 @@ export default function Hero() {
           </div>
 
           {/* Rotating Role Text */}
-          <div className="h-10 flex items-center">
-            <span className="text-sm sm:text-base font-mono text-textColor-muted mr-3">
+          <div className="min-h-[2.5rem] flex flex-wrap items-center justify-center lg:justify-start gap-x-2">
+            <span className="text-sm sm:text-base font-mono text-textColor-muted">
               Specializing as:
             </span>
             <motion.div
@@ -84,7 +84,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="text-sm sm:text-base text-textColor-muted max-w-xl leading-relaxed"
           >
-            Engineering scalable full-stack web applications and local AI systems with LLMs & LoRA fine-tuning. Team Lead at KHUB (RCTS Lab, IIIT Hyderabad).
+            Engineering scalable full-stack web applications, local AI systems with LLMs &amp; LoRA fine-tuning, and open-source AI tooling. Team Lead at KHUB (RCTS Lab, IIIT Hyderabad).
           </motion.p>
 
           {/* Action CTAs */}
@@ -168,10 +168,10 @@ export default function Hero() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="absolute -bottom-6 right-2 sm:right-6 md:right-10 z-20"
+              className="absolute -bottom-3 right-1 sm:-bottom-5 sm:right-6 md:right-10 z-20"
             >
-              <TiltCard className="p-2 rounded-2xl bg-[#0B0D1A]/80 backdrop-blur-xl border border-violet-accent/40 shadow-[0_10px_40px_rgba(0,0,0,0.7)] group">
-                <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-xl overflow-hidden">
+              <TiltCard className="p-1.5 sm:p-2 rounded-2xl bg-[#0B0D1A]/85 backdrop-blur-xl border border-violet-accent/40 shadow-[0_10px_40px_rgba(0,0,0,0.7)] group">
+                <div className="relative w-24 h-24 sm:w-36 sm:h-36 rounded-xl overflow-hidden">
                   <img
                     src={PERSONAL_INFO.profileImg}
                     alt={PERSONAL_INFO.name}

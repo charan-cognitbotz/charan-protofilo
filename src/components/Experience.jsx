@@ -65,7 +65,7 @@ export default function Experience() {
                     whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
                     viewport={{ once: true, margin: '-60px' }}
                     transition={{ duration: 0.7, delay: index * 0.15 }}
-                    className="ml-12 sm:ml-0 sm:w-1/2 sm:px-8 w-full"
+                    className="ml-10 sm:ml-0 w-[calc(100%-2.5rem)] sm:w-1/2 sm:px-8"
                   >
                     <TiltCard
                       maxTilt={12}

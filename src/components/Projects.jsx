@@ -24,13 +24,13 @@ export default function Projects() {
             Selected <span className="gradient-text-aurora">Projects</span>
           </h2>
           <p className="mt-3 text-sm text-textColor-muted font-mono max-w-lg">
-            Engineering local AI systems, real-time collaboration platforms, and computer vision
+            Engineering local AI systems, real-time collaboration platforms, open-source LLM tooling, and computer vision
           </p>
           <div className="w-16 h-1 bg-gradient-to-r from-violet-accent to-cyan-accent rounded-full mt-4" />
         </div>
 
         {/* 3D Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {PROJECTS.map((proj, index) => (
             <motion.div
               key={proj.id}
@@ -127,7 +127,7 @@ export default function Projects() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               transition={{ duration: 0.3 }}
-              className="relative w-full max-w-2xl p-6 sm:p-8 rounded-3xl bg-[#0B0D1A] border border-cyan-accent/40 shadow-[0_20px_60px_rgba(34,211,238,0.25)] z-10 overflow-hidden"
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 rounded-3xl bg-[#0B0D1A] border border-cyan-accent/40 shadow-[0_20px_60px_rgba(34,211,238,0.25)] z-10"
             >
               {/* Close button */}
               <button

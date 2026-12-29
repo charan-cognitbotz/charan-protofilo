@@ -41,7 +41,7 @@ export default function ResumeSection() {
               Kumpatla_Charan_Teja_Resume.pdf
             </h3>
             <p className="font-mono text-xs text-textColor-muted max-w-md mb-8">
-              Formatted document featuring B.Tech coursework, KHUB team leadership, ProxMeet & Local AI tutoring systems.
+              Formatted document featuring B.Tech coursework, KHUB team leadership, Student Learning Assistant, ProxMeet, and Sugar-AI open-source contributions.
             </p>
 
             {/* Action Buttons */}
@@ -92,15 +92,27 @@ export default function ResumeSection() {
               className="relative w-full max-w-4xl h-[85vh] rounded-2xl bg-obsidian-surface border border-white/20 shadow-2xl z-10 flex flex-col overflow-hidden"
             >
               <div className="p-4 bg-obsidian flex items-center justify-between border-b border-white/10">
-                <span className="font-mono text-xs text-white">
+                <span className="font-mono text-xs text-white truncate mr-2">
                   Charan_Teja_Resume.pdf
                 </span>
-                <button
-                  onClick={() => setShowPreview(false)}
-                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={PERSONAL_INFO.resumePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-3 py-1 rounded-lg bg-cyan-accent/15 hover:bg-cyan-accent/25 text-cyan-accent font-mono text-[11px] flex items-center gap-1 transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Open</span>
+                  </a>
+                  <button
+                    onClick={() => setShowPreview(false)}
+                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white"
+                    aria-label="Close resume preview"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
 
               <iframe

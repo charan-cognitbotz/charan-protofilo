@@ -56,8 +56,8 @@ export default function Navbar() {
       </div>
 
       {/* Floating Glass Pill Navbar */}
-      <header className="fixed top-5 left-0 right-0 z-40 flex justify-center px-4 pointer-events-none">
-        <nav className="pointer-events-auto flex items-center justify-between gap-6 px-6 py-3 rounded-full bg-[#05060F]/80 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+      <header className="fixed top-4 sm:top-5 left-0 right-0 z-40 flex justify-center px-3 sm:px-4 pointer-events-none">
+        <nav className="pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#05060F]/80 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] max-w-full">
           {/* Logo / Monogram */}
           <a
             href="#hero"

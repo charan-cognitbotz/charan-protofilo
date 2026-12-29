@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 
 export default function TiltCard({
   children,
@@ -8,14 +8,19 @@ export default function TiltCard({
   scale = 1.02
 }) {
   const cardRef = useRef(null);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
   const [style, setStyle] = useState({
     transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
     transition: 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)'
   });
   const [glarePos, setGlarePos] = useState({ x: 50, y: 50, opacity: 0 });
 
+  useEffect(() => {
+    setIsTouchDevice(window.matchMedia('(pointer: coarse)').matches);
+  }, []);
+
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
+    if (isTouchDevice || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -52,10 +57,10 @@ export default function TiltCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={style}
-      className={`relative overflow-hidden will-change-transform ${className}`}
+      className={`relative overflow-hidden will-change-transform active:scale-[0.99] transition-transform ${className}`}
     >
       {/* Glare effect overlay */}
-      {glare && (
+      {glare && !isTouchDevice && (
         <div
           className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
           style={{
