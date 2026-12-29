@@ -10,9 +10,9 @@ export const PERSONAL_INFO = {
   lng: "82.2475° E",
   email: "charannaidukumpatla104@gmail.com",
   phone: "+91 9182242104",
-  githubUsername: "charannaidukumpatla",
-  githubUrl: "https://github.com/charannaidukumpatla",
-  linkedinUrl: "https://linkedin.com/in/charannaidukumpatla",
+  githubUsername: "Charan4311",
+  githubUrl: "https://github.com/Charan4311",
+  linkedinUrl: "https://www.linkedin.com/in/charan-teja-kumpatla-350141302/",
   resumePath: "/assets/Charan_Teja_Resume.pdf",
   profileImg: "/assets/profile.jpg",
 };
