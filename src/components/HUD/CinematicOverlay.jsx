@@ -1,12 +1,10 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Sparkles,
   ExternalLink,
   X,
   Download,
   Mail,
-  BookOpen,
   Layers,
 } from 'lucide-react';
 import {
@@ -35,8 +33,6 @@ export default function CinematicOverlay({
   onSelectSection,
   onCloseModal,
   onJumpToProgress,
-  onOpenEditorial,
-  onOpenAssistant,
 }) {
   const inWorkspace = scrollProgress >= 0.48 && scrollProgress < 0.90;
 
@@ -51,27 +47,6 @@ export default function CinematicOverlay({
         >
           CHARAN TEJA.
         </button>
-
-        <div className="pointer-events-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenAssistant}
-            className="px-3.5 py-2 rounded-full bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 backdrop-blur-md text-xs font-mono text-sky-200 flex items-center gap-1.5 transition-colors"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-sky-300" />
-            <span>CHARAN_AI</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenEditorial}
-            className="px-3.5 py-2 rounded-full bg-amber-400 text-slate-950 font-sans text-xs font-bold hover:bg-amber-300 transition-colors flex items-center gap-1.5 shadow-lg"
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">EDITORIAL MODE</span>
-            <span className="sm:hidden">INDEX</span>
-          </button>
-        </div>
       </header>
 
       {/* Scroll-Synchronized Oversized Scene Typography */}
@@ -171,13 +146,6 @@ export default function CinematicOverlay({
                 <Mail className="w-4 h-4" />
                 <span>{PERSONAL_INFO.email}</span>
               </a>
-              <button
-                type="button"
-                onClick={onOpenEditorial}
-                className="px-6 py-3 rounded-full bg-amber-400 text-slate-950 font-sans text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors"
-              >
-                JACK OF ALL TRADES →
-              </button>
             </div>
           </div>
         )}
