@@ -111,17 +111,22 @@ export default function CityScene({ sceneProgressRef, reducedMotion }) {
   return (
     <group ref={groupRef} visible={false}>
       <fog attach="fog" args={[CITY_CONFIG.fogColor, CITY_CONFIG.fogNear, CITY_CONFIG.fogFar]} />
-      <ambientLight color={CITY_CONFIG.ambientColor} intensity={CITY_CONFIG.ambientIntensity} />
+      <ambientLight color={CITY_CONFIG.ambientColor} intensity={1.15} />
+      <hemisphereLight args={['#60a5fa', '#0f172a', 0.75]} />
       <directionalLight
         color={CITY_CONFIG.moonColor}
-        intensity={CITY_CONFIG.moonIntensity}
+        intensity={1.35}
         position={CITY_CONFIG.moonPosition}
       />
 
-      {/* Ground plane */}
+      {/* Ground plane + street corridor */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, -20]}>
         <planeGeometry args={[90, 90]} />
         <meshStandardMaterial color="#030712" roughness={0.9} metalness={0.1} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.03, -22]}>
+        <planeGeometry args={[6.5, 52]} />
+        <meshStandardMaterial color="#0b1120" roughness={0.85} metalness={0.15} />
       </mesh>
 
       {/* Instanced City Buildings */}
@@ -131,7 +136,7 @@ export default function CityScene({ sceneProgressRef, reducedMotion }) {
         frustumCulled={false}
       >
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#0f172a" roughness={0.78} metalness={0.22} />
+        <meshStandardMaterial color="#162032" roughness={0.75} metalness={0.25} />
       </instancedMesh>
 
       {/* Instanced Warm Windows */}
