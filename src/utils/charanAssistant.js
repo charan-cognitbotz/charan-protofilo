@@ -1,4 +1,4 @@
-import { PERSONAL_INFO, PROJECTS, JOURNEY_ITEMS, SKILLS_LIST } from '../data';
+import { PERSONAL_INFO, PROJECTS, EXPERIENCES, TECHNICAL_SKILLS } from '../data';
 
 /**
  * Context-aware conversational assistant grounded strictly in Kumpatla Charan Teja's
@@ -19,7 +19,7 @@ export function generateCharanResponse(rawInput, history = []) {
 
   // Tech stack / skills
   if (/(skill|stack|tech|language|framework|database|ai|ml|llm|rag|lora|docker|aws|python|react|fastapi|node)/.test(q)) {
-    const names = SKILLS_LIST.map((s) => s.name.replace(' (EXPLORING)', '')).join(', ');
+    const names = TECHNICAL_SKILLS.join(', ');
     return (
       `Charan Teja's technical stack spans:\n` +
       `• Programming: Python, JavaScript, SQL\n` +
@@ -82,8 +82,8 @@ export function generateCharanResponse(rawInput, history = []) {
 
   // Experience / KHUB / RCTS / Internship / Team Lead
   if (/(experience|intern|khub|rcts|iiit|lead|junior|work history|journey)/.test(q)) {
-    const expItems = JOURNEY_ITEMS.slice(0, 3)
-      .map((e) => `• ${e.title} (${e.badge}) — ${e.description}`)
+    const expItems = EXPERIENCES
+      .map((e) => `• ${e.role} — ${e.organization} (${e.period}): ${e.points[0]}`)
       .join('\n');
     return `Experience at KHUB / RCTS Lab, IIIT Hyderabad:\n\n${expItems}`;
   }
