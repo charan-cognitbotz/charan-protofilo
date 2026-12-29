@@ -13,8 +13,8 @@ export default function ProjectsOverlay({
   const [activeIndex, setActiveIndex] = useState(0);
   const [detailOpen, setDetailOpen] = useState(false);
 
-  const isProjectsActive = sceneProgress >= 0.86;
-  const enter = clamp01((sceneProgress - 0.86) / 0.04);
+  const isProjectsActive = sceneProgress >= 0.78 && sceneProgress < 0.86;
+  const enter = clamp01((sceneProgress - 0.78) / 0.03);
 
   const project = PROJECTS[activeIndex] || PROJECTS[0];
 

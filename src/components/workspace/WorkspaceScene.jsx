@@ -2,6 +2,7 @@ import React, { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { WORKSPACE_CONFIG } from './workspaceConfig';
+import TrophyModel from '../achievements/TrophyModel';
 
 export default function WorkspaceScene({
   sceneProgressRef,
@@ -205,10 +206,7 @@ export default function WorkspaceScene({
           <boxGeometry args={[0.1, 0.26, 0.22]} />
           <meshStandardMaterial color="#334155" roughness={0.7} />
         </mesh>
-        <mesh position={[0.4, 0.16, 0]}>
-          <cylinderGeometry args={[0.08, 0.1, 0.26, 16]} />
-          <meshStandardMaterial color="#d97706" metalness={0.6} roughness={0.3} />
-        </mesh>
+        <TrophyModel position={[0.4, 0.03, 0]} />
       </group>
     </group>
   );

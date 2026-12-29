@@ -17,6 +17,8 @@ import LootScene from '../loot/LootScene';
 import LootOverlay from '../loot/LootOverlay';
 import ProjectsScene from '../projects/ProjectsScene';
 import ProjectsOverlay from '../projects/ProjectsOverlay';
+import BusinessAwardsScene from '../achievements/BusinessAwardsScene';
+import BusinessAwardsOverlay from '../achievements/BusinessAwardsOverlay';
 import { getDissolveProgress } from '../../hooks/useSceneProgress';
 
 export default function EarthHero({
@@ -115,6 +117,11 @@ export default function EarthHero({
               selectedLootId={selectedLootId}
               reducedMotion={reducedMotion}
             />
+            <BusinessAwardsScene
+              sceneProgressRef={sceneProgressRef}
+              selectedLootId={selectedLootId}
+              reducedMotion={reducedMotion}
+            />
           </Canvas>
         </div>
       )}
@@ -138,6 +145,11 @@ export default function EarthHero({
         canRender3D={canRender3D}
       />
       <ProjectsOverlay
+        sceneProgress={sceneProgress}
+        reducedMotion={reducedMotion}
+        canRender3D={canRender3D}
+      />
+      <BusinessAwardsOverlay
         sceneProgress={sceneProgress}
         reducedMotion={reducedMotion}
         canRender3D={canRender3D}
@@ -247,10 +259,24 @@ export default function EarthHero({
               </button>
               <button
                 type="button"
-                onClick={() => onPreviewStage(0.92)}
+                onClick={() => onPreviewStage(0.81)}
                 className="px-3 py-1.5 rounded-full bg-violet-500/25 hover:bg-violet-500/40 border border-violet-400/50 font-mono text-[10px] text-violet-100 transition-colors"
               >
                 Projects
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.89)}
+                className="px-3 py-1.5 rounded-full bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 font-mono text-[10px] text-amber-100 transition-colors"
+              >
+                Business
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.96)}
+                className="px-3 py-1.5 rounded-full bg-amber-500/30 hover:bg-amber-500/45 border border-amber-400/60 font-mono text-[10px] text-amber-50 transition-colors"
+              >
+                Awards
               </button>
             </>
           )}

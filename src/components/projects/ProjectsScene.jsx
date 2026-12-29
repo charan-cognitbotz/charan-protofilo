@@ -13,8 +13,8 @@ export default function ProjectsScene({
 
   useFrame(() => {
     const p = sceneProgressRef.current;
-    // Active during Phase 8 Projects range (0.86 -> 1.0) when no LOOT object is overriding camera
-    if (p < 0.86 || selectedLootId) return;
+    // Active during Phase 8 Projects range (0.78 -> 0.86) when no LOOT object is overriding camera
+    if (p < 0.78 || p >= 0.86 || selectedLootId) return;
 
     if (reducedMotion) {
       camera.position.copy(monitorFocusPos);
