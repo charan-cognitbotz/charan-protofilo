@@ -1,50 +1,34 @@
-import React, { useState } from 'react';
-import BackgroundCanvas from './components/3d/BackgroundCanvas';
-import CustomCursor from './components/ui/CustomCursor';
-import LoadingScreen from './components/ui/LoadingScreen';
+import React from 'react';
+import SmoothScrollProvider from './components/SmoothScrollProvider';
 import Navbar from './components/ui/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import Skills from './components/Skills';
 import Experience from './components/Experience';
-import Education from './components/Education';
-import Achievements from './components/Achievements';
-import ResumeSection from './components/ResumeSection';
+import Skills from './components/Skills';
+import Projects from './components/Projects';
+import EducationAchievements from './components/EducationAchievements';
+import CurrentFocus from './components/CurrentFocus';
 import Contact from './components/Contact';
-import SmoothScrollProvider from './components/SmoothScrollProvider';
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
   return (
     <SmoothScrollProvider>
-      <div className="relative min-h-screen bg-[#05060F] text-[#E8EAF6] overflow-x-hidden">
-        {/* Subtle background grid pattern */}
-        <div className="fixed inset-0 grid-bg pointer-events-none z-0" />
-        {/* Film grain noise overlay */}
-        <div className="noise-overlay" />
+      <div className="relative min-h-screen bg-[#060812] text-[#F1F5F9] overflow-x-hidden">
+        {/* Subtle engineering grid overlay */}
+        <div className="fixed inset-0 engineering-grid pointer-events-none z-0" aria-hidden="true" />
 
-        {/* Custom Glowing Cursor */}
-        <CustomCursor />
-
-        {/* Animated Loading Screen */}
-        {isLoading && <LoadingScreen onFinish={() => setIsLoading(false)} />}
-
-        {/* Persistent 3D Three.js Background Canvas */}
-        <BackgroundCanvas />
-
-        {/* Navigation Bar */}
+        {/* Navigation */}
         <Navbar />
 
-        {/* Main Sections */}
-        <main className="relative z-10 flex flex-col">
+        {/* Main Content */}
+        <main className="relative z-10">
           <Hero />
           <About />
-          <Skills />
           <Experience />
-          <Education />
-          <Achievements />
-          <ResumeSection />
+          <Skills />
+          <Projects />
+          <EducationAchievements />
+          <CurrentFocus />
           <Contact />
         </main>
       </div>

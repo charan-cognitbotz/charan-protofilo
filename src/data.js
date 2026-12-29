@@ -1,197 +1,298 @@
 export const PERSONAL_INFO = {
   name: "Kumpatla Charan Teja",
-  roles: [
-    "Full-Stack Developer",
-    "AI Application Developer",
-    "Team Lead"
-  ],
+  monogram: "CT",
+  roleTitle: "AI Engineer | Full-Stack Developer",
+  intro:
+    "I build intelligent applications and scalable software experiences by combining AI engineering, full-stack development, and practical problem-solving.",
   location: "Andhra Pradesh, India",
   email: "charannaidukumpatla104@gmail.com",
   phone: "+91 9182242104",
-  // Edit these URLs easily:
   githubUrl: "https://github.com/charannaidukumpatla",
   linkedinUrl: "https://linkedin.com/in/charannaidukumpatla",
   resumePath: "/assets/Charan_Teja_Resume.pdf",
   profileImg: "/assets/profile.jpg",
-
-  summary:
-    "Final-year B.Tech Computer Science and Engineering student specializing in Artificial Intelligence, with hands-on experience in full-stack development and AI-powered application development. Skilled in Python, JavaScript, React.js, FastAPI, Node.js, and MongoDB, with practical exposure to Machine Learning, LLMs, and Retrieval-Augmented Generation (RAG). Interested in building scalable AI solutions, integrating intelligent systems, and developing end-to-end software applications.",
-
-  stats: [
-    { label: "B.Tech CGPA", value: "7.79", subtext: "out of 10.0" },
-    { label: "Team Led", value: "8", subtext: "members at KHUB" },
-    { label: "IIIT-H Tenure", value: "1+ yr", subtext: "RCTS Lab & KHUB" },
-    { label: "Key Projects", value: "4", subtext: "AI, Full-Stack, OSS & CV" }
-  ]
 };
 
-export const SKILL_CATEGORIES = [
-  {
-    category: "Programming Languages",
-    color: "#7C5CFF",
-    skills: ["Python", "JavaScript", "SQL"]
-  },
-  {
-    category: "Frontend Development",
-    color: "#22D3EE",
-    skills: ["HTML", "CSS", "React.js", "Tailwind CSS"]
-  },
-  {
-    category: "Backend Development",
-    color: "#38BDF8",
-    skills: ["Node.js", "Express.js", "FastAPI", "REST APIs"]
-  },
-  {
-    category: "Databases",
-    color: "#A78BFA",
-    skills: ["MongoDB", "MySQL"]
-  },
-  {
-    category: "AI / Machine Learning",
-    color: "#F472B6",
-    skills: ["Machine Learning", "LLMs", "RAG", "Ollama", "Qwen", "LoRA"]
-  },
-  {
-    category: "Tools & Technologies",
-    color: "#FFB86B",
-    skills: ["Git", "GitHub", "Docker"]
-  }
-];
+export const ABOUT_CONTENT = {
+  paragraphs: [
+    "I am a final-year B.Tech student specializing in Computer Science and Artificial Intelligence at KIET, affiliated with JNTUK.",
+    "I have practical experience in full-stack application development, backend engineering, API integration, and AI-powered application development through my work with KHUB / RCTS Lab at IIIT Hyderabad.",
+    "I enjoy building real-world applications, exploring emerging AI technologies, collaborating with development teams, and transforming ideas into working software.",
+  ],
+  highlights: [
+    {
+      label: "Academic Standing",
+      value: "7.79 / 10",
+      detail: "B.Tech CSE (AI) · KIET (JNTUK)",
+    },
+    {
+      label: "Team Leadership",
+      value: "8 Members",
+      detail: "Leading student developers at KHUB",
+    },
+    {
+      label: "Engineering Projects",
+      value: "3 Core Builds",
+      detail: "AI Tutoring, Campus Platform & CV",
+    },
+  ],
+};
 
 export const EXPERIENCES = [
   {
-    role: "Team Lead – KHUB",
-    organization: "Under RCTS Lab, IIIT Hyderabad",
-    period: "Aug 2026 – Present",
+    id: "khub-lead",
+    role: "Team Lead",
+    organization: "KHUB / RCTS Lab, IIIT Hyderabad",
+    period: "August 2026 – Present",
     current: true,
+    summary: "Leading an 8-member student engineering team across planning, technical discussions, and delivery.",
     points: [
-      "Lead a team of 8 members, coordinating project development, task allocation, and technical discussions.",
-      "Plan development activities, monitor progress, and support the team in delivering project milestones.",
-      "Guide team members on development practices, collaboration, and version control using Git and GitHub.",
-      "Coordinate implementation activities and contribute to maintaining code quality across projects."
-    ]
+      "Leading a development team of 8 members.",
+      "Coordinating tasks and project planning.",
+      "Facilitating technical discussions.",
+      "Supporting team collaboration and execution.",
+    ],
   },
   {
-    role: "Junior Developer – KHUB",
-    organization: "Under RCTS Lab, IIIT Hyderabad | Team 09 | Project: ProxMeet",
-    period: "Aug 2025 – Apr 2026",
+    id: "khub-junior-dev",
+    role: "Junior Developer",
+    organization: "KHUB / RCTS Lab, IIIT Hyderabad",
+    period: "August 2025 – April 2026",
     current: false,
+    summary: "Contributed to ProxMeet frontend architecture, API integration, and iterative debugging.",
     points: [
-      "Contributed to the development of ProxMeet, a real-time communication and collaboration platform.",
-      "Developed and enhanced responsive frontend interfaces using React.js, Vite, and Tailwind CSS.",
-      "Integrated frontend components with backend APIs and supported application functionality.",
-      "Participated in debugging, testing, and resolving development issues to improve application usability."
-    ]
+      "Contributed to the development of ProxMeet.",
+      "Worked on frontend development and API integration.",
+      "Participated in debugging and testing.",
+      "Collaborated with the development team.",
+    ],
   },
   {
+    id: "rcts-winter-intern",
     role: "Winter Intern",
-    organization: "RCTS Lab, IIIT Hyderabad",
-    period: "Dec 2025 – Jan 2026",
+    organization: "RCTS Lab",
+    period: "December 2024 – January 2025",
     current: false,
+    summary: "Hands-on software development, testing, and debugging under RCTS Lab mentorship.",
     points: [
-      "Worked on software development activities under the guidance of technical mentors.",
-      "Implemented assigned application features and improved existing software components.",
-      "Performed debugging, testing, and validation to ensure the reliability of developed features.",
-      "Collaborated with team members to understand requirements and complete assigned tasks."
-    ]
-  }
+      "Participated in software development activities.",
+      "Worked on testing, debugging, and development tasks.",
+    ],
+  },
+];
+
+export const SKILL_CATEGORIES = [
+  {
+    id: "programming",
+    category: "Programming",
+    accent: "#3B82F6",
+    summary: "Core languages for backend logic, web applications, and relational queries.",
+    skills: [
+      { name: "Python", status: "Applied", context: "FastAPI backends, OpenCV pipelines & AI workflows" },
+      { name: "JavaScript", status: "Applied", context: "Interactive React frontends & Node.js services" },
+      { name: "SQL", status: "Applied", context: "Relational schema design & MySQL querying" },
+    ],
+  },
+  {
+    id: "frontend",
+    category: "Frontend",
+    accent: "#06B6D4",
+    summary: "Component-driven interfaces with responsive layouts and modern CSS systems.",
+    skills: [
+      { name: "React.js", status: "Applied", context: "SPAs, chat interfaces & collaborative web apps" },
+      { name: "HTML", status: "Applied", context: "Semantic, accessible document structure" },
+      { name: "CSS", status: "Applied", context: "Responsive layouts, transitions & custom styling" },
+      { name: "Tailwind CSS", status: "Applied", context: "Utility-first design systems & rapid UI" },
+    ],
+  },
+  {
+    id: "backend",
+    category: "Backend",
+    accent: "#6366F1",
+    summary: "RESTful services, real-time endpoints, and AI inference APIs.",
+    skills: [
+      { name: "Node.js", status: "Applied", context: "Event-driven server runtime for web apps" },
+      { name: "Express.js", status: "Applied", context: "Middleware, routing & JWT-secured APIs" },
+      { name: "FastAPI", status: "Applied", context: "High-performance Python APIs for AI systems" },
+      { name: "REST APIs", status: "Applied", context: "Client-server integration & structured endpoints" },
+    ],
+  },
+  {
+    id: "databases",
+    category: "Databases",
+    accent: "#8B5CF6",
+    summary: "Document and relational persistence for full-stack applications.",
+    skills: [
+      { name: "MongoDB", status: "Applied", context: "NoSQL data modeling & MongoDB Atlas integration" },
+      { name: "MySQL", status: "Applied", context: "Structured relational tables & SQL queries" },
+    ],
+  },
+  {
+    id: "ai-ml",
+    category: "AI / Machine Learning",
+    accent: "#0EA5E9",
+    summary: "Applied AI workflows spanning local LLM serving, RAG concepts, and LoRA dataset prep.",
+    skills: [
+      { name: "Machine Learning", status: "Applied", context: "Foundational ML modeling & evaluation" },
+      { name: "Large Language Models", status: "Applied", context: "Local inference with Qwen2.5-3B-Instruct & Ollama" },
+      { name: "Retrieval-Augmented Generation (RAG)", status: "Exploring", context: "Grounded retrieval pipelines for domain Q&A" },
+      { name: "LoRA fine-tuning workflow", status: "Applied", context: "Dataset preparation & customization workflow" },
+    ],
+  },
+  {
+    id: "tools-infra",
+    category: "Tools and Infrastructure",
+    accent: "#14B8A6",
+    summary: "Version control, containerization, and cloud fundamentals in active exploration.",
+    skills: [
+      { name: "Git", status: "Applied", context: "Branching, code reviews & collaborative workflows" },
+      { name: "GitHub", status: "Applied", context: "Repository management & team coordination" },
+      { name: "Docker", status: "Exploring", context: "Containerized environments for reproducible builds" },
+      { name: "AWS", status: "Exploring", context: "Currently exploring cloud fundamentals & deployment" },
+    ],
+  },
 ];
 
 export const PROJECTS = [
   {
     id: "student-learning-assistant",
+    number: "01",
     title: "Student Learning Assistant",
-    subtitle: "Local AI Tutoring System",
-    category: "AI & Full-Stack",
-    tech: ["Python", "FastAPI", "React.js", "Ollama", "Qwen2.5-3B", "LoRA"],
-    description: [
-      "Developed an AI-powered learning assistant to help students understand programming concepts and core computer science subjects.",
-      "Built a React-based chat interface and FastAPI backend for handling user queries and responses.",
-      "Integrated locally hosted Qwen models through Ollama to support AI-powered interactions.",
-      "Applied LoRA fine-tuning to customize the language model for the learning assistant."
+    subtitle: "AI-Powered Local Tutoring & Q&A System",
+    tech: ["React", "FastAPI", "Ollama", "Qwen2.5-3B-Instruct", "LoRA fine-tuning"],
+    overview:
+      "An AI-powered learning assistant designed to support students through intelligent question answering and personalized learning interactions.",
+    problem:
+      "Students learning programming and core computer science subjects often lack immediate, contextual explanations without relying on paid cloud LLM APIs.",
+    architecture:
+      "React chat interface communicating with a FastAPI backend, which routes student queries to a locally hosted Qwen2.5-3B-Instruct model served via Ollama.",
+    implementation: [
+      "Built a responsive React-based chat interface for interactive student Q&A.",
+      "Implemented FastAPI endpoints to handle user prompts and stream/return model responses.",
+      "Integrated locally hosted Qwen2.5-3B-Instruct inference through Ollama.",
     ],
-    github: "https://github.com/charannaidukumpatla/Team18_cohort_2026",
-    demo: "#",
-    featuredBadge: "AI & LoRA Fine-Tuning"
+    contribution:
+      "Contributed to application development and LoRA fine-tuning dataset preparation to align responses with educational CS topics.",
+    architectureFlow: ["React Chat UI", "FastAPI Backend", "Ollama Runtime", "Qwen2.5-3B (LoRA)"],
+    githubUrl: "https://github.com/charannaidukumpatla/Team18_cohort_2026",
   },
   {
     id: "proxmeet",
+    number: "02",
     title: "ProxMeet",
-    subtitle: "Real-Time Communication and Collaboration Platform",
-    category: "Full-Stack Web",
-    tech: ["React.js", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT", "Socket.IO"],
-    description: [
-      "Contributed to the development of a real-time communication and collaboration platform.",
-      "Developed responsive frontend interfaces using React.js, Vite, and Tailwind CSS.",
-      "Worked with backend APIs, JWT-based authentication, and Socket.IO-based real-time communication.",
-      "Collaborated with team members to integrate frontend and backend functionality."
+    subtitle: "Smart Campus Networking & Peer Learning Platform",
+    tech: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB Atlas",
+      "Socket.IO",
+      "JWT",
     ],
-    github: "https://github.com/charannaidukumpatla/ProxMeet",
-    demo: "#",
-    featuredBadge: "Real-Time & Socket.IO"
-  },
-  {
-    id: "sugar-ai",
-    title: "Sugar-AI",
-    subtitle: "AI Optimization & Multi-Model Support · Sugar Labs (DMP 2026 / C4GT)",
-    category: "Open Source & AI",
-    tech: ["Python", "AI", "Large Language Models"],
-    description: [
-      "Contributing to Sugar-AI, an AI backend used in educational applications, with a focus on improving multi-model support and model interoperability.",
-      "Exploring model abstraction and plug-and-play integration to support different open-source language models through a common interface.",
-      "Working on understanding model inference workflows, output normalization, and token optimization to improve maintainability and efficiency."
+    overview:
+      "A Smart Campus Networking and Peer Learning Platform designed to improve student collaboration and campus networking.",
+    problem:
+      "Campus students need a unified, real-time space to discover peers, collaborate on learning, and communicate seamlessly.",
+    architecture:
+      "React + Vite + Tailwind CSS frontend paired with a Node.js and Express.js backend, MongoDB Atlas persistence, JWT authentication, and Socket.IO real-time messaging.",
+    implementation: [
+      "Developed responsive frontend interfaces and reusable UI components with React, Vite, and Tailwind CSS.",
+      "Integrated frontend views with Express.js REST APIs, JWT-based authentication flows, and Socket.IO real-time events.",
+      "Collaborated with Team 09 at KHUB / RCTS Lab on debugging, testing, and deployment readiness.",
     ],
-    github: "https://github.com/sugarlabs/sugar-ai/issues/129",
-    demo: "#",
-    featuredBadge: "Open Source · Sugar Labs #129"
+    contribution:
+      "Frontend development, REST API integration, and collaborative debugging/testing as Junior Developer in Team 09.",
+    architectureFlow: ["React + Vite UI", "JWT Auth", "Express REST & Socket.IO", "MongoDB Atlas"],
+    githubUrl: "https://github.com/charannaidukumpatla/ProxMeet",
   },
   {
     id: "hand-gesture-recognition",
-    title: "Hand Gesture Recognition System",
-    subtitle: "Computer Vision & Gesture Control",
-    category: "Computer Vision",
+    number: "03",
+    title: "Hand Gesture Recognition",
+    subtitle: "Computer Vision & Image Processing Pipeline",
     tech: ["Python", "OpenCV"],
-    description: [
-      "Developed a computer vision application to recognize predefined hand gestures using OpenCV.",
-      "Applied image processing techniques to detect and identify hand movements."
+    overview:
+      "A computer vision project focused on recognizing hand gestures using image processing techniques.",
+    problem:
+      "Enabling touchless, camera-based recognition of predefined hand gestures using lightweight classical computer vision.",
+    architecture:
+      "Real-time video frame capture and preprocessing pipeline built in Python with OpenCV to isolate hand contours and classify predefined gestures.",
+    implementation: [
+      "Captured webcam frames and applied color-space filtering, thresholding, and contour detection in OpenCV.",
+      "Mapped extracted hand geometry features to recognize predefined gestures.",
     ],
-    github: "https://github.com/charannaidukumpatla/Hand-Gesture-Recognition",
-    demo: "#",
-    featuredBadge: "Computer Vision"
-  }
+    contribution:
+      "Designed and implemented the Python + OpenCV image processing and gesture recognition workflow.",
+    architectureFlow: ["Camera Input", "Frame Preprocessing", "Contour Detection", "Gesture Classification"],
+    githubUrl: "https://github.com/charannaidukumpatla/Hand-Gesture-Recognition",
+  },
 ];
 
 export const EDUCATION = {
-  institution: "Kakinada Institute of Engineering and Technology (KIET)",
-  degree: "B.Tech – Computer Science and Engineering",
-  specialization: "Specialization: Artificial Intelligence",
-  period: "Aug 2023 – Apr 2027",
-  cgpa: "7.79 / 10"
+  institution: "KIET (Kakinada Institute of Engineering and Technology)",
+  affiliation: "Affiliated with JNTUK",
+  degree: "B.Tech — Computer Science and Engineering (Artificial Intelligence)",
+  period: "August 2023 – April 2027",
+  cgpa: "7.79 / 10",
 };
 
-export const ACHIEVEMENTS_CERTIFICATIONS = {
-  achievements: [
-    {
-      title: "Best Performer at KHUB",
-      description: "Recognized as Best Performer at KHUB for exemplary contributions, leadership, and technical quality across RCTS Lab projects.",
-      badge: "KHUB Honors"
-    },
-    {
-      title: "Rank 1552 in TCS CodeVita Season 13",
-      description: "Secured Rank 1552 in TCS CodeVita Season 13 among competitive programmers nationwide.",
-      badge: "Competitive Coding"
-    }
-  ],
-  certifications: [
-    {
-      title: "Cisco Networking Basics",
-      issuer: "Cisco Networking Academy",
-      details: "Comprehensive foundational knowledge of computer networks, protocols, and architecture."
-    },
-    {
-      title: "Junior Developer Internship Experience",
-      issuer: "KHUB, under RCTS Lab, IIIT Hyderabad",
-      details: "Hands-on software engineering and real-time web application development on ProxMeet (Team 09)."
-    }
-  ]
-};
+export const ACHIEVEMENTS = [
+  {
+    title: "Best Performer of KHUB",
+    category: "Leadership & Recognition",
+    description:
+      "Recognized for consistent technical execution, collaboration, and contributions within KHUB / RCTS Lab.",
+  },
+  {
+    title: "TCS CodeVita Season 13 — Rank 1552",
+    category: "Competitive Programming",
+    description:
+      "Achieved Rank 1552 in TCS CodeVita Season 13 among global competitive programming participants.",
+  },
+  {
+    title: "Cisco Networking Basics",
+    category: "Technical Certification",
+    description:
+      "Completed foundational certification covering computer networking principles, protocols, and architecture.",
+  },
+];
+
+export const CURRENT_FOCUS = [
+  {
+    title: "Artificial Intelligence Engineering",
+    tag: "Core Focus",
+    description: "Designing practical, reliable AI-powered software systems for real-world user workflows.",
+  },
+  {
+    title: "Machine Learning & Deep Learning",
+    tag: "Actively Exploring",
+    description: "Strengthening mathematical foundations, model evaluation, and applied neural architectures.",
+  },
+  {
+    title: "LLM Application Development",
+    tag: "Building",
+    description: "Local and API-backed LLM workflows, prompt structuring, and model integration.",
+  },
+  {
+    title: "RAG Systems",
+    tag: "Actively Exploring",
+    description: "Retrieval-Augmented Generation pipelines for grounded, context-aware question answering.",
+  },
+  {
+    title: "Backend Engineering",
+    tag: "Core Focus",
+    description: "Scalable REST APIs, authentication, database modeling, and clean service boundaries.",
+  },
+  {
+    title: "Cloud Computing & AWS",
+    tag: "Currently Learning",
+    description: "Exploring AWS core services, cloud architecture patterns, and hosting workflows.",
+  },
+  {
+    title: "Application Deployment & DevOps",
+    tag: "Currently Learning",
+    description: "Containerization with Docker, CI/CD pipelines, and production deployment practices.",
+  },
+];

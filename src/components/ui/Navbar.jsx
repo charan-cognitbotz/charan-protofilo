@@ -1,156 +1,163 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, FileText } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data';
 
 const NAV_ITEMS = [
+  { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar() {
-  const [activeSection, setActiveSection] = useState('');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeId, setActiveId] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      // Calculate scroll progress percentage
-      const winScroll = document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      setScrollProgress(scrolled);
+      setScrolled(window.scrollY > 24);
 
-      // Detect active section
-      const sections = NAV_ITEMS.map((item) => item.href.substring(1));
-      let current = '';
-      for (const section of sections) {
-        const el = document.getElementById(section);
+      const ids = NAV_ITEMS.map((item) => item.href.slice(1));
+      let current = 'home';
+      for (const id of ids) {
+        const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 200) {
-            current = `#${section}`;
+          if (rect.top <= 160 && rect.bottom >= 160) {
+            current = id;
             break;
           }
         }
       }
-      setActiveSection(current);
+      setActiveId(current);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <>
-      {/* Top Scroll Progress Line */}
-      <div className="fixed top-0 left-0 w-full h-[2.5px] bg-white/5 z-50">
-        <div
-          className="h-full bg-gradient-to-r from-violet-accent via-cyan-accent to-amber-accent shadow-[0_0_10px_#22D3EE]"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
-
-      {/* Floating Glass Pill Navbar */}
-      <header className="fixed top-4 sm:top-5 left-0 right-0 z-40 flex justify-center px-3 sm:px-4 pointer-events-none">
-        <nav className="pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#05060F]/80 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] max-w-full">
-          {/* Logo / Monogram */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'bg-[#060812]/85 backdrop-blur-xl border-b border-slate-400/10 py-3'
+            : 'bg-transparent py-4 sm:py-5'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          {/* Brand Monogram */}
           <a
-            href="#hero"
-            className="flex items-center gap-2 font-heading font-bold text-lg tracking-wider text-white group"
+            href="#home"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan rounded-lg"
           >
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-violet-accent to-cyan-accent flex items-center justify-center text-xs font-mono font-bold text-white shadow-[0_0_15px_rgba(124,92,255,0.4)] group-hover:scale-105 transition-transform">
-              CT
+            <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-accent-blue to-accent-violet flex items-center justify-center font-mono text-xs font-semibold text-white shadow-sm group-hover:opacity-90 transition-opacity">
+              {PERSONAL_INFO.monogram}
             </span>
-            <span className="hidden sm:inline-block font-semibold">
-              Charan <span className="text-cyan-accent font-light">Teja</span>
+            <span className="font-heading font-semibold text-sm sm:text-base tracking-tight text-ink-primary">
+              Charan Teja
             </span>
           </a>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-1">
+          {/* Desktop Navigation */}
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.href;
+              const isActive = activeId === item.href.slice(1);
               return (
                 <a
                   key={item.label}
                   href={item.href}
-                  className={`relative px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 ${
+                  className={`relative px-3.5 py-2 rounded-lg text-xs font-mono tracking-wide transition-colors ${
                     isActive
-                      ? 'text-white font-medium'
-                      : 'text-textColor-muted hover:text-white hover:bg-white/5'
+                      ? 'text-white'
+                      : 'text-ink-muted hover:text-ink-primary'
                   }`}
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-accent/25 to-cyan-accent/25 border border-cyan-accent/40 shadow-[0_0_12px_rgba(34,211,238,0.2)]"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                      layoutId="nav-active-bg"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-white/[0.06] border border-slate-400/15"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
                 </a>
               );
             })}
-          </div>
+          </nav>
 
-          {/* Resume Quick Action */}
-          <div className="hidden sm:flex items-center gap-2">
+          {/* Desktop Resume CTA & Mobile Toggle */}
+          <div className="flex items-center gap-2.5">
             <a
               href={PERSONAL_INFO.resumePath}
-              download
-              className="px-4 py-1.5 rounded-full text-xs font-mono flex items-center gap-1.5 text-white bg-violet-accent/20 hover:bg-violet-accent/35 border border-violet-accent/50 transition-all hover:shadow-[0_0_15px_rgba(124,92,255,0.4)] hover:scale-105"
+              download="Kumpatla_Charan_Teja_Resume.pdf"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg text-xs font-mono font-medium text-ink-primary bg-obsidian-elevated hover:bg-accent-blue/15 border border-slate-400/15 hover:border-accent-blue/40 transition-colors"
             >
-              <FileText className="w-3.5 h-3.5 text-cyan-accent" />
+              <Download className="w-3.5 h-3.5 text-accent-cyan" />
               <span>Resume</span>
             </a>
-          </div>
 
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-1.5 rounded-lg text-textColor-muted hover:text-white hover:bg-white/5 transition-colors"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </nav>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="lg:hidden p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-ink-secondary hover:text-white bg-obsidian-surface/80 border border-slate-400/15 transition-colors"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
       </header>
 
-      {/* Mobile Menu Fullscreen Overlay */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
-        {mobileMenuOpen && (
+        {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            animate={{ opacity: 1, backdropFilter: 'blur(20px)' }}
-            exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-30 bg-[#05060F]/95 flex flex-col justify-center items-center px-6 md:hidden"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-40 bg-[#060812]/95 backdrop-blur-xl pt-24 pb-8 px-6 flex flex-col justify-between lg:hidden overflow-y-auto"
           >
-            <div className="flex flex-col items-center gap-6 w-full max-w-xs text-center">
-              {NAV_ITEMS.map((item, index) => (
-                <motion.a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.06 }}
-                  className="w-full py-3 text-lg font-heading font-medium text-white border-b border-white/5 hover:text-cyan-accent hover:border-cyan-accent/30 transition-colors"
-                >
-                  {item.label}
-                </motion.a>
-              ))}
+            <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeId === item.href.slice(1);
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`px-4 py-3.5 min-h-[48px] rounded-xl font-heading text-lg font-medium transition-colors flex items-center justify-between ${
+                      isActive
+                        ? 'bg-accent-blue/15 text-white border border-accent-blue/30'
+                        : 'text-ink-secondary hover:text-white hover:bg-white/[0.04]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span className="w-2 h-2 rounded-full bg-accent-cyan" />
+                    )}
+                  </a>
+                );
+              })}
+            </nav>
+
+            <div className="pt-6 border-t border-slate-400/10">
               <a
                 href={PERSONAL_INFO.resumePath}
-                download
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-4 w-full py-3 rounded-full text-center font-mono text-sm bg-gradient-to-r from-violet-accent to-cyan-accent text-white font-medium shadow-[0_0_20px_rgba(124,92,255,0.4)]"
+                download="Kumpatla_Charan_Teja_Resume.pdf"
+                onClick={() => setMobileOpen(false)}
+                className="w-full py-3.5 min-h-[48px] rounded-xl font-mono text-xs font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-accent-blue to-accent-violet flex items-center justify-center gap-2"
               >
-                Download Resume (PDF)
+                <Download className="w-4 h-4" />
+                <span>Download Resume (PDF)</span>
               </a>
             </div>
           </motion.div>

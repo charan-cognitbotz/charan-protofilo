@@ -1,204 +1,149 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Download } from 'lucide-react';
+import { ArrowRight, Download, Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './ui/SocialIcons';
 import { PERSONAL_INFO } from '../data';
-import HeroScene from './3d/HeroScene';
-import TiltCard from './ui/TiltCard';
+import { WebGLErrorBoundary, isWebGLAvailable } from './3d/WebGLBoundary';
+
+const NeuralSphereCanvas = lazy(() => import('./3d/NeuralSphereCanvas'));
+
+function NeuralFallback() {
+  return (
+    <div className="w-full h-[290px] sm:h-[380px] lg:h-[460px] flex items-center justify-center">
+      <div className="w-48 h-48 sm:w-64 sm:h-64 rounded-full border border-accent-blue/30 bg-gradient-to-br from-accent-blue/10 via-transparent to-accent-cyan/10 flex items-center justify-center">
+        <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-dashed border-accent-cyan/40" />
+      </div>
+    </div>
+  );
+}
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % PERSONAL_INFO.roles.length);
-    }, 3200);
-    return () => clearInterval(interval);
-  }, []);
-
-  const nameLetters = PERSONAL_INFO.name.toUpperCase().split('');
+  const canRender3D = isWebGLAvailable();
 
   return (
     <section
-      id="hero"
-      className="relative min-h-screen flex flex-col justify-center items-center px-4 pt-24 sm:pt-28 pb-20 overflow-hidden"
+      id="home"
+      className="relative min-h-screen flex items-center pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10">
-        
-        {/* Left column: Typography, Role & CTAs */}
-        <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5 sm:space-y-6">
-          
-          {/* Staggered 3D Name Typography */}
-          <div className="overflow-hidden">
-            <h1 className="font-heading font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-tighter leading-none flex flex-wrap justify-center lg:justify-start">
-              {nameLetters.map((char, index) => (
-                <motion.span
-                  key={index}
-                  initial={{ opacity: 0, y: 60, rotateX: 90 }}
-                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                  transition={{
-                    duration: 0.7,
-                    delay: 0.1 + index * 0.03,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className={`inline-block ${char === ' ' ? 'w-4' : 'text-transparent bg-clip-text bg-gradient-to-br from-white via-[#E8EAF6] to-[#7C5CFF]/90 hover:text-cyan-accent transition-colors'}`}
-                >
-                  {char}
-                </motion.span>
-              ))}
-            </h1>
-          </div>
+      {/* Subtle radial spotlight */}
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.12)_0%,rgba(6,182,212,0.04)_45%,transparent_75%)] pointer-events-none"
+        aria-hidden="true"
+      />
 
-          {/* Rotating Role Text */}
-          <div className="min-h-[2.5rem] flex flex-wrap items-center justify-center lg:justify-start gap-x-2">
-            <span className="text-sm sm:text-base font-mono text-textColor-muted">
-              Specializing as:
-            </span>
-            <motion.div
-              key={roleIndex}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.4 }}
-              className="text-base sm:text-xl font-heading font-semibold text-transparent bg-clip-text bg-gradient-to-r from-violet-accent via-cyan-accent to-amber-accent"
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
+        {/* Left Column: Identity, Positioning & Actions */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-7 flex flex-col items-start text-left space-y-6"
+        >
+          {/* Role Eyebrow */}
+          <p className="font-mono text-xs sm:text-sm tracking-widest uppercase text-accent-cyan">
+            {PERSONAL_INFO.roleTitle}
+          </p>
+
+          {/* Name */}
+          <h1 className="font-heading font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-[4rem] tracking-tight leading-[1.08] text-gradient-brand">
+            {PERSONAL_INFO.name}
+          </h1>
+
+          {/* Introduction */}
+          <p className="text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed">
+            {PERSONAL_INFO.intro}
+          </p>
+
+          {/* Primary Actions */}
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+            <a
+              href="#projects"
+              className="px-6 py-3 min-h-[44px] rounded-xl font-mono text-xs font-semibold tracking-wider uppercase text-white bg-gradient-to-r from-accent-blue to-accent-violet hover:opacity-95 transition-opacity inline-flex items-center gap-2 shadow-lg shadow-accent-blue/20"
             >
-              &lt; {PERSONAL_INFO.roles[roleIndex]} /&gt;
-            </motion.div>
-          </div>
+              <span>View My Work</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
 
-          {/* Short tagline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="text-sm sm:text-base text-textColor-muted max-w-xl leading-relaxed"
-          >
-            Engineering scalable full-stack web applications, local AI systems with LLMs &amp; LoRA fine-tuning, and open-source AI tooling. Team Lead at KHUB (RCTS Lab, IIIT Hyderabad).
-          </motion.p>
-
-          {/* Action CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2"
-          >
             <a
               href={PERSONAL_INFO.resumePath}
-              download
-              className="px-6 py-3 min-h-[44px] rounded-full font-mono text-xs font-semibold tracking-wider uppercase text-white bg-gradient-to-r from-violet-accent to-cyan-accent hover:shadow-[0_0_25px_rgba(124,92,255,0.5)] hover:scale-105 transition-all duration-300 flex items-center gap-2"
+              download="Kumpatla_Charan_Teja_Resume.pdf"
+              className="px-5 py-3 min-h-[44px] rounded-xl font-mono text-xs font-semibold tracking-wider uppercase text-ink-primary bg-obsidian-surface hover:bg-obsidian-elevated border border-slate-400/20 hover:border-accent-cyan/40 transition-colors inline-flex items-center gap-2"
             >
-              <Download className="w-4 h-4 text-white" />
+              <Download className="w-4 h-4 text-accent-cyan" />
               <span>Download Resume</span>
             </a>
 
             <a
               href="#contact"
-              className="px-6 py-3 min-h-[44px] rounded-full font-mono text-xs font-semibold tracking-wider uppercase text-textColor-primary bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-accent/50 hover:scale-105 transition-all duration-300 flex items-center gap-2"
-            >
-              <span>Contact Me &rarr;</span>
-            </a>
-          </motion.div>
-
-          {/* Quick Social & Location Links */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-            className="flex items-center gap-5 pt-4 text-textColor-muted text-xs font-mono"
-          >
-            <a
-              href={PERSONAL_INFO.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1.5 hover:text-cyan-accent transition-colors"
-            >
-              <GithubIcon className="w-4 h-4" />
-              <span>GitHub</span>
-            </a>
-            <span className="text-white/20">•</span>
-            <a
-              href={PERSONAL_INFO.linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1.5 hover:text-violet-accent transition-colors"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-              <span>LinkedIn</span>
-            </a>
-            <span className="text-white/20">•</span>
-            <a
-              href={`mailto:${PERSONAL_INFO.email}`}
-              className="flex items-center gap-1.5 hover:text-amber-accent transition-colors"
+              className="px-4 py-3 min-h-[44px] rounded-xl font-mono text-xs font-medium tracking-wider uppercase text-ink-muted hover:text-white transition-colors inline-flex items-center gap-1.5"
             >
               <Mail className="w-4 h-4" />
-              <span>Email</span>
+              <span>Contact Me</span>
             </a>
-          </motion.div>
-        </div>
-
-        {/* Right column: 3D interactive centerpiece with Profile Overlay */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
-          
-          {/* Center 3D interactive sphere */}
-          <div className="w-full flex justify-center items-center relative">
-            <HeroScene />
-
-            {/* Profile Photo Floating Overlay Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="absolute -bottom-3 right-1 sm:-bottom-5 sm:right-6 md:right-10 z-20"
-            >
-              <TiltCard className="p-1.5 sm:p-2 rounded-2xl bg-[#0B0D1A]/85 backdrop-blur-xl border border-violet-accent/40 shadow-[0_10px_40px_rgba(0,0,0,0.7)] group">
-                <div className="relative w-24 h-24 sm:w-36 sm:h-36 rounded-xl overflow-hidden">
-                  <img
-                    src={PERSONAL_INFO.profileImg}
-                    alt={PERSONAL_INFO.name}
-                    className="w-full h-full object-cover object-top filter grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
-                    onError={(e) => {
-                      // Fallback if image not yet loaded
-                      e.target.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
-                    }}
-                  />
-                  {/* Glowing border ring */}
-                  <div className="absolute inset-0 rounded-xl border border-cyan-accent/30 pointer-events-none" />
-                </div>
-                <div className="pt-2 px-1 text-center">
-                  <p className="font-mono text-[10px] text-cyan-accent font-semibold tracking-wider">
-                    CHARAN TEJA
-                  </p>
-                  <p className="font-mono text-[9px] text-textColor-muted">
-                    B.Tech CSE (AI)
-                  </p>
-                </div>
-              </TiltCard>
-            </motion.div>
           </div>
-        </div>
 
+          {/* Portrait + Social Links Bar */}
+          <div className="pt-4 flex flex-wrap items-center gap-5 border-t border-slate-400/10 w-full max-w-xl">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl overflow-hidden border border-slate-400/20 bg-obsidian-surface shrink-0">
+                <img
+                  src={PERSONAL_INFO.profileImg}
+                  alt={PERSONAL_INFO.name}
+                  className="w-full h-full object-cover object-top"
+                  loading="eager"
+                />
+              </div>
+              <div>
+                <p className="text-xs font-medium text-ink-primary">
+                  B.Tech CSE (AI) · KIET
+                </p>
+                <p className="text-[11px] font-mono text-ink-muted">
+                  {PERSONAL_INFO.location}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 sm:ml-auto">
+              <a
+                href={PERSONAL_INFO.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub Profile"
+                className="p-2.5 min-h-[42px] min-w-[42px] rounded-lg bg-obsidian-surface hover:bg-obsidian-elevated border border-slate-400/15 hover:border-accent-cyan/40 text-ink-secondary hover:text-white transition-colors flex items-center justify-center"
+              >
+                <GithubIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={PERSONAL_INFO.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn Profile"
+                className="p-2.5 min-h-[42px] min-w-[42px] rounded-lg bg-obsidian-surface hover:bg-obsidian-elevated border border-slate-400/15 hover:border-accent-blue/40 text-ink-secondary hover:text-white transition-colors flex items-center justify-center"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Right Column: Interactive 3D Neural Network Sphere */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          className="lg:col-span-5 relative flex items-center justify-center"
+        >
+          {canRender3D ? (
+            <WebGLErrorBoundary fallback={<NeuralFallback />}>
+              <Suspense fallback={<NeuralFallback />}>
+                <NeuralSphereCanvas />
+              </Suspense>
+            </WebGLErrorBoundary>
+          ) : (
+            <NeuralFallback />
+          )}
+        </motion.div>
       </div>
-
-      {/* Animated Scroll Down Indicator (hidden on compact mobile to avoid overlap) */}
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: [0, 8, 0] }}
-        transition={{
-          opacity: { duration: 0.6, delay: 1 },
-          y: { repeat: Infinity, duration: 1.8, ease: 'easeInOut' }
-        }}
-        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 text-textColor-muted hover:text-cyan-accent transition-colors group cursor-pointer"
-        aria-label="Scroll to About section"
-      >
-        <span className="font-mono text-[10px] uppercase tracking-widest text-textColor-muted group-hover:text-cyan-accent">
-          Scroll Down
-        </span>
-        <div className="w-5 h-8 rounded-full border border-white/20 flex items-start justify-center p-1 group-hover:border-cyan-accent/50">
-          <div className="w-1 h-2 rounded-full bg-cyan-accent animate-bounce" />
-        </div>
-      </motion.a>
     </section>
   );
 }
