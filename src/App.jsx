@@ -5,6 +5,7 @@ import Preloader from './components/ui/Preloader';
 import CommandPalette from './components/ui/CommandPalette';
 import Navbar from './components/ui/Navbar';
 import SectionDivider from './components/ui/SectionDivider';
+import CharanAssistant from './components/CharanAssistant';
 import Hero from './components/Hero';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
@@ -16,6 +17,7 @@ import Contact from './components/Contact';
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
 
   return (
     <SmoothScrollProvider>
@@ -35,12 +37,19 @@ export default function App() {
           onClose={() => setTerminalOpen(false)}
         />
 
+        {/* Floating ASK CHARAN AI Button & Terminal Chat Drawer */}
+        <CharanAssistant
+          isOpen={assistantOpen}
+          onOpen={() => setAssistantOpen(true)}
+          onClose={() => setAssistantOpen(false)}
+        />
+
         {/* Header */}
         <Navbar onOpenTerminal={() => setTerminalOpen(true)} />
 
         {/* Main Content */}
         <main className="relative z-10">
-          <Hero />
+          <Hero onOpenAssistant={() => setAssistantOpen(true)} />
           <SectionDivider />
           <Skills />
           <SectionDivider />

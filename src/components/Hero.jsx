@@ -1,38 +1,13 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { PERSONAL_INFO } from '../data';
 import { GithubIcon, LinkedinIcon } from './ui/SocialIcons';
-import { WebGLErrorBoundary, isWebGLAvailable } from './3d/WebGLBoundary';
+import HeroCharacter from './HeroCharacter';
 
-const AIAgentCanvas = lazy(() => import('./3d/AIAgentCanvas'));
-
-function AgentFallback() {
-  return (
-    <svg
-      viewBox="0 0 200 200"
-      className="w-44 h-44 text-white"
-      fill="none"
-      aria-label="AI Engineer Agent"
-    >
-      <polygon
-        points="100,32 156,64 156,128 100,156 44,128 44,64"
-        stroke="rgba(255,255,255,0.45)"
-        strokeWidth="2"
-        fill="#121216"
-      />
-      <rect x="54" y="72" width="92" height="40" fill="#050507" stroke="#ffffff" strokeWidth="1.5" />
-      <rect x="68" y="86" width="22" height="12" fill="#ff3333" />
-      <rect x="110" y="86" width="22" height="12" fill="#ff3333" />
-      <line x1="64" y1="126" x2="136" y2="126" stroke="#ff3333" strokeWidth="2" />
-    </svg>
-  );
-}
-
-export default function Hero() {
+export default function Hero({ onOpenAssistant }) {
   const [roleIdx, setRoleIdx] = useState(0);
   const [typedText, setTypedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
-  const canRender3D = isWebGLAvailable();
 
   useEffect(() => {
     const currentRole = PERSONAL_INFO.roles[roleIdx];
@@ -95,13 +70,13 @@ export default function Hero() {
             {PERSONAL_INFO.displayName}
           </h1>
 
-          {/* Typewriter Role (matching reference clean style) */}
+          {/* Typewriter Role */}
           <div className="h-8 flex items-center justify-center lg:justify-start font-mono text-base sm:text-xl font-bold tracking-wider text-[#ff3333]">
             <span>{typedText}</span>
             <span className="inline-block w-2.5 h-5 bg-[#ff3333] ml-1 animate-pulse" />
           </div>
 
-          {/* Taller red left-border bio + comment block matching reference */}
+          {/* Taller red left-border bio + comment block */}
           <div className="border-l-2 border-[#ff3333] pl-4 text-left max-w-xl space-y-2.5">
             <p className="text-sm sm:text-base text-white/85 leading-relaxed">
               {PERSONAL_INFO.bio}
@@ -157,33 +132,14 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Column (Desktop & Mobile): Interactive 3D AI Agent inside preserved AI_CORE container */}
+        {/* Right Column: Minimalist Monochrome Animated Character directly on the grid (no AI_CORE box) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.15 }}
-          className="flex lg:col-span-4 flex-col items-center justify-center relative"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="flex lg:col-span-4 items-center justify-center lg:justify-end lg:pr-10"
         >
-          <div className="mb-3 sm:mb-4 px-3 py-1.5 border border-white/40 bg-[#0a0a0a] shadow-[3px_3px_0px_#ff3333] font-mono text-[11px] tracking-widest text-white">
-            AI_CORE // ACTIVE →
-          </div>
-
-          <div className="relative w-64 h-64 sm:w-72 sm:h-72 border-[1.6px] border-white/25 bg-[#0a0a0a]/80 flex items-center justify-center shadow-[6px_6px_0px_rgba(255,51,51,0.45)]">
-            <span className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#ff3333] z-20 pointer-events-none" />
-            <span className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-[#ff3333] z-20 pointer-events-none" />
-            <span className="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-[#ff3333] z-20 pointer-events-none" />
-            <span className="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-[#ff3333] z-20 pointer-events-none" />
-
-            {canRender3D ? (
-              <WebGLErrorBoundary fallback={<AgentFallback />}>
-                <Suspense fallback={<AgentFallback />}>
-                  <AIAgentCanvas />
-                </Suspense>
-              </WebGLErrorBoundary>
-            ) : (
-              <AgentFallback />
-            )}
-          </div>
+          <HeroCharacter onClick={onOpenAssistant} />
         </motion.div>
       </div>
 
