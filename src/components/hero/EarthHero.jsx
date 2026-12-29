@@ -8,14 +8,19 @@ import EarthSurface from './EarthSurface';
 import EarthAtmosphere from './EarthAtmosphere';
 import EarthNetwork from './EarthNetwork';
 import DissolveParticleField from '../transitions/DissolveParticleField';
+import ConstellationScene from '../constellation/ConstellationScene';
+import WhyMeScene from '../why-me/WhyMeScene';
+import { getDissolveProgress } from '../../hooks/useSceneProgress';
 
 export default function EarthHero({
   visible,
-  dissolveProgress = 0,
+  sceneProgress = 0,
   onReplayIntro,
   onTriggerDissolve,
+  onPreviewStage,
   onResetHero,
 }) {
+  const dissolveProgress = getDissolveProgress(sceneProgress);
   const canRender3D = isWebGLAvailable();
   const reducedMotion =
     typeof window !== 'undefined' &&
@@ -25,6 +30,8 @@ export default function EarthHero({
   const [textBounds, setTextBounds] = useState(null);
   const dissolveRef = useRef(dissolveProgress);
   dissolveRef.current = dissolveProgress;
+  const sceneProgressRef = useRef(sceneProgress);
+  sceneProgressRef.current = sceneProgress;
 
   useEffect(() => {
     const measure = () => {
@@ -76,9 +83,19 @@ export default function EarthHero({
               dissolveProgressRef={dissolveRef}
               textBounds={textBounds}
             />
+            <ConstellationScene
+              sceneProgressRef={sceneProgressRef}
+              reducedMotion={reducedMotion}
+            />
           </Canvas>
         </div>
       )}
+
+      <WhyMeScene
+        sceneProgress={sceneProgress}
+        reducedMotion={reducedMotion}
+        canRender3D={canRender3D}
+      />
 
       {/* Minimal Reference-Matched Top Navigation */}
       <header
@@ -112,23 +129,55 @@ export default function EarthHero({
         </p>
       </div>
 
-      {/* Dev-Only Phase 2 & Phase 3 Controls */}
+      {/* Dev-Only Phase 2, 3 & 4 Controls */}
       {import.meta.env.DEV && (
-        <div className="fixed bottom-5 right-5 z-30 flex items-center gap-2">
+        <div className="fixed bottom-4 right-4 z-30 flex flex-wrap justify-end gap-1.5 max-w-[92vw]">
           {onTriggerDissolve && (
             <button
               type="button"
               onClick={onTriggerDissolve}
-              className="px-3.5 py-2 rounded-full bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 font-mono text-[11px] text-sky-200 transition-colors"
+              className="px-3 py-1.5 rounded-full bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 font-mono text-[10px] text-sky-200 transition-colors"
             >
               Trigger Dissolve
             </button>
           )}
-          {onResetHero && dissolveProgress > 0 && (
+          {onPreviewStage && (
+            <>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.4)}
+                className="px-3 py-1.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 font-mono text-[10px] text-blue-200 transition-colors"
+              >
+                Constellation
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.58)}
+                className="px-3 py-1.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 font-mono text-[10px] text-blue-200 transition-colors"
+              >
+                WHY ME
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.8)}
+                className="px-3 py-1.5 rounded-full bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 font-mono text-[10px] text-blue-200 transition-colors"
+              >
+                AI Intro
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.96)}
+                className="px-3 py-1.5 rounded-full bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/40 font-mono text-[10px] text-indigo-200 transition-colors"
+              >
+                Phase 5 Ready
+              </button>
+            </>
+          )}
+          {onResetHero && sceneProgress > 0 && (
             <button
               type="button"
               onClick={onResetHero}
-              className="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[11px] text-white transition-colors"
+              className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[10px] text-white transition-colors"
             >
               Reset Hero
             </button>
@@ -137,7 +186,7 @@ export default function EarthHero({
             <button
               type="button"
               onClick={onReplayIntro}
-              className="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[11px] text-white transition-colors"
+              className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[10px] text-white transition-colors"
             >
               Replay Intro
             </button>

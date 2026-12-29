@@ -6,7 +6,7 @@ import { DISSOLVE_CONFIG } from './components/transitions/dissolveConfig';
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
   const [introKey, setIntroKey] = useState(0);
-  const [dissolveProgress, setDissolveProgress] = useState(0);
+  const [sceneProgress, setSceneProgress] = useState(0);
   const animRef = useRef(null);
 
   const handleIntroComplete = useCallback(() => {
@@ -15,24 +15,33 @@ export default function App() {
 
   const handleReplay = useCallback(() => {
     cancelAnimationFrame(animRef.current);
-    setDissolveProgress(0);
+    setSceneProgress(0);
     setIntroDone(false);
     setIntroKey((k) => k + 1);
   }, []);
 
   const handleResetHero = useCallback(() => {
     cancelAnimationFrame(animRef.current);
-    setDissolveProgress(0);
+    setSceneProgress(0);
     window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const handlePreviewStage = useCallback((targetProgress) => {
+    cancelAnimationFrame(animRef.current);
+    setSceneProgress(targetProgress);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > 0) {
+      window.scrollTo({ top: targetProgress * max, behavior: 'auto' });
+    }
   }, []);
 
   const handleTriggerDissolve = useCallback(() => {
     cancelAnimationFrame(animRef.current);
     const start = performance.now();
     const tick = (now) => {
-      const p = Math.min(1, (now - start) / DISSOLVE_CONFIG.durationMs);
-      setDissolveProgress(p);
-      if (p < 1) {
+      const p = Math.min(1, (now - start) / DISSOLVE_CONFIG.durationMs) * 0.35;
+      setSceneProgress(p);
+      if (p < 0.35) {
         animRef.current = requestAnimationFrame(tick);
       }
     };
@@ -44,7 +53,7 @@ export default function App() {
     const handleScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (max > 0) {
-        setDissolveProgress(Math.min(1, Math.max(0, window.scrollY / max)));
+        setSceneProgress(Math.min(1, Math.max(0, window.scrollY / max)));
       }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -58,9 +67,10 @@ export default function App() {
     <main className="relative bg-[#020510] text-white overflow-x-clip">
       <EarthHero
         visible={introDone}
-        dissolveProgress={dissolveProgress}
+        sceneProgress={sceneProgress}
         onReplayIntro={handleReplay}
         onTriggerDissolve={handleTriggerDissolve}
+        onPreviewStage={handlePreviewStage}
         onResetHero={handleResetHero}
       />
 
@@ -68,8 +78,8 @@ export default function App() {
         <CinematicIntro key={introKey} onComplete={handleIntroComplete} />
       )}
 
-      {/* Scroll track for Phase 3 dissolution */}
-      <div className="h-[220vh] pointer-events-none" aria-hidden="true" />
+      {/* Scroll track for Phase 3 dissolution + Phase 4 constellation & WHY ME */}
+      <div className="h-[460vh] pointer-events-none" aria-hidden="true" />
     </main>
   );
 }
