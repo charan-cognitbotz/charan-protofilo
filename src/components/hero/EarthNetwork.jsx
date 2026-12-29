@@ -21,18 +21,25 @@ export default function EarthNetwork({ reducedMotion }) {
     const pts = HERO_CONFIG.networkNodes.map(([lat, lon]) => latLonToVec3(lat, lon, r));
 
     const lines = [];
+    const segments = 28;
     for (let i = 0; i < pts.length; i++) {
-      const a = pts[i];
-      const b = pts[(i + 1) % pts.length];
-      const c = pts[(i + 3) % pts.length];
+      const dirA = pts[i].clone().normalize();
+      const targets = [pts[(i + 1) % pts.length], pts[(i + 3) % pts.length]];
 
-      [b, c].forEach((target) => {
-        const mid = a.clone().add(target).multiplyScalar(0.5).normalize().multiplyScalar(r * 1.06);
-        const curve = new THREE.QuadraticBezierCurve3(a, mid, target);
-        const sampled = curve.getPoints(20);
-        for (let k = 0; k < sampled.length - 1; k++) {
-          lines.push(sampled[k].x, sampled[k].y, sampled[k].z);
-          lines.push(sampled[k + 1].x, sampled[k + 1].y, sampled[k + 1].z);
+      targets.forEach((target) => {
+        const dirB = target.clone().normalize();
+        let prev = dirA.clone().multiplyScalar(r);
+
+        for (let s = 1; s <= segments; s++) {
+          const t = s / segments;
+          // True spherical great-circle interpolation + subtle controlled elevation
+          const dir = dirA.clone().lerp(dirB, t).normalize();
+          const elev = r * (1 + Math.sin(t * Math.PI) * 0.035);
+          const next = dir.multiplyScalar(elev);
+
+          lines.push(prev.x, prev.y, prev.z);
+          lines.push(next.x, next.y, next.z);
+          prev = next;
         }
       });
     }
@@ -56,7 +63,7 @@ export default function EarthNetwork({ reducedMotion }) {
             itemSize={3}
           />
         </bufferGeometry>
-        <lineBasicMaterial color="#38bdf8" transparent opacity={0.35} />
+        <lineBasicMaterial color="#38bdf8" transparent opacity={0.38} />
       </lineSegments>
 
       {nodePositions.map((pos, i) => (
