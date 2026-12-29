@@ -54,10 +54,19 @@ export default function TypewriterModel({ position = [1.15, 0.82, 0.05] }) {
       </mesh>
 
       {/* Paper Sheet */}
-      <mesh position={[0, 0.24, -0.11]} rotation={[-0.18, 0, 0]}>
-        <planeGeometry args={[0.26, 0.24]} />
-        <meshStandardMaterial color="#f8fafc" roughness={0.9} side={2} />
-      </mesh>
+      <group position={[0, 0.24, -0.11]} rotation={[-0.18, 0, 0]}>
+        <mesh>
+          <planeGeometry args={[0.26, 0.24]} />
+          <meshStandardMaterial color="#f8fafc" roughness={0.9} side={2} />
+        </mesh>
+        {/* Subtle typed-line bars on the physical paper */}
+        {[0.06, 0.03, 0, -0.03].map((ly, idx) => (
+          <mesh key={idx} position={[-0.01, ly, 0.002]}>
+            <planeGeometry args={[0.18 - idx * 0.02, 0.008]} />
+            <meshBasicMaterial color="#334155" />
+          </mesh>
+        ))}
+      </group>
     </group>
   );
 }

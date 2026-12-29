@@ -184,13 +184,35 @@ export default function EarthHero({
         className="relative z-20 px-5 sm:px-10 py-5 flex items-center justify-between transition-opacity duration-300"
         style={{ opacity: Math.max(0, 1 - dissolveProgress * 2.2) }}
       >
-        <span className="font-mono text-xs tracking-[0.22em] text-slate-300 uppercase">
+        <button
+          type="button"
+          onClick={onResetHero}
+          className="font-mono text-xs tracking-[0.22em] text-slate-300 hover:text-white uppercase transition-colors"
+        >
           {PERSONAL_INFO.name}
-        </span>
+        </button>
         <nav className="flex items-center gap-5 sm:gap-7 font-mono text-[11px] tracking-[0.2em] text-slate-300 uppercase">
-          <span className="opacity-70">WORK</span>
-          <span className="opacity-70">ABOUT</span>
-          <span className="opacity-70">CONTACT</span>
+          <button
+            type="button"
+            onClick={() => onPreviewStage?.(0.81)}
+            className="opacity-75 hover:opacity-100 transition-opacity"
+          >
+            WORK
+          </button>
+          <button
+            type="button"
+            onClick={() => onPreviewStage?.(0.95)}
+            className="opacity-75 hover:opacity-100 transition-opacity"
+          >
+            ABOUT
+          </button>
+          <button
+            type="button"
+            onClick={() => onPreviewStage?.(0.93)}
+            className="opacity-75 hover:opacity-100 transition-opacity"
+          >
+            CONTACT
+          </button>
         </nav>
       </header>
 
