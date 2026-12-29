@@ -35,16 +35,16 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative pt-28 pb-12 px-4 overflow-hidden">
+    <section id="contact" className="relative pt-20 sm:pt-28 pb-12 px-4 overflow-hidden">
       {/* Background ambient glow */}
-      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-violet-accent/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/4 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-violet-accent/10 rounded-full blur-[130px] sm:blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-cyan-accent mb-3">
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono tracking-wider text-cyan-accent mb-3">
             <Mail className="w-3.5 h-3.5" />
-            <span>08 // INITIATE TRANSMISSION</span>
+            <span>07 // INITIATE TRANSMISSION</span>
           </div>
           <h2 className="font-heading font-bold text-3xl sm:text-5xl text-white tracking-tight">
             Get In <span className="gradient-text-aurora">Touch</span>
@@ -55,11 +55,11 @@ export default function Contact() {
           <div className="w-16 h-1 bg-gradient-to-r from-violet-accent to-cyan-accent rounded-full mt-4" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center mb-16 sm:mb-20">
           
-          {/* Left Column: Contact Details & 3D Interactive Scene */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="p-6 sm:p-8 rounded-3xl bg-obsidian-surface/60 backdrop-blur-xl border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] space-y-6">
+          {/* Left Column: Contact Details & Signal Hub */}
+          <div className="lg:col-span-5 space-y-6 sm:space-y-8">
+            <div className="p-5 sm:p-8 rounded-3xl bg-obsidian-surface/60 backdrop-blur-xl border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] space-y-5 sm:space-y-6">
               
               <h3 className="font-heading font-bold text-2xl text-white">
                 Contact Information
@@ -139,8 +139,8 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* 3D Orbiting Beacon */}
-            <div className="rounded-3xl bg-obsidian-surface/40 border border-white/5 overflow-hidden">
+            {/* Signal Hub Visual */}
+            <div className="rounded-3xl bg-obsidian-surface/50 border border-white/10 backdrop-blur-xl overflow-hidden">
               <ContactScene />
             </div>
           </div>
@@ -150,7 +150,7 @@ export default function Contact() {
             <TiltCard
               maxTilt={8}
               scale={1.01}
-              className="p-8 sm:p-10 rounded-3xl bg-obsidian-surface/80 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
+              className="p-6 sm:p-10 rounded-3xl bg-obsidian-surface/80 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
             >
               <h3 className="font-heading font-bold text-2xl text-white mb-2">
                 Send a Direct Message

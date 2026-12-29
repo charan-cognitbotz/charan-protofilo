@@ -8,13 +8,13 @@ export default function ResumeSection() {
   const [showPreview, setShowPreview] = useState(false);
 
   return (
-    <section id="resume" className="relative py-28 px-4 overflow-hidden">
+    <section id="resume" className="relative py-20 sm:py-28 px-4 overflow-hidden">
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-cyan-accent mb-3">
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono tracking-wider text-cyan-accent mb-3">
             <FileText className="w-3.5 h-3.5" />
-            <span>07 // CURRICULUM VITAE</span>
+            <span>06 // CURRICULUM VITAE</span>
           </div>
           <h2 className="font-heading font-bold text-3xl sm:text-5xl text-white tracking-tight">
             Download <span className="gradient-text-aurora">Resume</span>
@@ -29,19 +29,19 @@ export default function ResumeSection() {
         <div className="flex justify-center">
           <TiltCard
             maxTilt={10}
-            scale={1.02}
-            className="w-full max-w-2xl p-8 sm:p-10 rounded-3xl bg-obsidian-surface/80 backdrop-blur-2xl border border-white/10 hover:border-violet-accent/60 shadow-[0_25px_60px_rgba(0,0,0,0.8)] relative group text-center flex flex-col items-center"
+            scale={1.015}
+            className="w-full max-w-2xl p-6 sm:p-10 rounded-3xl bg-obsidian-surface/80 backdrop-blur-2xl border border-white/10 hover:border-violet-accent/60 shadow-[0_25px_60px_rgba(0,0,0,0.8)] relative group text-center flex flex-col items-center"
           >
             {/* Ambient inner glow */}
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-violet-accent/20 to-cyan-accent/20 border border-violet-accent/40 flex items-center justify-center mb-6 shadow-[0_0_25px_rgba(124,92,255,0.3)] group-hover:scale-110 transition-transform">
-              <FileText className="w-10 h-10 text-cyan-accent" />
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-violet-accent/20 to-cyan-accent/20 border border-violet-accent/40 flex items-center justify-center mb-5 sm:mb-6 shadow-[0_0_25px_rgba(124,92,255,0.3)] group-hover:scale-110 transition-transform">
+              <FileText className="w-8 h-8 sm:w-10 sm:h-10 text-cyan-accent" />
             </div>
 
-            <h3 className="font-heading font-bold text-2xl sm:text-3xl text-white mb-2">
+            <h3 className="font-heading font-bold text-xl sm:text-3xl text-white mb-2 break-all sm:break-normal">
               Kumpatla_Charan_Teja_Resume.pdf
             </h3>
-            <p className="font-mono text-xs text-textColor-muted max-w-md mb-8">
-              Formatted document featuring B.Tech coursework, KHUB team leadership, Student Learning Assistant, ProxMeet, and Sugar-AI open-source contributions.
+            <p className="font-mono text-xs text-textColor-muted max-w-md mb-7 sm:mb-8">
+              Formatted document featuring B.Tech coursework, KHUB team leadership, full-stack engineering, and applied AI systems.
             </p>
 
             {/* Action Buttons */}

@@ -12,16 +12,16 @@ export default function Achievements() {
   };
 
   return (
-    <section id="achievements" className="relative py-28 px-4 overflow-hidden">
+    <section id="achievements" className="relative py-20 sm:py-28 px-4 overflow-hidden">
       {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/3 w-[500px] h-[500px] bg-amber-accent/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/3 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-amber-accent/10 rounded-full blur-[130px] sm:blur-[160px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-cyan-accent mb-3">
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono tracking-wider text-cyan-accent mb-3">
             <Trophy className="w-3.5 h-3.5 text-amber-accent" />
-            <span>06 // HONORS & CREDENTIALS</span>
+            <span>05 // HONORS &amp; CREDENTIALS</span>
           </div>
           <h2 className="font-heading font-bold text-3xl sm:text-5xl text-white tracking-tight">
             Achievements & <span className="gradient-text-aurora">Certifications</span>

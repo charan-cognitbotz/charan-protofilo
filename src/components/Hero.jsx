@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Mail, ExternalLink, Download, Sparkles } from 'lucide-react';
+import { Mail, Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './ui/SocialIcons';
 import { PERSONAL_INFO } from '../data';
 import HeroScene from './3d/HeroScene';
@@ -26,19 +26,8 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10">
         
         {/* Left column: Typography, Role & CTAs */}
-        <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
+        <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5 sm:space-y-6">
           
-          {/* Status Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-accent/10 border border-violet-accent/30 text-xs font-mono text-cyan-accent"
-          >
-            <span className="w-2 h-2 rounded-full bg-cyan-accent animate-ping" />
-            <span>AVAILABLE FOR FULL-STACK & AI ROLES</span>
-          </motion.div>
-
           {/* Staggered 3D Name Typography */}
           <div className="overflow-hidden">
             <h1 className="font-heading font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-tighter leading-none flex flex-wrap justify-center lg:justify-start">
@@ -92,30 +81,22 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2"
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2"
           >
-            <a
-              href="#projects"
-              className="px-6 py-3 rounded-full font-mono text-xs font-semibold tracking-wider uppercase text-white bg-gradient-to-r from-violet-accent to-cyan-accent hover:shadow-[0_0_25px_rgba(124,92,255,0.5)] hover:scale-105 transition-all duration-300 flex items-center gap-2"
-            >
-              <span>View Projects</span>
-              <Sparkles className="w-4 h-4 text-white" />
-            </a>
-
             <a
               href={PERSONAL_INFO.resumePath}
               download
-              className="px-6 py-3 rounded-full font-mono text-xs font-semibold tracking-wider uppercase text-textColor-primary bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-accent/50 hover:shadow-[0_0_20px_rgba(34,211,238,0.25)] hover:scale-105 transition-all duration-300 flex items-center gap-2"
+              className="px-6 py-3 min-h-[44px] rounded-full font-mono text-xs font-semibold tracking-wider uppercase text-white bg-gradient-to-r from-violet-accent to-cyan-accent hover:shadow-[0_0_25px_rgba(124,92,255,0.5)] hover:scale-105 transition-all duration-300 flex items-center gap-2"
             >
-              <Download className="w-4 h-4 text-cyan-accent" />
+              <Download className="w-4 h-4 text-white" />
               <span>Download Resume</span>
             </a>
 
             <a
               href="#contact"
-              className="px-6 py-3 rounded-full font-mono text-xs font-semibold tracking-wider uppercase text-textColor-muted hover:text-white transition-colors"
+              className="px-6 py-3 min-h-[44px] rounded-full font-mono text-xs font-semibold tracking-wider uppercase text-textColor-primary bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-accent/50 hover:scale-105 transition-all duration-300 flex items-center gap-2"
             >
-              Contact Me &rarr;
+              <span>Contact Me &rarr;</span>
             </a>
           </motion.div>
 
@@ -199,7 +180,7 @@ export default function Hero() {
 
       </div>
 
-      {/* Animated Scroll Down Indicator */}
+      {/* Animated Scroll Down Indicator (hidden on compact mobile to avoid overlap) */}
       <motion.a
         href="#about"
         initial={{ opacity: 0, y: -10 }}
@@ -208,7 +189,7 @@ export default function Hero() {
           opacity: { duration: 0.6, delay: 1 },
           y: { repeat: Infinity, duration: 1.8, ease: 'easeInOut' }
         }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-textColor-muted hover:text-cyan-accent transition-colors group cursor-pointer"
+        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 text-textColor-muted hover:text-cyan-accent transition-colors group cursor-pointer"
         aria-label="Scroll to About section"
       >
         <span className="font-mono text-[10px] uppercase tracking-widest text-textColor-muted group-hover:text-cyan-accent">

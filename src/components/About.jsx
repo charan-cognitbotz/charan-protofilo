@@ -15,20 +15,20 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="relative py-28 px-4 overflow-hidden">
+    <section id="about" className="relative py-20 sm:py-28 px-4 overflow-hidden">
       {/* Background ambient glow */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-violet-accent/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-cyan-accent mb-3">
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono tracking-wider text-cyan-accent mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>01 // PROFESSIONAL OVERVIEW</span>
+            <span>01 // ABOUT ME</span>
           </div>
           <h2 className="font-heading font-bold text-3xl sm:text-5xl text-white tracking-tight">
-            About <span className="gradient-text-aurora">Charan Teja</span>
+            About <span className="gradient-text-aurora">Me</span>
           </h2>
           <div className="w-16 h-1 bg-gradient-to-r from-violet-accent to-cyan-accent rounded-full mt-4" />
         </div>
@@ -59,13 +59,10 @@ export default function About() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#05060F] via-transparent to-transparent opacity-80" />
 
                 {/* Badge at bottom of image */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono">
-                  <div className="flex items-center gap-1.5 text-textColor-primary bg-black/60 px-2.5 py-1 rounded-lg backdrop-blur-md border border-white/10">
-                    <MapPin className="w-3.5 h-3.5 text-cyan-accent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-start text-xs font-mono">
+                  <div className="flex items-center gap-1.5 text-textColor-primary bg-black/60 px-3 py-1.5 rounded-lg backdrop-blur-md border border-white/10">
+                    <MapPin className="w-3.5 h-3.5 text-cyan-accent shrink-0" />
                     <span>{PERSONAL_INFO.location}</span>
-                  </div>
-                  <div className="text-[10px] text-amber-accent font-semibold bg-amber-accent/15 px-2 py-1 rounded-md border border-amber-accent/30">
-                    KHUB Team Lead
                   </div>
                 </div>
               </div>

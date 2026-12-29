@@ -6,13 +6,13 @@ import TiltCard from './ui/TiltCard';
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-28 px-4 overflow-hidden">
+    <section id="education" className="relative py-20 sm:py-28 px-4 overflow-hidden">
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-cyan-accent mb-3">
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono tracking-wider text-cyan-accent mb-3">
             <GraduationCap className="w-3.5 h-3.5" />
-            <span>05 // ACADEMIC BACKGROUND</span>
+            <span>04 // ACADEMIC BACKGROUND</span>
           </div>
           <h2 className="font-heading font-bold text-3xl sm:text-5xl text-white tracking-tight">
             Education & <span className="gradient-text-aurora">Credentials</span>
@@ -22,9 +22,9 @@ export default function Education() {
 
         {/* 3D Floating Glass Card with Parallax Layers */}
         <TiltCard
-          maxTilt={12}
-          scale={1.02}
-          className="p-8 sm:p-12 rounded-3xl bg-obsidian-surface/70 backdrop-blur-2xl border border-white/10 hover:border-cyan-accent/50 shadow-[0_25px_60px_rgba(0,0,0,0.7)] relative overflow-hidden group"
+          maxTilt={10}
+          scale={1.015}
+          className="p-6 sm:p-10 rounded-3xl bg-obsidian-surface/70 backdrop-blur-2xl border border-white/10 hover:border-cyan-accent/50 shadow-[0_25px_60px_rgba(0,0,0,0.7)] relative overflow-hidden group"
         >
           {/* Ambient subtle backglow */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-accent/10 rounded-full blur-[100px] pointer-events-none" />

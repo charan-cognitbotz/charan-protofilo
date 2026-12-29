@@ -6,13 +6,13 @@ import TiltCard from './ui/TiltCard';
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative py-28 px-4 overflow-hidden">
+    <section id="experience" className="relative py-20 sm:py-28 px-4 overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-10 w-96 h-96 bg-violet-accent/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-10 w-64 sm:w-96 h-64 sm:h-96 bg-violet-accent/10 rounded-full blur-[120px] sm:blur-[140px] pointer-events-none" />
 
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-20">
+        <div className="flex flex-col items-center text-center mb-14 sm:mb-20">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-cyan-accent mb-3">
             <Briefcase className="w-3.5 h-3.5" />
             <span>03 // PROFESSIONAL TIMELINE</span>
@@ -29,7 +29,7 @@ export default function Experience() {
         {/* 3D Vertical Timeline with glowing self-drawing line */}
         <div className="relative">
           {/* Vertical Glowing Line */}
-          <div className="absolute top-0 bottom-0 left-4 sm:left-1/2 -translate-x-1/2 w-[2px] bg-white/10">
+          <div className="absolute top-0 bottom-0 left-3.5 sm:left-1/2 -translate-x-1/2 w-[2px] bg-white/10">
             <motion.div
               initial={{ height: 0 }}
               whileInView={{ height: '100%' }}
@@ -39,7 +39,7 @@ export default function Experience() {
             />
           </div>
 
-          <div className="space-y-12">
+          <div className="space-y-8 sm:space-y-12">
             {EXPERIENCES.map((exp, index) => {
               const isEven = index % 2 === 0;
 
@@ -51,9 +51,9 @@ export default function Experience() {
                   }`}
                 >
                   {/* Glowing Node Marker */}
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#05060F] border-2 border-cyan-accent flex items-center justify-center z-20 shadow-[0_0_15px_rgba(34,211,238,0.5)]">
+                  <div className="absolute left-3.5 sm:left-1/2 -translate-x-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#05060F] border-2 border-cyan-accent flex items-center justify-center z-20 shadow-[0_0_15px_rgba(34,211,238,0.5)]">
                     <div
-                      className={`w-2.5 h-2.5 rounded-full ${
+                      className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full ${
                         exp.current ? 'bg-cyan-accent animate-ping' : 'bg-violet-accent'
                       }`}
                     />
@@ -61,15 +61,17 @@ export default function Experience() {
 
                   {/* Experience Card */}
                   <motion.div
-                    initial={{ opacity: 0, x: isEven ? 50 : -50, rotateY: isEven ? 15 : -15 }}
-                    whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-60px' }}
-                    transition={{ duration: 0.7, delay: index * 0.15 }}
-                    className="ml-10 sm:ml-0 w-[calc(100%-2.5rem)] sm:w-1/2 sm:px-8"
+                    transition={{ duration: 0.55, delay: index * 0.1 }}
+                    className={`pl-10 sm:pl-0 w-full sm:w-1/2 ${
+                      isEven ? 'sm:pl-8' : 'sm:pr-8'
+                    }`}
                   >
                     <TiltCard
-                      maxTilt={12}
-                      className="p-6 rounded-2xl bg-obsidian-surface/70 backdrop-blur-xl border border-white/10 hover:border-violet-accent/50 transition-all duration-300 group"
+                      maxTilt={10}
+                      className="p-5 sm:p-6 rounded-2xl bg-obsidian-surface/70 backdrop-blur-xl border border-white/10 hover:border-violet-accent/50 transition-all duration-300 group"
                     >
                       {/* Badge / Status */}
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
