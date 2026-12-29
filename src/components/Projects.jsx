@@ -10,7 +10,7 @@ function ProjectVisualPreview({ project }) {
   if (project.index === '01') {
     return (
       <div className="bg-[#0d0d10] p-4 sm:p-5 h-[220px] sm:h-[260px] flex flex-col justify-between font-mono">
-        <div className="flex items-center justify-between text-[10px] text-[#888888] border-b border-white/15 pb-2">
+        <div className="flex items-center justify-between pl-10 text-[10px] text-[#888888] border-b border-white/15 pb-2">
           <span>LOCAL_AI_TUTOR // QWEN2.5-3B</span>
           <span className="text-[#10b981]">● OLLAMA READY</span>
         </div>
@@ -33,7 +33,7 @@ function ProjectVisualPreview({ project }) {
   if (project.index === '02') {
     return (
       <div className="bg-[#0d0d10] p-4 sm:p-5 h-[220px] sm:h-[260px] flex flex-col justify-between font-mono">
-        <div className="flex items-center justify-between text-[10px] text-[#888888] border-b border-white/15 pb-2">
+        <div className="flex items-center justify-between pl-10 text-[10px] text-[#888888] border-b border-white/15 pb-2">
           <span>PROXMEET // TEAM 09</span>
           <span className="text-[#22d3ee]">● SOCKET.IO LIVE</span>
         </div>
@@ -57,7 +57,7 @@ function ProjectVisualPreview({ project }) {
 
   return (
     <div className="bg-[#0d0d10] p-4 sm:p-5 h-[220px] sm:h-[260px] flex flex-col justify-between font-mono">
-      <div className="flex items-center justify-between text-[10px] text-[#888888] border-b border-white/15 pb-2">
+      <div className="flex items-center justify-between pl-10 text-[10px] text-[#888888] border-b border-white/15 pb-2">
         <span>CV_PIPELINE // OPENCV</span>
         <span className="text-[#facc15]">● FRAME TRACKING</span>
       </div>
