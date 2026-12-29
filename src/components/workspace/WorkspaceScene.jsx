@@ -79,10 +79,14 @@ export default function WorkspaceScene({
         <planeGeometry args={[width, depth]} />
         <meshStandardMaterial color="#090d16" roughness={0.9} />
       </mesh>
-      {/* Back Wall */}
+      {/* Back Wall + Baseboard */}
       <mesh position={[center[0], center[1], center[2] - depth / 2]}>
         <planeGeometry args={[width, height]} />
         <meshStandardMaterial color="#0f172a" roughness={0.88} />
+      </mesh>
+      <mesh position={[center[0], floorY + 0.06, center[2] - depth / 2 + 0.02]}>
+        <boxGeometry args={[width, 0.12, 0.04]} />
+        <meshStandardMaterial color="#090d16" roughness={0.7} />
       </mesh>
       {/* Left Wall */}
       <mesh
@@ -169,6 +173,10 @@ export default function WorkspaceScene({
           <mesh position={[0.08, 0.56, 0.06]} rotation={[0.4, 0, -0.3]}>
             <coneGeometry args={[0.14, 0.2, 16]} />
             <meshStandardMaterial color="#1e293b" metalness={0.5} roughness={0.4} />
+          </mesh>
+          <mesh position={[0.1, 0.5, 0.08]}>
+            <sphereGeometry args={[0.045, 12, 12]} />
+            <meshBasicMaterial color="#fde68a" />
           </mesh>
         </group>
 
