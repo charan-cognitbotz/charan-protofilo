@@ -13,6 +13,8 @@ import WhyMeScene from '../why-me/WhyMeScene';
 import CityScene from '../city/CityScene';
 import WorkspaceScene from '../workspace/WorkspaceScene';
 import ComeInTypography from '../workspace/ComeInTypography';
+import LootScene from '../loot/LootScene';
+import LootOverlay from '../loot/LootOverlay';
 import { getDissolveProgress } from '../../hooks/useSceneProgress';
 
 export default function EarthHero({
@@ -31,6 +33,7 @@ export default function EarthHero({
 
   const h1Ref = useRef(null);
   const [textBounds, setTextBounds] = useState(null);
+  const [selectedLootId, setSelectedLootId] = useState(null);
   const dissolveRef = useRef(dissolveProgress);
   dissolveRef.current = dissolveProgress;
   const sceneProgressRef = useRef(sceneProgress);
@@ -97,6 +100,13 @@ export default function EarthHero({
             <WorkspaceScene
               sceneProgressRef={sceneProgressRef}
               reducedMotion={reducedMotion}
+              selectedLootId={selectedLootId}
+            />
+            <LootScene
+              sceneProgressRef={sceneProgressRef}
+              selectedId={selectedLootId}
+              onSelectObject={setSelectedLootId}
+              reducedMotion={reducedMotion}
             />
           </Canvas>
         </div>
@@ -109,6 +119,14 @@ export default function EarthHero({
       />
       <ComeInTypography
         sceneProgress={sceneProgress}
+        reducedMotion={reducedMotion}
+        canRender3D={canRender3D}
+      />
+      <LootOverlay
+        sceneProgress={sceneProgress}
+        selectedId={selectedLootId}
+        onSelectObject={setSelectedLootId}
+        onCloseObject={() => setSelectedLootId(null)}
         reducedMotion={reducedMotion}
         canRender3D={canRender3D}
       />
@@ -203,10 +221,17 @@ export default function EarthHero({
               </button>
               <button
                 type="button"
-                onClick={() => onPreviewStage(0.97)}
+                onClick={() => onPreviewStage(0.76)}
                 className="px-3 py-1.5 rounded-full bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/50 font-mono text-[10px] text-emerald-100 transition-colors"
               >
                 Workspace
+              </button>
+              <button
+                type="button"
+                onClick={() => onPreviewStage(0.88)}
+                className="px-3 py-1.5 rounded-full bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/50 font-mono text-[10px] text-sky-100 transition-colors"
+              >
+                LOOT
               </button>
             </>
           )}

@@ -3,7 +3,11 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { WORKSPACE_CONFIG } from './workspaceConfig';
 
-export default function WorkspaceScene({ sceneProgressRef, reducedMotion }) {
+export default function WorkspaceScene({
+  sceneProgressRef,
+  reducedMotion,
+  selectedLootId = null,
+}) {
   const { camera } = useThree();
   const groupRef = useRef(null);
 
@@ -27,7 +31,7 @@ export default function WorkspaceScene({ sceneProgressRef, reducedMotion }) {
       groupRef.current.visible = active;
     }
 
-    if (p >= 0.75) {
+    if (p >= 0.75 && !selectedLootId) {
       const travelT = reducedMotion
         ? p > 0.85
           ? 1
